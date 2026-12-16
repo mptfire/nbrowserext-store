@@ -7,29 +7,20 @@ description: |
   A minimal content blocker built reproducibly from source.
 tags: [browser-extension, privacy, content-blocker]
 license: GPL-3.0-only
-website: https://nbrowserext.example/store/ublock-lite
+website: https://nbrowserextstore.firewisp.de/store/ublock-lite
 repository: https://github.com/example/ublock-lite
-icon: assets/icon.png
-images:
-  - assets/screenshot-1.png
 channel: beta
-release_notes: CHANGELOG.md
 
 publication:
   blossom_servers:
-    - https://blossom.example
-    - https://mirror.example
+    - https://blossom.firewisp.de
   relays:
-    - wss://relay.example
+    - wss://relay.firewisp.de
 
 assets:
   - file: dist/ublock-lite-{version}-chromium.zip
     filename: ublock-lite-{version}-chromium.zip
-    platforms: [chromium]
   - file: dist/ublock-lite-{version}-firefox.xpi
     filename: ublock-lite-{version}-firefox.xpi
-    platforms: [firefox]
   - file: dist/audit-report.json
-    platform_agnostic: true
   - file: dist/updates.json
-    platform_agnostic: true

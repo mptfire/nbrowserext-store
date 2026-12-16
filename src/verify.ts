@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { canonicalize } from "json-canonicalize";
 
 export interface VerifyInput {
   packageUrl: string;
@@ -18,20 +19,38 @@ export async function verifyPackage(input: VerifyInput): Promise<Buffer> {
   return bytes;
 }
 
+/** RFC 8785 canonical bytes of the catalog with `signature` removed. */
+export function catalogSigningPayload(catalog: Record<string, unknown>): Uint8Array {
+  const { signature: _sig, ...payload } = catalog;
+  return new TextEncoder().encode(canonicalize(payload));
+}
+
+/**
+ * Verify a detached catalog signature.
+ *
+ * - `expectedPubkey` must be pinned by the caller (per catalog source); a
+ *   valid signature over an attacker-supplied pubkey proves nothing.
+ * - `verify` receives (message, signature, pubkey) and returns true on a valid
+ *   signature. For Nostr/secp256k1, pass a schnorr verifier over sha256(message).
+ * - The signature covers `catalog_pubkey` because it is part of the payload.
+ */
 export function verifyCatalogSignature(
   catalog: unknown,
-  verify: (message: Uint8Array, signature: Uint8Array) => boolean
+  expectedPubkey: string,
+  verify: (message: Uint8Array, signature: Uint8Array, pubkey: string) => boolean
 ): boolean {
-  // Beta: verify a detached signature over canonical JSON (RFC 8785).
-  // PQC: optionally verify an ML-DSA attestation alongside the Nostr signature.
-  //
-  // REVIEW (2026-12-17, H2): JSON.stringify is NOT RFC 8785 canonical JSON —
-  // it is key-order and number-format sensitive, so a detached signature made
-  // by another implementation will not verify. Swap in a JCS library (e.g.
-  // json-canonicalize) and pin the expected catalog_pubkey per source before
-  // trusting this function. The schema also has no `signature` property yet.
-  const { catalog_pubkey, ...payload } = catalog as Record<string, unknown>;
-  const message = new TextEncoder().encode(JSON.stringify(payload));
-  const signature = (catalog as any).signature as Uint8Array;
-  return verify(message, signature);
+  const obj = catalog as Record<string, unknown>;
+  if (typeof obj.signature !== "string") return false;
+  if (obj.catalog_pubkey !== expectedPubkey) return false;
+
+  let sig: Buffer;
+  try {
+    sig = Buffer.from(obj.signature, "base64");
+  } catch {
+    return false;
+  }
+  if (sig.length === 0) return false;
+
+  const message = catalogSigningPayload(obj);
+  return verify(message, new Uint8Array(sig), expectedPubkey);
 }

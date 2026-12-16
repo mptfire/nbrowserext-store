@@ -9,6 +9,7 @@
       "summary": "A small, auditable content blocker.",
       "version": "1.2.0",
       "targets": ["chromium", "firefox"],
+      "firefox_id": "ublock-lite@nbrowserext.dev",
       "package_url": "https://blossom.example/ublock-lite-1.2.0.zip",
       "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
       "publisher": {

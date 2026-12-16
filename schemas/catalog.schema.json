@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://nbrowserext.example/schemas/catalog.schema.json",
+  "$id": "https://nbrowserextstore.firewisp.de/schemas/catalog.schema.json",
   "title": "nBrowserExt Catalog",
   "type": "object",
   "required": ["schema", "generated_at", "catalog_pubkey", "extensions"],
@@ -8,6 +8,11 @@
     "schema": { "const": 1 },
     "generated_at": { "type": "string", "format": "date-time" },
     "catalog_pubkey": { "type": "string" },
+    "signature": {
+      "type": "string",
+      "description": "Base64 detached signature over RFC 8785 canonical JSON of the catalog with `signature` removed."
+    },
+    "canonicalization": { "const": "RFC8785" },
     "extensions": {
       "type": "array",
       "items": { "$ref": "#/$defs/extension" }
@@ -19,6 +24,15 @@
       "required": [
         "id", "name", "version", "targets", "package_url",
         "sha256", "publisher", "audit", "source"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": ["targets"],
+            "properties": { "targets": { "contains": { "const": "firefox" } } }
+          },
+          "then": { "required": ["firefox_id"] }
+        }
       ],
       "properties": {
         "id": { "type": "string" },
@@ -32,6 +46,10 @@
         },
         "package_url": { "type": "string", "format": "uri" },
         "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "firefox_id": {
+          "type": "string",
+          "description": "Gecko add-on ID. Required when targets includes firefox; enforced by build-updates-json.ts and by the conditional below."
+        },
         "publisher": {
           "type": "object",
           "required": ["nostr_pubkey"],
@@ -65,6 +83,14 @@
             "commit": { "type": "string" },
             "license": { "type": "string" }
           }
+        },
+        "manifest": {
+          "type": "object",
+          "description": "Optional inline manifest for audit. Preferred source is unzipping package_url (review M1); this field is a beta convenience."
+        },
+        "previous_audit_report": {
+          "type": "object",
+          "description": "Previous version's audit report, used for permission-diff in the audit CLI."
         },
         "anti_features": {
           "type": "array",

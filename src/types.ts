@@ -1,8 +1,8 @@
 // Shared catalog types. Mirrors schemas/catalog.schema.json.
-// REVIEW (2026-12-17, H1): the JSON Schema does not yet declare the beta-only
-// optional fields below (firefox_id, manifest, previous_audit_report) nor a
-// `signature` property on the catalog itself. Schema, types and code must be
-// reconciled before Week 1's exit test — see nbrowserext-store-review-2026-12-17.md.
+// H1 (2026-12-17): schema and code are in lockstep — signature,
+// canonicalization, firefox_id, manifest and previous_audit_report are now
+// declared in the JSON Schema, and tests/catalog-schema.test.ts keeps them
+// aligned. The M1 note below stays until Week 2 reshapes the audit input.
 
 export type Target = "chromium" | "firefox";
 
@@ -47,8 +47,8 @@ export interface Extension {
   anti_features?: string[];
   pq_attestation?: PqAttestation;
 
-  // Beta tooling fields (NOT yet in the JSON Schema — review H1):
-  firefox_id?: string;               // gecko id used by scripts/build-updates-json.ts
+  // Beta tooling fields (declared in the JSON Schema since H1, 2026-12-17):
+  firefox_id?: string;               // gecko id; REQUIRED when targets includes firefox
   manifest?: unknown;                // optional inline manifest for the audit CLI
   previous_audit_report?: unknown;   // previous AuditReport for over-privilege diff
 }
@@ -58,7 +58,9 @@ export interface Catalog {
   generated_at: string;
   catalog_pubkey: string;
   extensions: Extension[];
-  // REVIEW (H2): src/verify.ts reads a `signature` property that the schema
-  // does not define. Until canonical JSON (RFC 8785) is introduced, treat any
-  // signature as advisory only.
+  // H2: detached signature over RFC 8785 canonical JSON of the catalog with
+  // `signature` removed; base64-encoded. Clients must pin the expected
+  // catalog_pubkey per catalog source (see src/verify.ts).
+  signature?: string;
+  canonicalization?: "RFC8785";
 }

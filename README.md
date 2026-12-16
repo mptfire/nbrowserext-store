@@ -43,6 +43,46 @@ npm run pack:firefox    # same content as .xpi
 - `verifyCatalogSignature` still uses `JSON.stringify`, not RFC 8785 — flagged as review H2, not
   silently "fixed". Canonicalization library choice is an owner-visible decision.
 
+## Catalog signatures
+
+Catalog signatures are detached secp256k1 schnorr signatures over RFC 8785 canonical JSON of the
+catalog with `signature` removed, base64-encoded. Clients must pin the expected `catalog_pubkey`
+per catalog source. See `src/verify.ts` (verify) and `src/sign.ts` (publish).
+
+## Publishing (manual, beta)
+
+CI runs typecheck, tests, audit, and build. It does not sign or publish.
+
+To publish a release:
+
+    npm run build:catalog
+    npm run build:updates
+    npm run pack:chromium
+    npm run pack:firefox
+    ngit release publish <tag> --manifest .ngit/release.yaml --json
+
+Run `ngit release publish --help` before the first publish to confirm the
+exact flags and asset schema.
+
+Signing identity is provided by the firewisp-release-bunker NIP-46 profile.
+Do not add signing keys to GitHub Actions secrets.
+
+### ngit asset schema (verified locally against ngit 3.3.0, 2026-12-17)
+
+- `ngit release publish [VERSION]` — version defaults to the exact Git tag without the leading `v`;
+  `--manifest` discovers a checked-in `.ngit/release.yaml`.
+- Assets go via `--file <[PLATFORM=]PATH>` / `--asset <PLATFORM=URL>`, repeatable; platform-agnostic
+  assets via `--platform-agnostic-file <PATH>` / `--platform-agnostic-asset <URL>`, with
+  `--accept-platform-agnostic-assets` for reused asset events without platform tags.
+- Publication targets: `--blossom-server <URL>` (overrides kind-10063 discovery) and
+  `--relay <URL>`; `--zapstore-relay` also publishes to the Zapstore catalog relay.
+- A YAML `platform_agnostic:` key is NOT documented in the publish help — the CLI exposes
+  platform-agnostic assets as flags instead. If the YAML key is silently ignored at first publish,
+  pass `--platform-agnostic-file dist/audit-report.json` explicitly. MIME type remains the source
+  of truth for the browser runtime: `application/x-chrome-extension` (.zip) vs
+  `application/x-xpinstall` (.xpi); add `software_target` only if MIME + filename cannot
+  distinguish assets for clients.
+
 ## Honest claims (do not violate)
 
 No one-click install on stock Chrome. No unsigned installs on release Firefox. Nothing is
