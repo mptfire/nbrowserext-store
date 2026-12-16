@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nbrowserext.example/schemas/catalog.schema.json",
+  "title": "nBrowserExt Catalog",
+  "type": "object",
+  "required": ["schema", "generated_at", "catalog_pubkey", "extensions"],
+  "properties": {
+    "schema": { "const": 1 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "catalog_pubkey": { "type": "string" },
+    "extensions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/extension" }
+    }
+  },
+  "$defs": {
+    "extension": {
+      "type": "object",
+      "required": [
+        "id", "name", "version", "targets", "package_url",
+        "sha256", "publisher", "audit", "source"
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "summary": { "type": "string" },
+        "version": { "type": "string" },
+        "targets": {
+          "type": "array",
+          "items": { "enum": ["chromium", "firefox"] },
+          "minItems": 1
+        },
+        "package_url": { "type": "string", "format": "uri" },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "publisher": {
+          "type": "object",
+          "required": ["nostr_pubkey"],
+          "properties": {
+            "nostr_pubkey": { "type": "string" },
+            "display_name": { "type": "string" },
+            "claimed": { "type": "boolean" }
+          }
+        },
+        "audit": {
+          "type": "object",
+          "required": ["status"],
+          "properties": {
+            "status": {
+              "enum": ["pending", "passed", "failed", "conditional"]
+            },
+            "report_url": { "type": "string", "format": "uri" },
+            "permission_risk_score": { "type": "number" },
+            "overprivilege_ratio": { "type": "number" },
+            "reproducibility": {
+              "enum": ["reproducible", "not_reproducible", "not_attempted"]
+            },
+            "reproducibility_log_url": { "type": "string", "format": "uri" }
+          }
+        },
+        "source": {
+          "type": "object",
+          "required": ["repo"],
+          "properties": {
+            "repo": { "type": "string", "format": "uri" },
+            "commit": { "type": "string" },
+            "license": { "type": "string" }
+          }
+        },
+        "anti_features": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "pq_attestation": {
+          "type": "object",
+          "properties": {
+            "status": { "enum": ["none", "experimental", "verified"] },
+            "algorithm": { "type": "string" },
+            "attestation_url": { "type": "string", "format": "uri" }
+          }
+        }
+      }
+    }
+  }
+}

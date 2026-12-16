@@ -1,0 +1,8 @@
+---
+// TrustLadder — Listed -> Signed -> Audited -> Reproducible -> PQ-attested
+// (handover §3.3). Status uses icon + text + colour, never colour alone.
+const steps = ["Listed", "Signed", "Audited", "Reproducible", "PQ-attested"];
+---
+<ol class="trust-ladder">
+  {steps.map((s) => <li>{s}</li>)}
+</ol>

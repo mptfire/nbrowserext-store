@@ -1,0 +1,14 @@
+{
+  "name": "nbrowserext-store-website",
+  "private": true,
+  "type": "module",
+  "description": "Static storefront for nBrowserExt Store — installed separately from the repo root.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.0.0"
+  }
+}

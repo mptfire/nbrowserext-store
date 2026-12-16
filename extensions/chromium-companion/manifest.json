@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "nBrowserExt Installer",
+  "version": "0.1.0",
+  "description": "Reads signed nBrowserExt catalogs and coordinates extension installation and updates.",
+  "permissions": ["storage", "alarms"],
+  "optional_host_permissions": ["https://*/*"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "nBrowserExt"
+  },
+  "options_page": "options.html"
+}

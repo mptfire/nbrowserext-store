@@ -1,0 +1,27 @@
+{
+  "name": "nbrowserext-store",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Git/NGit-native browser-extension catalog and distribution network (beta scaffold).",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "audit": "tsx src/audit/cli.ts",
+    "build:catalog": "tsx scripts/build-catalog.ts",
+    "build:updates": "tsx scripts/build-updates-json.ts",
+    "pack:chromium": "node scripts/pack.mjs chromium",
+    "pack:firefox": "node scripts/pack.mjs firefox"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.1.0",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}

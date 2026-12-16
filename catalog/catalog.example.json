@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "generated_at": "2026-12-17T00:00:00Z",
+  "catalog_pubkey": "npub1examplecatalogpubkey",
+  "extensions": [
+    {
+      "id": "dev.nbrowserext.ublock-lite",
+      "name": "uBlock Lite",
+      "summary": "A small, auditable content blocker.",
+      "version": "1.2.0",
+      "targets": ["chromium", "firefox"],
+      "package_url": "https://blossom.example/ublock-lite-1.2.0.zip",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "publisher": {
+        "nostr_pubkey": "npub1publisher",
+        "display_name": "Example Maintainer",
+        "claimed": true
+      },
+      "audit": {
+        "status": "passed",
+        "report_url": "https://catalog.example/reports/ublock-lite-1.2.0.json",
+        "permission_risk_score": 12,
+        "overprivilege_ratio": 0.08,
+        "reproducibility": "reproducible",
+        "reproducibility_log_url": "https://verify.example/ublock-lite/1.2.0.json"
+      },
+      "source": {
+        "repo": "https://github.com/example/ublock-lite",
+        "commit": "abc123",
+        "license": "GPL-3.0-only"
+      },
+      "anti_features": [],
+      "pq_attestation": {
+        "status": "experimental",
+        "algorithm": "ML-DSA-87",
+        "attestation_url": "https://catalog.example/pq/ublock-lite.json"
+      }
+    }
+  ]
+}
