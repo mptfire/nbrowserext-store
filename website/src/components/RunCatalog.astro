@@ -1,0 +1,38 @@
+---
+// Run your own catalog — developer workflow steps.
+---
+<section id="run-catalog" class="w-full border-b border-ink/15 py-12 sm:py-16 lg:py-20">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
+      Run your own catalog
+    </h2>
+
+    <div class="space-y-4 text-base leading-relaxed text-ink/80 max-w-2xl">
+      <p>
+        The default catalog is a starting point. Fork the catalog repo, replace the publisher key, and serve your own list. Users add it by URL or pubkey.
+      </p>
+      <p>
+        The client keeps the precedence rule visible. When two catalogs list the same extension, the one the user added first wins.
+      </p>
+    </div>
+
+    <ol class="space-y-3 pt-2 max-w-2xl">
+      <li class="flex items-baseline gap-3.5 bg-surface border border-ink/15 px-4 py-3">
+        <span class="font-mono text-xs font-semibold text-ink/70 shrink-0">01</span>
+        <span class="text-sm sm:text-base text-ink">Fork the catalog repository.</span>
+      </li>
+      <li class="flex items-baseline gap-3.5 bg-surface border border-ink/15 px-4 py-3">
+        <span class="font-mono text-xs font-semibold text-ink/70 shrink-0">02</span>
+        <span class="text-ink font-mono text-xs sm:text-sm">Replace the publisher key in .ngit/release.yaml.</span>
+      </li>
+      <li class="flex items-baseline gap-3.5 bg-surface border border-ink/15 px-4 py-3">
+        <span class="font-mono text-xs font-semibold text-ink/70 shrink-0">03</span>
+        <span class="text-ink font-mono text-xs sm:text-sm">Tag a release and publish with ngit release publish.</span>
+      </li>
+      <li class="flex items-baseline gap-3.5 bg-surface border border-ink/15 px-4 py-3">
+        <span class="font-mono text-xs font-semibold text-ink/70 shrink-0">04</span>
+        <span class="text-sm sm:text-base text-ink">Add your catalog URL in the client's Catalogs tab.</span>
+      </li>
+    </ol>
+  </div>
+</section>

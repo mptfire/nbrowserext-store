@@ -1,0 +1,20 @@
+---
+// Three trust badges — icon + text, inline row (mockup hero).
+import License from "./icons/license.astro";
+import NoTelemetry from "./icons/no-telemetry.astro";
+import DeviceCheck from "./icons/device-check.astro";
+---
+<ul class="pt-4 border-t border-ink/15 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs sm:text-sm font-mono text-ink/85">
+  <li class="inline-flex items-center gap-2">
+    <License class="w-4 h-4 shrink-0" />
+    <span>MIT licensed</span>
+  </li>
+  <li class="inline-flex items-center gap-2">
+    <NoTelemetry class="w-4 h-4 shrink-0" />
+    <span>No telemetry</span>
+  </li>
+  <li class="inline-flex items-center gap-2">
+    <DeviceCheck class="w-4 h-4 shrink-0" />
+    <span>Verification on your device</span>
+  </li>
+</ul>

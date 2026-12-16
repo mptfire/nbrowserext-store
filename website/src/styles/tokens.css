@@ -1,0 +1,92 @@
+/* Design tokens & editorial rules — extracted from the mockup's <style> block.
+   Fonts are SELF-HOSTED (§3.2): SIL OFL 1.1, license files in public/fonts/. */
+
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-latin-700-normal.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/fonts/jetbrains-mono-latin-600-normal.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg-paper: #f7f5ef;
+  --bg-surface: #efece4;
+  --ink-primary: #0b1020;
+  --ink-muted: rgba(11, 16, 32, 0.72);
+  --ink-subtle: rgba(11, 16, 32, 0.56);
+  --rule-hairline: rgba(11, 16, 32, 0.14);
+  --rule-strong: rgba(11, 16, 32, 0.28);
+  --accent-cyan: #33e0ff;
+  --status-audit: #7cffb2;
+  --status-warn: #ffb86b;
+  --status-crit: #ff5c7a;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  overflow-x: hidden;
+  margin: 0;
+}
+
+.font-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Crisp focus outline with single cyan accent */
+*:focus-visible {
+  outline: 2px solid #0b1020;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px #33e0ff;
+}

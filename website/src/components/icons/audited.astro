@@ -1,0 +1,10 @@
+---
+// audited — rect + horizontal rule; visually distinct from `signed`
+// (handover §5.2: signed and audited must not look alike). Used as the
+// "Reproducible Build Log" step icon.
+const { class: className = "w-3.5 h-3.5" } = Astro.props;
+---
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B1020" stroke-width="1.75" stroke-linecap="square" class={className} aria-hidden="true">
+  <rect x="4" y="4" width="16" height="16" />
+  <path d="M8 12H16" />
+</svg>

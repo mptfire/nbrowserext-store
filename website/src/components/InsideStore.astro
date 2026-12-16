@@ -1,0 +1,172 @@
+---
+// Inside the store — six mockup cards with one-line captions.
+// Sample values are illustrative (§2.5).
+const securityReportJson = `{
+  "reproducible": true,
+  "over_privilege_ratio": 0.12,
+  "blocked_combo": false
+}`;
+---
+<section id="inside-store" class="w-full border-b border-ink/15 py-12 sm:py-16 lg:py-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mb-10">
+      <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
+        Inside the store
+      </h2>
+      <p class="mt-1.5 text-base text-ink/75">
+        Everything on one page
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" title="Illustrative sample — not a real listing">
+      <!-- 1. Catalog browse -->
+      <figure class="m-0 flex flex-col">
+        <div class="bg-surface border border-ink/15 p-4 flex-1 flex flex-col justify-between space-y-3">
+          <div class="flex items-center justify-between border-b border-ink/15 pb-2 font-mono text-[11px]">
+            <span>CATALOG VIEW</span>
+            <span class="text-ink/65">3 filters active</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <span class="px-2 py-0.5 bg-ink text-paper">chromium</span>
+            <span class="px-2 py-0.5 bg-paper border border-ink/20">firefox</span>
+            <span class="px-2 py-0.5 bg-audit/40 border border-ink/20">reproducible</span>
+          </div>
+          <div class="space-y-1.5 font-mono text-xs">
+            <div class="bg-paper border border-ink/15 px-2.5 py-1.5 flex items-center justify-between">
+              <span>ublock-lite</span>
+              <span class="text-[11px] px-1.5 py-0.5 bg-audit/35 border border-ink/20">AUDITED</span>
+            </div>
+            <div class="bg-paper border border-ink/15 px-2.5 py-1.5 flex items-center justify-between">
+              <span>cookie-clean</span>
+              <span class="text-[11px] px-1.5 py-0.5 bg-warn/45 border border-ink/20">WARN: HOST</span>
+            </div>
+          </div>
+        </div>
+        <figcaption class="mt-2 text-xs font-mono text-ink/75">
+          <span class="font-semibold text-ink">Catalog browse</span> — Filter by browser, audit status, and reproducibility.
+        </figcaption>
+      </figure>
+
+      <!-- 2. Detail + audit -->
+      <figure class="m-0 flex flex-col">
+        <div class="bg-surface border border-ink/15 p-4 flex-1 flex flex-col justify-between space-y-3">
+          <div class="flex items-center justify-between border-b border-ink/15 pb-2 font-mono text-[11px]">
+            <span>DETAIL + AUDIT</span>
+            <span>v2.4.1</span>
+          </div>
+          <dl class="space-y-1.5 font-mono text-xs">
+            <div class="flex justify-between gap-2 bg-paper px-2.5 py-1 border border-ink/15">
+              <dt class="text-ink/65">publisher</dt>
+              <dd class="truncate">npub1k8d...90pa</dd>
+            </div>
+            <div class="flex justify-between gap-2 bg-paper px-2.5 py-1 border border-ink/15">
+              <dt class="text-ink/65">commit</dt>
+              <dd>c41b09e</dd>
+            </div>
+            <div class="flex justify-between gap-2 bg-paper px-2.5 py-1 border border-ink/15">
+              <dt class="text-ink/65">perms</dt>
+              <dd>storage, tabs</dd>
+            </div>
+          </dl>
+          <div class="font-mono text-[11px] text-ink/75 truncate">
+            sha256:e3b0c44298fc1c149afbf4c8996fb924...
+          </div>
+        </div>
+        <figcaption class="mt-2 text-xs font-mono text-ink/75">
+          <span class="font-semibold text-ink">Detail + audit</span> — Publisher, version, hash, permissions, source commit.
+        </figcaption>
+      </figure>
+
+      <!-- 3. Install sheet -->
+      <figure class="m-0 flex flex-col">
+        <div class="bg-surface border border-ink/15 p-4 flex-1 flex flex-col justify-between space-y-3">
+          <div class="flex items-center justify-between border-b border-ink/15 pb-2 font-mono text-[11px]">
+            <span>INSTALL SHEET</span>
+            <span class="px-1.5 py-0.5 bg-audit/35 border border-ink/20">HASH MATCH</span>
+          </div>
+          <div class="bg-paper border border-ink/15 p-2.5 font-mono text-xs space-y-1">
+            <div class="font-medium">packet-guard v0.9.3</div>
+            <div class="text-[11px] text-ink/70 break-all">sha256:4b227777d4dd1fc61c6f884f48641d02...</div>
+          </div>
+          <div class="flex items-center justify-between gap-2 font-mono text-xs">
+            <span class="px-2.5 py-1 border border-ink/25 bg-paper">Cancel</span>
+            <span class="px-2.5 py-1 bg-ink text-paper border border-ink">Install package</span>
+          </div>
+        </div>
+        <figcaption class="mt-2 text-xs font-mono text-ink/75">
+          <span class="font-semibold text-ink">Install sheet</span> — Exact version and hash before anything is installed.
+        </figcaption>
+      </figure>
+
+      <!-- 4. Update diff -->
+      <figure class="m-0 flex flex-col">
+        <div class="bg-surface border border-ink/15 p-4 flex-1 flex flex-col justify-between space-y-3">
+          <div class="flex items-center justify-between border-b border-ink/15 pb-2 font-mono text-[11px]">
+            <span>UPDATE DIFF</span>
+            <span>v1.2.0 → v1.3.0</span>
+          </div>
+          <div class="space-y-1.5 font-mono text-xs">
+            <div class="bg-warn/40 border border-ink/20 px-2.5 py-1 flex items-center justify-between">
+              <span>+ declarativeNetRequest</span>
+              <span class="text-[11px]">ADDED</span>
+            </div>
+            <div class="bg-paper border border-ink/15 px-2.5 py-1 flex items-center justify-between text-ink/75">
+              <span>- webRequestBlocking</span>
+              <span class="text-[11px]">REMOVED</span>
+            </div>
+          </div>
+          <div class="font-mono text-[11px] text-ink/70">
+            Review delta prior to applying update.
+          </div>
+        </div>
+        <figcaption class="mt-2 text-xs font-mono text-ink/75">
+          <span class="font-semibold text-ink">Update diff</span> — Permissions added or removed, shown before you accept.
+        </figcaption>
+      </figure>
+
+      <!-- 5. Catalogs -->
+      <figure class="m-0 flex flex-col">
+        <div class="bg-surface border border-ink/15 p-4 flex-1 flex flex-col justify-between space-y-3">
+          <div class="flex items-center justify-between border-b border-ink/15 pb-2 font-mono text-[11px]">
+            <span>CATALOGS</span>
+            <span>PRECEDENCE 1..N</span>
+          </div>
+          <div class="space-y-1.5 font-mono text-xs">
+            <div class="bg-paper border border-ink/20 px-2.5 py-1.5 flex items-center justify-between">
+              <span class="truncate">#1 org.example/cat</span>
+              <span class="text-[11px] px-1.5 py-0.5 bg-cyan/40 border border-ink/20">FIRST WINS</span>
+            </div>
+            <div class="bg-paper border border-ink/15 px-2.5 py-1.5 flex items-center justify-between text-ink/75">
+              <span class="truncate">#2 default.ngit.cat</span>
+              <span class="text-[11px]">FALLBACK</span>
+            </div>
+          </div>
+          <div class="font-mono text-[11px] text-ink/70">
+            Add by URL or Nostr pubkey.
+          </div>
+        </div>
+        <figcaption class="mt-2 text-xs font-mono text-ink/75">
+          <span class="font-semibold text-ink">Catalogs</span> — Add, remove, or run your own catalog.
+        </figcaption>
+      </figure>
+
+      <!-- 6. Security report -->
+      <figure class="m-0 flex flex-col">
+        <div class="bg-surface border border-ink/15 p-4 flex-1 flex flex-col justify-between space-y-3">
+          <div class="flex items-center justify-between border-b border-ink/15 pb-2 font-mono text-[11px]">
+            <span>SECURITY REPORT</span>
+            <span>report.json</span>
+          </div>
+          <pre class="bg-paper border border-ink/15 p-2.5 font-mono text-[11px] leading-snug overflow-x-auto text-ink"><code>{securityReportJson}</code></pre>
+          <div class="flex items-center gap-1.5 font-mono text-[11px]">
+            <span class="inline-block w-2 h-2 bg-crit border border-ink/30" aria-hidden="true"></span>
+            <span>debugger + nativeMessaging = blocked</span>
+          </div>
+        </div>
+        <figcaption class="mt-2 text-xs font-mono text-ink/75">
+          <span class="font-semibold text-ink">Security report</span> — The generated audit report, not a badge.
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,104 @@
+---
+// Hero — eyebrow, H1, gated subhead (§2.4/§3.10), CTAs, latest link,
+// trust badges, and the detail-page screenshot frame (visual mockup,
+// illustrative sample data per §2.5).
+import { site } from "../config/site";
+import TrustBadges from "./TrustBadges.astro";
+import TrustLadder from "./TrustLadder.astro";
+import Check from "./icons/check.astro";
+---
+<section id="top" class="w-full border-b border-ink/15 py-12 sm:py-16 lg:py-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+      <div class="lg:col-span-6 space-y-6">
+        <p class="font-mono text-xs uppercase tracking-wider text-ink/70">
+          Open-source browser-extension catalog
+        </p>
+
+        <h1 class="text-4xl sm:text-5xl lg:text-[3.35rem] font-semibold tracking-tight leading-[1.08] text-ink">
+          Extensions without a gatekeeper.
+        </h1>
+
+        <p class="text-base sm:text-lg leading-relaxed text-ink/80 max-w-xl">
+          {
+            site.features.reproducibleBuilds
+              ? "A signed, reproducible catalog for Chromium and Firefox, with verification on your device and no accounts."
+              : "A signed catalog for Chromium and Firefox, with verification on your device and no accounts."
+          }
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href="#inside-store"
+            class="inline-flex items-center justify-center px-5 py-3 text-sm font-medium bg-ink text-paper border border-ink hover:bg-cyan hover:text-ink transition-colors"
+          >
+            Browse the catalog
+          </a>
+          <a
+            href="#run-catalog"
+            class="inline-flex items-center justify-center px-5 py-3 text-sm font-medium bg-paper text-ink border border-ink/30 hover:border-ink transition-colors"
+          >
+            Publish an extension
+          </a>
+        </div>
+
+        <p class="font-mono text-xs text-ink/75">
+          <a href="#verify-yourself" class="hover:text-ink underline underline-offset-4 decoration-ink/30 hover:decoration-ink">
+            Latest: catalog v1 →
+          </a>
+        </p>
+
+        <TrustBadges />
+      </div>
+
+      <div class="lg:col-span-6">
+        <figure class="m-0" title="Illustrative sample — not a real listing">
+          <div class="bg-surface border border-ink/20 p-4 sm:p-5">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-ink/15">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-xs px-2 py-0.5 bg-paper border border-ink/20 text-ink">v1.2.0</span>
+                <span class="font-mono text-xs text-ink/70">Chromium · Firefox</span>
+              </div>
+              <span class="inline-flex items-center gap-1.5 font-mono text-xs px-2 py-0.5 bg-audit/35 border border-ink/25 text-ink">
+                <Check class="w-3.5 h-3.5" />
+                <span>Reproducible &amp; Signed</span>
+              </span>
+            </div>
+
+            <div class="py-3.5 border-b border-ink/15 flex items-baseline justify-between gap-3">
+              <div>
+                <div class="text-base sm:text-lg font-semibold text-ink">ublock-lite</div>
+                <div class="font-mono text-xs text-ink/70 mt-0.5">
+                  pub: npub1q9x7...4k2m · commit: <span class="text-ink">8a4e91c</span>
+                </div>
+              </div>
+              <span class="font-mono text-xs text-ink/70 shrink-0">risk: 1.4/10</span>
+            </div>
+
+            <TrustLadder />
+
+            <div class="pt-3.5 space-y-3">
+              <div class="bg-paper border border-ink/15 px-3 py-2 font-mono text-[11px] sm:text-xs break-all text-ink">
+                <span class="text-ink/60 select-none">sha256:</span>9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="font-mono text-[11px] text-ink/70">
+                  pkg: ublock-lite-1.2.0.zip · 412 KB
+                </span>
+                <span class="font-mono text-xs px-3 py-1.5 bg-ink text-paper border border-ink">
+                  Install sheet ready
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <figcaption class="mt-2.5 font-mono text-xs text-ink/70">
+            Store detail page showing an extension's audit report and install sheet.
+          </figcaption>
+        </figure>
+      </div>
+
+    </div>
+  </div>
+</section>

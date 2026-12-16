@@ -1,0 +1,24 @@
+---
+// Status toast — replaces alert() (§2.3: keep as a small status component).
+// Shown/hidden by src/scripts/copy.ts; dismiss via data-toast-dismiss.
+---
+<div
+  id="status-toast"
+  role="status"
+  aria-live="polite"
+  class="fixed bottom-4 right-4 z-50 hidden max-w-md bg-ink text-paper border border-ink px-4 py-3 text-xs font-mono"
+>
+  <div class="flex items-center justify-between gap-4">
+    <div class="flex items-center gap-2">
+      <span class="inline-block w-2 h-2 bg-cyan" aria-hidden="true"></span>
+      <span id="status-toast-text">Copied to clipboard.</span>
+    </div>
+    <button
+      type="button"
+      data-toast-dismiss
+      class="text-paper/70 hover:text-paper underline cursor-pointer"
+    >
+      Dismiss
+    </button>
+  </div>
+</div>

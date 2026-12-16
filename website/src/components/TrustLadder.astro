@@ -1,8 +1,44 @@
 ---
-// TrustLadder — Listed -> Signed -> Audited -> Reproducible -> PQ-attested
-// (handover §3.3). Status uses icon + text + colour, never colour alone.
-const steps = ["Listed", "Signed", "Audited", "Reproducible", "PQ-attested"];
+// TrustLadder — visual mockup inside the hero screenshot frame only
+// (senior-dev §3.5: do not build a real TrustLadder until /store/[id] needs it).
+// Sample data is illustrative (§2.5).
+import TaggedCommit from "./icons/tagged-commit.astro";
+import Audited from "./icons/audited.astro";
+import PublisherKey from "./icons/publisher-key.astro";
+import Check from "./icons/check.astro";
 ---
-<ol class="trust-ladder">
-  {steps.map((s) => <li>{s}</li>)}
-</ol>
+<div class="py-3.5 border-b border-ink/15">
+  <div class="font-mono text-[11px] uppercase tracking-wider text-ink/65 mb-2.5">
+    Trust ladder
+  </div>
+  <ol class="space-y-2 text-xs font-mono" title="Illustrative sample — not a real listing">
+    <li class="flex items-center justify-between gap-2 bg-paper px-2.5 py-1.5 border border-ink/15">
+      <span class="inline-flex items-center gap-2">
+        <TaggedCommit class="w-3.5 h-3.5" />
+        <span>1. Tagged Git Commit</span>
+      </span>
+      <span class="px-1.5 py-0.5 bg-audit/40 border border-ink/20 text-[11px]">VERIFIED</span>
+    </li>
+    <li class="flex items-center justify-between gap-2 bg-paper px-2.5 py-1.5 border border-ink/15">
+      <span class="inline-flex items-center gap-2">
+        <Audited class="w-3.5 h-3.5" />
+        <span>2. Reproducible Build Log</span>
+      </span>
+      <span class="px-1.5 py-0.5 bg-audit/40 border border-ink/20 text-[11px]">MATCH</span>
+    </li>
+    <li class="flex items-center justify-between gap-2 bg-paper px-2.5 py-1.5 border border-ink/15">
+      <span class="inline-flex items-center gap-2">
+        <PublisherKey class="w-3.5 h-3.5" />
+        <span>3. Publisher Key Signature</span>
+      </span>
+      <span class="px-1.5 py-0.5 bg-audit/40 border border-ink/20 text-[11px]">VALID</span>
+    </li>
+    <li class="flex items-center justify-between gap-2 bg-paper px-2.5 py-1.5 border border-ink/15">
+      <span class="inline-flex items-center gap-2">
+        <Check class="w-3.5 h-3.5" />
+        <span>4. Local Device Hash Check</span>
+      </span>
+      <span class="px-1.5 py-0.5 bg-cyan/40 border border-ink/25 text-[11px]">ON-DEVICE</span>
+    </li>
+  </ol>
+</div>

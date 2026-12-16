@@ -1,0 +1,42 @@
+---
+// Verify it yourself — real URLs from site config (DNS correction 2026-12-17):
+// blossom.firewisp.de for packages, same-origin /reports/ for audit JSON.
+import { site } from "../config/site";
+import CopyButton from "./CopyButton.astro";
+
+const pkgUrl = `${site.blossomUrl}/ublock-lite-1.2.0.zip`;
+const reportUrl = `${site.baseUrl}/reports/ublock-lite-1.2.0.json`;
+---
+<section id="verify-yourself" class="w-full border-b border-ink/15 py-12 sm:py-16 lg:py-20">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+    <div>
+      <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
+        Verify it yourself
+      </h2>
+      <p class="mt-2.5 text-base leading-relaxed text-ink/80 max-w-2xl">
+        Every listing publishes the package URL and its SHA-256. You do not have to trust the store to check a download.
+      </p>
+    </div>
+
+    <div class="bg-surface border border-ink/20 p-4 sm:p-5 relative">
+      <div class="flex items-center justify-between mb-2">
+        <span class="font-mono text-[11px] uppercase tracking-wider text-ink/60">Package hash check</span>
+        <CopyButton target="#cmd-package-hash" label="Copy package hash command" />
+      </div>
+      <pre class="font-mono text-xs sm:text-sm leading-relaxed text-ink overflow-x-auto m-0"><code id="cmd-package-hash">curl -sL {pkgUrl} | shasum -a 256
+# compare with the hash in the signed catalog entry</code></pre>
+    </div>
+
+    <div class="bg-surface border border-ink/20 p-4 sm:p-5 relative">
+      <div class="flex items-center justify-between mb-2">
+        <span class="font-mono text-[11px] uppercase tracking-wider text-ink/60">Audit report</span>
+        <CopyButton target="#cmd-audit-report" label="Copy audit report command" />
+      </div>
+      <pre class="font-mono text-xs sm:text-sm leading-relaxed text-ink overflow-x-auto m-0"><code id="cmd-audit-report">curl -sL {reportUrl} | jq .</code></pre>
+    </div>
+
+    <p class="font-mono text-xs text-ink/75">
+      The catalog signature and the reproducibility log are separate files. Both are linked from the listing.
+    </p>
+  </div>
+</section>

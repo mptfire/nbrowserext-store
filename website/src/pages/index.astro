@@ -1,17 +1,54 @@
 ---
-// Landing placeholder — full page map in handover §3.2. No analytics, no
-// cookies, no third-party requests, local catalog search only.
+// Landing page — assembles the §3.5 component set. View switcher, tokens
+// sheet, canvas exports and the fake mobile frame from the mockup are
+// intentionally absent (§2.3: workspace tools, not product).
+import "../styles/tokens.css";
+import "../styles/global.css";
+import SkipLink from "../components/SkipLink.astro";
+import Nav from "../components/Nav.astro";
+import Hero from "../components/Hero.astro";
+import InsideStore from "../components/InsideStore.astro";
+import FeatureGrid from "../components/FeatureGrid.astro";
+import VerifyYourself from "../components/VerifyYourself.astro";
+import Standards from "../components/Standards.astro";
+import RunCatalog from "../components/RunCatalog.astro";
+import PostQuantumCallout from "../components/PostQuantumCallout.astro";
+import FinalCta from "../components/FinalCta.astro";
+import Footer from "../components/Footer.astro";
+import Toast from "../components/Toast.astro";
 ---
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>nBrowserExt Store</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>nBrowserExt Store — Open-source browser-extension catalog</title>
+    <meta
+      name="description"
+      content="A signed catalog for Chromium and Firefox, with verification on your device and no accounts."
+    />
+    <meta property="og:title" content="Extensions without a gatekeeper." />
+    <meta
+      property="og:description"
+      content="A signed catalog for Chromium and Firefox, with verification on your device and no accounts."
+    />
+    <!-- TODO(§3.8): og:image pending — generate public/og/og-1200x630.png via scripts/og.mjs -->
   </head>
-  <body>
-    <main>
-      <h1>Extensions without a gatekeeper.</h1>
-      <p>A signed, reproducible catalog for Chromium and Firefox. Beta scaffold placeholder.</p>
+  <body class="bg-paper text-ink antialiased selection:bg-cyan selection:text-ink">
+    <SkipLink />
+    <Nav />
+    <main id="main-content" tabindex="-1">
+      <Hero />
+      <InsideStore />
+      <FeatureGrid />
+      <VerifyYourself />
+      <Standards />
+      <RunCatalog />
+      <PostQuantumCallout />
+      <FinalCta />
     </main>
+    <Footer />
+    <Toast />
+    <script>import "../scripts/copy";</script>
   </body>
 </html>

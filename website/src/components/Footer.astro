@@ -1,0 +1,19 @@
+---
+// Footer. Launch TBDs (senior-dev open items): public repo URL and Privacy
+// page do not exist yet — links carry explanatory titles instead of 404s.
+// The mockup's "Brand" link was a workspace view-switcher control (§2.3) — removed.
+import { site } from "../config/site";
+---
+<footer class="w-full bg-paper py-8">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-ink/75">
+    <div>
+      nBrowserExt Store · open source under the MIT License · © 2026
+    </div>
+    <div class="flex flex-wrap items-center gap-5 font-mono text-xs">
+      <a href={site.repoUrl} title="Public source repository — TBD before launch" class="hover:text-ink underline underline-offset-4 decoration-ink/25 hover:decoration-ink">GitHub</a>
+      <a href="#inside-store" class="hover:text-ink underline underline-offset-4 decoration-ink/25 hover:decoration-ink">Catalog</a>
+      <a href={site.supportUrl} class="hover:text-ink underline underline-offset-4 decoration-ink/25 hover:decoration-ink">Support</a>
+      <a href="#top" title="Privacy page pending (launch item)" class="hover:text-ink underline underline-offset-4 decoration-ink/25 hover:decoration-ink">Privacy</a>
+    </div>
+  </div>
+</footer>

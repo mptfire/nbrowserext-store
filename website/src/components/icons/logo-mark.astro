@@ -1,0 +1,21 @@
+---
+// LogoMark — lowercase n inside an open browser-frame with a deliberate gap
+// (no gatekeeper). Handover §5.1.
+const { class: className = "w-6 h-6" } = Astro.props;
+---
+<svg
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="#0B1020"
+  stroke-width="1.75"
+  stroke-linecap="square"
+  stroke-linejoin="miter"
+  class={className}
+  aria-hidden="true"
+>
+  <path d="M20 3H4V21H20V9" />
+  <path d="M8.5 16.5V10.5" />
+  <path d="M8.5 12.2C8.5 10.9 9.5 10.2 10.8 10.2C12.2 10.2 13 11.1 13 12.6V16.5" />
+</svg>

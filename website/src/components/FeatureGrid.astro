@@ -1,0 +1,130 @@
+---
+// Feature grid — copy gated by site.features.* (§2.4/§3.10).
+// shipped → present tense, no badge. planned/in progress → future tense +
+// "Planned"/"In progress" badge (icon + text + colour, never colour alone).
+import { site } from "../config/site";
+import Signed from "./icons/signed.astro";
+import DeviceCheck from "./icons/device-check.astro";
+import Permission from "./icons/permission.astro";
+import Reproducible from "./icons/reproducible.astro";
+import DataDiff from "./icons/data-diff.astro";
+import DecentralizedCatalog from "./icons/decentralized-catalog.astro";
+import Warn from "./icons/warn.astro";
+
+const permissionScoring = site.features.permissionScoring;
+const reproducibleBuilds = site.features.reproducibleBuilds;
+const dataCollectionDiff = site.features.dataCollectionDiff;
+---
+<section id="whats-inside" class="w-full border-b border-ink/15 py-12 sm:py-16 lg:py-20">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mb-10">
+      <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">
+        Built for verification, from the commit up
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Signed catalogs (shipped: signature code + pinning are implemented) -->
+      <article class="bg-surface border border-ink/15 p-6 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-semibold text-ink">Signed catalogs</h3>
+          <Signed class="w-5 h-5 shrink-0" />
+        </div>
+        <p class="text-sm leading-relaxed text-ink/80">
+          The catalog is signed with the catalog publisher's key. Your client checks the signature before it reads a single listing. A catalog you added first wins over one you added later.
+        </p>
+      </article>
+
+      <!-- On-device hash verification (shipped: verifyPackage + acceptance test) -->
+      <article class="bg-surface border border-ink/15 p-6 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-semibold text-ink">On-device hash verification</h3>
+          <DeviceCheck class="w-5 h-5 shrink-0" />
+        </div>
+        <p class="text-sm leading-relaxed text-ink/80">
+          Every package is fetched and hashed locally. The SHA-256 must match the signed listing before the install sheet appears. No server decides what you install.
+        </p>
+      </article>
+
+      <!-- Permission scoring (gated) -->
+      <article class="bg-surface border border-ink/15 p-6 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-semibold text-ink">Permission scoring</h3>
+          <Permission class="w-5 h-5 shrink-0" />
+        </div>
+        {
+          !permissionScoring && (
+            <span class="inline-flex items-center gap-1.5 self-start font-mono text-[11px] px-2 py-0.5 bg-warn/45 border border-ink/25 text-ink">
+              <Warn class="w-3 h-3" />
+              <span>Planned</span>
+            </span>
+          )
+        }
+        <p class="text-sm leading-relaxed text-ink/80">
+          {
+            permissionScoring
+              ? "Each extension gets a permission risk score and an over-privilege ratio, computed from its manifest and observed API use. Critical combinations like debugger + nativeMessaging block audited status."
+              : "Each extension will get a permission risk score and an over-privilege ratio, computed from its manifest and observed API use. Critical combinations like debugger + nativeMessaging will block audited status."
+          }
+        </p>
+      </article>
+
+      <!-- Reproducible builds (gated) -->
+      <article class="bg-surface border border-ink/15 p-6 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-semibold text-ink">Reproducible builds</h3>
+          <Reproducible class="w-5 h-5 shrink-0" />
+        </div>
+        {
+          !reproducibleBuilds && (
+            <span class="inline-flex items-center gap-1.5 self-start font-mono text-[11px] px-2 py-0.5 bg-warn/45 border border-ink/25 text-ink">
+              <Warn class="w-3 h-3" />
+              <span>Planned</span>
+            </span>
+          )
+        }
+        <p class="text-sm leading-relaxed text-ink/80">
+          {
+            reproducibleBuilds
+              ? "The catalog rebuilds from the tagged commit and compares the hash to the uploaded package. A mismatch means the release is not promoted. Verification logs are public JSON."
+              : "The catalog will rebuild from the tagged commit and compare the hash to the uploaded package. A mismatch will mean the release is not promoted. Verification logs will be public JSON."
+          }
+        </p>
+      </article>
+
+      <!-- Data-collection diff (gated) -->
+      <article class="bg-surface border border-ink/15 p-6 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-semibold text-ink">Data-collection diff</h3>
+          <DataDiff class="w-5 h-5 shrink-0" />
+        </div>
+        {
+          !dataCollectionDiff && (
+            <span class="inline-flex items-center gap-1.5 self-start font-mono text-[11px] px-2 py-0.5 bg-warn/45 border border-ink/25 text-ink">
+              <Warn class="w-3 h-3" />
+              <span>Planned</span>
+            </span>
+          )
+        }
+        <p class="text-sm leading-relaxed text-ink/80">
+          {
+            dataCollectionDiff
+              ? "Declared categories are compared against observed API use. Mismatches are shown on the listing page, not buried in a policy."
+              : "Declared categories will be compared against observed API use. Mismatches will be shown on the listing page, not buried in a policy."
+          }
+        </p>
+      </article>
+
+      <!-- Replaceable catalogs (shipped: companion options + precedence design) -->
+      <article class="bg-surface border border-ink/15 p-6 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-semibold text-ink">Replaceable catalogs</h3>
+          <DecentralizedCatalog class="w-5 h-5 shrink-0" />
+        </div>
+        <p class="text-sm leading-relaxed text-ink/80">
+          Point the client at a different catalog by URL or pubkey. Run your own. Precedence is documented, not hidden.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,29 @@
+---
+// Primary navigation. Links point to section anchors until the §3.2 page map
+// ships (senior-dev §3.11: no dead 404 nav during beta launch).
+import LogoMark from "./icons/logo-mark.astro";
+---
+<nav aria-label="Primary navigation" class="w-full border-b border-ink/15 bg-paper">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+    <a
+      href="#top"
+      class="inline-flex items-center gap-2.5 text-ink font-semibold tracking-tight text-sm sm:text-base whitespace-nowrap shrink-0"
+    >
+      <LogoMark class="w-6 h-6 shrink-0" />
+      <span>nBrowserExt Store</span>
+    </a>
+
+    <div class="flex items-center gap-3 sm:gap-5 lg:gap-6 text-xs sm:text-sm text-ink/80 overflow-x-auto no-scrollbar">
+      <a href="#inside-store" class="hover:text-ink transition-colors whitespace-nowrap py-1">Catalog</a>
+      <a href="#run-catalog" class="hover:text-ink transition-colors whitespace-nowrap py-1">Publish</a>
+      <a href="#whats-inside" class="hover:text-ink transition-colors whitespace-nowrap py-1">Security</a>
+      <a href="#post-quantum" class="hover:text-ink transition-colors whitespace-nowrap py-1">Post-quantum</a>
+      <a href="#verify-yourself" class="hover:text-ink transition-colors whitespace-nowrap py-1">Docs</a>
+    </div>
+  </div>
+</nav>
+
+<style is:global>
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { scrollbar-width: none; }
+</style>

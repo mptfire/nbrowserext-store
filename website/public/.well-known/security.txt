@@ -1,6 +1,7 @@
-Contact: mailto:security@nbrowserext.example
+Contact: mailto:TBD@firewisp.de
 Expires: 2027-12-17T00:00:00.000Z
 Preferred-Languages: en
-Canonical: https://nbrowserext.example/.well-known/security.txt
+Canonical: https://nbrowserextstore.firewisp.de/.well-known/security.txt
 
-# Placeholder contact — replace with a monitored address before any public release.
+# Placeholder contact (TBD@firewisp.de) — replace with a monitored firewisp.de
+# mailbox before launch (owner decision, open item #6 of the senior-dev list).

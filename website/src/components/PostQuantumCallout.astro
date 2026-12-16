@@ -1,0 +1,25 @@
+---
+// Post-quantum, honestly. Includes the handover-required sentence
+// (website acceptance check, §3.4): current release signatures use secp256k1;
+// ML-DSA attestation is experimental and does not make the store PQ-secure.
+---
+<section id="post-quantum" class="w-full border-b border-ink/15 py-12 sm:py-16">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-surface border border-ink/20 p-6 sm:p-7 max-w-2xl space-y-3">
+      <h2 class="text-xl font-semibold tracking-tight text-ink">
+        Post-quantum, honestly
+      </h2>
+      <p class="text-sm sm:text-base leading-relaxed text-ink/80">
+        Publisher attestation with ML-DSA-87 is experimental. Current catalog and Nostr event signatures still use secp256k1. The roadmap is a hybrid migration, not a claim that the store is quantum-proof.
+      </p>
+      <div class="pt-1">
+        <a
+          href="#verify-yourself"
+          class="font-mono text-xs sm:text-sm text-ink underline underline-offset-4 decoration-ink/40 hover:decoration-ink"
+        >
+          Read the post-quantum page →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
