@@ -14,6 +14,13 @@
 staging.nbrowserextstore.mptfire.de {
 	root * /srv/staging.nbrowserextstore.mptfire.de
 	header {
+		Cache-Control "no-cache"
+	}
+	@immutable path /_astro/* /og/* /packages/* /reports/* /ext/* /icons/* /fonts/* /favicon*
+	header @immutable {
+		Cache-Control "public, max-age=3600"
+	}
+	header {
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"
 		X-Content-Type-Options "nosniff"
 		Referrer-Policy "no-referrer"
@@ -38,6 +45,13 @@ staging.nbrowserextstore.mptfire.de {
 
 nbrowserextstore.mptfire.de {
 	root * /srv/nbrowserextstore.mptfire.de
+	header {
+		Cache-Control "no-cache"
+	}
+	@immutable path /_astro/* /og/* /packages/* /reports/* /ext/* /icons/* /fonts/* /favicon*
+	header @immutable {
+		Cache-Control "public, max-age=3600"
+	}
 	header {
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"
 		X-Content-Type-Options "nosniff"
