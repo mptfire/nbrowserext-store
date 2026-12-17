@@ -398,13 +398,23 @@ function renderSheet(): void {
   if (sheet.prevCandidate) {
     const diff = diffUpdates(sheet.prevCandidate, sheet.cand);
     const lines = diffSummary(diff);
+    inner.append(h("h3", {}, "Update diff"));
+    if (lines.length === 0) {
+      inner.append(h("div", { class: "mono muted" }, "no permission / publisher / data changes"));
+    } else {
+      const ul = h("ul", { style: "list-style: none; padding: 0; margin: 4px 0" });
+      for (const line of lines) {
+        const li = h("li", { style: "padding: 3px 6px; margin: 2px 0; font-family: ui-monospace, monospace; font-size: 11px; border: 1px solid rgba(11,16,32,.14)" });
+        li.style.background = line.startsWith("+") || line.startsWith("!") ? "rgba(255,184,107,.2)" : "rgba(124,255,178,.2)";
+        li.textContent = line;
+        ul.append(li);
+      }
+      inner.append(ul);
+    }
     inner.append(
-      h("h3", {}, "Update diff"),
-      lines.length
-        ? h("div", { class: "mono", style: "white-space: pre-wrap" }, lines.join("\n"))
-        : h("div", { class: "mono muted" }, "no permission / publisher / data changes"),
       diff.requiresExplicitConsent
-        ? h("div", { class: "mono bad" }, "Explicit consent required (permission widening or publisher change).")
+        ? h("div", { class: "mono bad", style: "padding: 4px 6px; border: 1px solid #a81b3a; background: rgba(255,92,122,.12); margin-top: 4px" },
+            "⚠ Explicit consent required (permission widening or publisher change).")
         : h("span", {})
     );
   }

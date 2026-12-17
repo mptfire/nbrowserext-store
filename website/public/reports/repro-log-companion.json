@@ -1,0 +1,35 @@
+{
+  "started_at": "2026-12-17T00:32:48.486Z",
+  "steps": [
+    {
+      "name": "clean workspace",
+      "ok": true,
+      "ms": 0,
+      "out": ""
+    },
+    {
+      "name": "clone from Gitea at HEAD",
+      "ok": true,
+      "ms": 411,
+      "out": ""
+    },
+    {
+      "name": "npm ci (lockfile-pinned)",
+      "ok": true,
+      "ms": 594,
+      "out": ""
+    },
+    {
+      "name": "deterministic pack in clean checkout",
+      "ok": true,
+      "ms": 59,
+      "out": "packed /tmp/nbre-rebuild/dist/nbrowserext-installer-0.1.0-chromium.zip (deterministic: staged copy, mtime=1767225600, sorted, zip -X)\n"
+    }
+  ],
+  "errors": [],
+  "commit": "348a40d61b060316ad02a770d156dcad27e0a03d",
+  "expected_sha256": "e7c29f598a2c4ffbaff88ddcedc98e3ca08994143fffa25191e3f896b17826e8",
+  "actual_sha256": "e7c29f598a2c4ffbaff88ddcedc98e3ca08994143fffa25191e3f896b17826e8",
+  "match": true,
+  "finished_at": "2026-12-17T00:32:49.553Z"
+}

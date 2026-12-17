@@ -6,7 +6,7 @@
     {
       "id": "dev.nbrowserext.scrapper-wallet",
       "name": "Scrapper Wallet (Beta)",
-      "summary": "Scruple (XSL) browser-extension wallet \u2014 Local Scrap Zaps and SWC pairing. Public beta; use small amounts only.",
+      "summary": "Scruple (XSL) browser-extension wallet — Local Scrap Zaps and SWC pairing. Public beta; use small amounts only.",
       "version": "0.2.0-beta.1",
       "targets": [
         "chromium",
@@ -157,5 +157,5 @@
     }
   ],
   "canonicalization": "RFC8785",
-  "signature": "CO+qHb2qOfRVWvD4Ee8t1KtcdgrEgpzO5NhcqnGilSO4J5Z1hB7B/CRLHiG8r1CDmS+iUZ6PzWKuf0G74hOruw=="
+  "signature": "XNmYZrKiImzyoLyu0V07+5i/2f1oHcBSRtIGxIYkCOfifH01iFHy+fKmPiZFebwqCR2w3gPPo2xzGPBlpiNo5g=="
 }
