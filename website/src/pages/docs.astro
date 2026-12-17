@@ -50,10 +50,14 @@ import Layout from "../components/Layout.astro";
 
       <h3 class="text-lg font-semibold text-ink pt-4">Firefox</h3>
       <ul class="list-disc pl-6 space-y-2 text-base leading-relaxed text-ink/80">
-        <li>Release Firefox requires AMO signing for permanent installs; a signed XPI can use an HTTPS
-          <span class="font-mono text-sm">update_url</span> + <span class="font-mono text-sm">updates.json</span> (gecko id keyed).</li>
-        <li><span class="font-mono text-sm">data_collection_permissions</span> must be declared on AMO submissions.</li>
-        <li>Honest status: the Firefox channel is <em>not built yet</em> (roadmap M3).</li>
+        <li>The Firefox channel is built: unsigned XPI + HTTPS <span class="font-mono text-sm">update_url</span> +
+          <span class="font-mono text-sm">updates.json</span> (gecko id keyed) per listing.</li>
+        <li><strong class="text-ink">Workaround disclosure:</strong> the XPI is <em>not</em> AMO-signed. It installs on
+          Firefox <strong class="text-ink">Developer / Nightly / ESR</strong>, or on any profile with
+          <span class="font-mono text-sm">xpinstall.signatures.required = false</span> (advanced users). It does
+          <strong class="text-ink">not</strong> install on release Firefox without that change.</li>
+        <li><span class="font-mono text-sm">data_collection_permissions</span> is declared in the manifests
+          (required for AMO submissions, which remain an open option for release-Firefox support).</li>
       </ul>
 
       <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">More</h2>
