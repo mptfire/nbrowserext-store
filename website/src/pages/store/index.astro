@@ -84,7 +84,7 @@ function readReport(reportUrl?: string): any | null {
                   </div>
                   <p class="text-sm leading-relaxed text-ink/80">{ext.summary}</p>
                   {ext.screenshots?.length ? (
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="screenshot-grid grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {ext.screenshots.map((shot: string, i: number) => (
                         <figure class="m-0 bg-paper border border-ink/15 p-2">
                           <img

@@ -17,9 +17,10 @@ interface Props {
 }
 const { title, description, path } = Astro.props;
 const canonical = new URL(path, site.baseUrl).href;
+const isStoreGrid = path === "/store";
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" class={isStoreGrid ? "store-grid-page" : undefined}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
