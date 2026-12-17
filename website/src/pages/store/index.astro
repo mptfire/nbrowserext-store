@@ -52,6 +52,10 @@ function readReport(reportUrl?: string): any | null {
               class="w-full max-w-md bg-paper border border-ink/30 px-3 py-2 text-sm text-ink font-mono"
             />
             <p id="store-search-status" role="status" aria-live="polite" class="font-mono text-xs text-ink/70"></p>
+            <div class="flex items-center gap-1 pt-1" role="group" aria-label="Listing view">
+              <button type="button" data-view="list" class="store-view-btn" aria-pressed="true">List</button>
+              <button type="button" data-view="grid" class="store-view-btn" aria-pressed="false">Grid</button>
+            </div>
           </div>
         ) : null
       }
@@ -60,7 +64,7 @@ function readReport(reportUrl?: string): any | null {
         extensions.length === 0 ? (
           <p class="font-mono text-sm text-ink/70">No extensions are listed yet.</p>
         ) : (
-          <ul class="space-y-6 list-none p-0 m-0">
+          <ul id="store-list" class="space-y-6 list-none p-0 m-0">
             {extensions.map((ext) => {
               const report = readReport(ext.audit?.report_url);
               return (
@@ -99,6 +103,7 @@ function readReport(reportUrl?: string): any | null {
                       Detail &amp; install →
                     </a>
                   </p>
+                  <div class="store-detail space-y-4">
                   <dl class="grid grid-cols-1 sm:grid-cols-[9rem_1fr] gap-x-3 gap-y-1.5 text-xs sm:text-sm font-mono">
                     <dt class="text-ink/60">id</dt>
                     <dd class="break-all">{ext.id}</dd>
@@ -184,6 +189,7 @@ function readReport(reportUrl?: string): any | null {
                       </dl>
                     </div>
                   ) : null}
+                  </div>
                 </li>
               );
             })}
@@ -196,4 +202,6 @@ function readReport(reportUrl?: string): any | null {
     </div>
   </section>
   <script is:inline defer src="/scripts/store-search.js"></script>
+  <script is:inline defer src="/scripts/store-view.js"></script>
+
 </Layout>
