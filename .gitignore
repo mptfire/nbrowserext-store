@@ -9,3 +9,5 @@ extensions/chromium-companion/background.js
 extensions/chromium-companion/popup.js
 extensions/chromium-companion/options.js
 .pack-stage/
+
+website/public/catalog.json

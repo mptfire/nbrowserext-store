@@ -1,0 +1,17 @@
+{
+  "id": "dev.nbrowserext.scrapper-wallet",
+  "version": "0.2.0-beta.1",
+  "status": "passed",
+  "permissionRiskScore": 41,
+  "overprivilegeRatio": 0,
+  "signingIdentity": "unknown",
+  "reproducibility": "not_attempted",
+  "declaredData": [],
+  "observedData": [],
+  "discrepancies": [
+    "remote URL reference in bundled script background.js — review for remotely hosted code (MV3)",
+    "remote URL reference in bundled script popup.js — review for remotely hosted code (MV3)"
+  ],
+  "criticalFindings": [],
+  "generatedAt": "2026-12-17T01:16:44.401Z"
+}

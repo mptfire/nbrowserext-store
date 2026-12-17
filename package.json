@@ -21,7 +21,12 @@
     "verify:rebuild": "node scripts/rebuild-verify.mjs",
     "generate:key": "node scripts/generate-catalog-key.mjs",
     "vanity:key": "node scripts/vanity-catalog-key.mjs",
-    "sign:catalog": "tsx scripts/sign-catalog.mjs"
+    "sign:catalog": "tsx scripts/sign-catalog.mjs",
+    "pack:crx": "node scripts/pack-crx.mjs",
+    "build:update-xml": "node scripts/build-update-xml.mjs",
+    "blossom:put": "node scripts/blossom-put.mjs",
+    "verify:catalog": "node scripts/verify-catalog.mjs",
+    "deploy:staging": "bash scripts/deploy-staging.sh"
   },
   "devDependencies": {
     "@noble/curves": "^2.5.0",
