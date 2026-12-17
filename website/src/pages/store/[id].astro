@@ -63,14 +63,18 @@ const report = readReport(ext.audit?.report_url);
       <p class="text-base leading-relaxed text-ink/80">{ext.summary}</p>
 
       {ext.screenshots?.length ? (
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div
+          class="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2"
+          style="scrollbar-width: none"
+          aria-label={`${ext.name} screenshots`}
+        >
           {ext.screenshots.map((shot: string, i: number) => (
-            <figure class="m-0 bg-paper border border-ink/15 p-2">
+            <figure class="m-0 w-[420px] max-w-full shrink-0 snap-start bg-paper border border-ink/15 p-2">
               <img
                 src={shot}
                 alt={`${ext.name} screenshot ${i + 1}`}
                 loading="lazy"
-                class="w-full h-auto block border border-ink/10"
+                class="aspect-[16/10] w-full object-cover object-top block border border-ink/10"
               />
             </figure>
           ))}
