@@ -1,9 +1,13 @@
 {
   "manifest_version": 3,
   "name": "nBrowserExt Installer",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Reads signed nBrowserExt catalogs and coordinates extension installation and updates.",
   "permissions": ["storage", "alarms"],
+  "host_permissions": [
+    "https://nbrowserextstore.mptfire.de/*",
+    "https://staging.nbrowserextstore.mptfire.de/*"
+  ],
   "optional_host_permissions": ["https://*/*"],
   "background": {
     "service_worker": "background.js",

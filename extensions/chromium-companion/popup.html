@@ -1,10 +1,80 @@
 <!doctype html>
 <html lang="en">
-  <head><meta charset="utf-8" /><title>nBrowserExt</title></head>
+  <head>
+    <meta charset="utf-8" />
+    <title>nBrowserExt</title>
+    <style>
+      body { width: 420px; margin: 0; font: 13px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: #0b1020; background: #f7f5ef; }
+      header { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid rgba(11,16,32,.14); }
+      header h1 { font-size: 14px; margin: 0; }
+      #global-status { font: 11px ui-monospace, monospace; color: rgba(11,16,32,.7); }
+      nav { display: flex; gap: 4px; padding: 6px 12px; border-bottom: 1px solid rgba(11,16,32,.14); }
+      nav button { font: 11px ui-monospace, monospace; padding: 4px 8px; border: 1px solid rgba(11,16,32,.25); background: #f7f5ef; cursor: pointer; }
+      nav button[aria-selected="true"] { background: #0b1020; color: #f7f5ef; border-color: #0b1020; }
+      main { padding: 10px 12px; max-height: 520px; overflow-y: auto; }
+      .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+      button.primary { background: #0b1020; color: #f7f5ef; border: 1px solid #0b1020; padding: 4px 8px; font: 11px ui-monospace, monospace; cursor: pointer; }
+      button.ghost { background: #f7f5ef; border: 1px solid rgba(11,16,32,.3); padding: 4px 8px; font: 11px ui-monospace, monospace; cursor: pointer; }
+      input { font: 12px ui-monospace, monospace; padding: 4px 6px; border: 1px solid rgba(11,16,32,.3); background: #fff; color: #0b1020; }
+      ul { list-style: none; padding: 0; margin: 8px 0 0; }
+      li.item { border: 1px solid rgba(11,16,32,.14); background: #efece4; padding: 8px; margin-bottom: 8px; }
+      .mono { font-family: ui-monospace, monospace; font-size: 11px; }
+      .muted { color: rgba(11,16,32,.65); }
+      .badge { font: 10px ui-monospace, monospace; text-transform: uppercase; border: 1px solid rgba(11,16,32,.3); padding: 1px 5px; background: #f7f5ef; }
+      .badge.conditional { background: rgba(255,184,107,.45); }
+      .badge.passed { background: rgba(124,255,178,.4); }
+      .badge.failed { background: rgba(255,92,122,.35); }
+      dialog#sheet { border: 1px solid #0b1020; padding: 0; width: 392px; max-width: calc(100vw - 24px); }
+      #sheet-inner { padding: 12px; }
+      .sha { word-break: break-all; }
+      h2 { font-size: 13px; margin: 10px 0 4px; }
+      h3 { font-size: 12px; margin: 10px 0 4px; }
+      .ok { color: #0a6b2d; }
+      .bad { color: #a81b3a; }
+      pre.snippet { white-space: pre-wrap; word-break: break-all; background: #fff; border: 1px solid rgba(11,16,32,.2); padding: 6px; font: 10px ui-monospace, monospace; margin: 4px 0; }
+    </style>
+  </head>
   <body>
-    <h1>nBrowserExt</h1>
-    <ul id="catalog-list"></ul>
-    <!-- TODO(week 3): bundler step (esbuild) compiles src/*.ts to these files -->
+    <header>
+      <h1>nBrowserExt</h1>
+      <span id="global-status" role="status" aria-live="polite"></span>
+    </header>
+    <nav role="tablist" aria-label="Sections">
+      <button role="tab" data-tab="catalog" aria-selected="true">Catalog</button>
+      <button role="tab" data-tab="installed" aria-selected="false">Installed</button>
+      <button role="tab" data-tab="catalogs" aria-selected="false">Catalogs</button>
+      <button role="tab" data-tab="security" aria-selected="false">Security</button>
+    </nav>
+    <main>
+      <section id="panel-catalog" role="tabpanel">
+        <div class="row">
+          <button id="btn-refresh" class="ghost">Refresh catalog</button>
+          <span id="catalog-meta" class="mono muted"></span>
+        </div>
+        <input id="search-input" type="search" placeholder="filter listings…" style="width:100%; margin-top:8px" />
+        <ul id="ext-list"></ul>
+      </section>
+      <section id="panel-installed" role="tabpanel" hidden>
+        <p class="mono muted">
+          Consent records stored by this companion — versions you approved (bound to
+          version + sha256).
+        </p>
+        <ul id="installed-list"></ul>
+      </section>
+      <section id="panel-catalogs" role="tabpanel" hidden>
+        <ul id="sources-list"></ul>
+        <form id="add-source" class="row" style="margin-top:8px">
+          <input id="add-url" type="url" placeholder="https://…/catalog.json" style="flex:1 1 100%" />
+          <input id="add-pubkey" type="text" placeholder="npub1…" style="flex:1 1 100%" />
+          <button class="primary" type="submit">Add source</button>
+        </form>
+        <p id="add-status" class="mono muted"></p>
+      </section>
+      <section id="panel-security" role="tabpanel" hidden>
+        <ul id="security-list"></ul>
+      </section>
+    </main>
+    <dialog id="sheet"><div id="sheet-inner"></div></dialog>
     <script type="module" src="popup.js"></script>
   </body>
 </html>
