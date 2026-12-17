@@ -18,6 +18,7 @@
     "pack:chromium": "node scripts/pack.mjs chromium",
     "pack:firefox": "node scripts/pack.mjs firefox",
     "verify:pack": "node scripts/repro-check.mjs",
+    "verify:rebuild": "node scripts/rebuild-verify.mjs",
     "generate:key": "node scripts/generate-catalog-key.mjs",
     "vanity:key": "node scripts/vanity-catalog-key.mjs",
     "sign:catalog": "tsx scripts/sign-catalog.mjs"
