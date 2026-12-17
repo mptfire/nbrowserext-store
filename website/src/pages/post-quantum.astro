@@ -1,0 +1,59 @@
+---
+// /post-quantum — PQ roadmap. Copy verbatim from Senior Dev packet §1C (2026-12-17).
+// The mandated honesty sentence is the opening line.
+import Layout from "../components/Layout.astro";
+---
+<Layout
+  title="Post-quantum roadmap — nBrowserExt Store"
+  description="Classical secp256k1 signatures now, experimental ML-DSA-87 publisher attestation in beta, hybrid migration planned. No quantum-safe badge."
+  path="/post-quantum"
+>
+  <section class="w-full border-b border-ink/15 py-12 sm:py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">Post-quantum roadmap</h1>
+      <p class="text-base sm:text-lg leading-relaxed text-ink/80">
+        Current release signatures use secp256k1; ML-DSA attestation is experimental and does not make the entire store post-quantum secure.
+      </p>
+      <p class="text-base leading-relaxed text-ink/80">
+        Post-quantum cryptography is treated as a staged migration here, not a marketing label. NIST finalized FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), and FIPS 205 (SLH-DSA) in August 2024. Moving an open Nostr/NGit ecosystem to those primitives requires protocol, relay, and browser changes that cannot be faked in a single client.
+      </p>
+
+      <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">Three layers, honestly</h2>
+
+      <h3 class="text-lg font-semibold text-ink">1. Classical signatures (shipped now)</h3>
+      <p class="text-base leading-relaxed text-ink/80">
+        Catalog envelopes and NGit/NIP-82 release events (<span class="font-mono text-sm">kind 32267</span>, <span class="font-mono text-sm">30063</span>, <span class="font-mono text-sm">3063</span>) are signed with <span class="font-mono text-sm">secp256k1</span> Schnorr signatures. Extension packages and audit artifacts are verified by <span class="font-mono text-sm">SHA-256</span>. Classical signatures remain the active trust anchor in beta.
+      </p>
+
+      <h3 class="text-lg font-semibold text-ink">2. Experimental publisher attestation (in beta)</h3>
+      <p class="text-base leading-relaxed text-ink/80">
+        Publishers can attach an experimental <span class="font-mono text-sm">ML-DSA-87</span> (FIPS 204) key attestation — following the Nostr <span class="font-mono text-sm">kind 10203</span> proof-of-possession pattern — linking a lattice signing key to their publisher identity.
+      </p>
+      <p class="text-base leading-relaxed text-ink/80">
+        When present, the catalog records <span class="font-mono text-sm">pq_attestation.status: "experimental"</span> and links to the attestation JSON. This establishes an early key-continuity trail; it does not replace <span class="font-mono text-sm">secp256k1</span> event validation.
+      </p>
+
+      <h3 class="text-lg font-semibold text-ink">3. Hybrid migration (planned)</h3>
+      <p class="text-base leading-relaxed text-ink/80">
+        The planned migration path is hybrid verification: requiring both classical (<span class="font-mono text-sm">secp256k1</span>) and post-quantum (<span class="font-mono text-sm">ML-DSA</span>) signatures on catalog releases before retiring classical keys, alongside <span class="font-mono text-sm">ML-KEM</span> where key encapsulation applies.
+      </p>
+      <p class="text-base leading-relaxed text-ink/80">Two real constraints govern that timeline:</p>
+      <ul class="list-disc pl-6 space-y-2 text-base leading-relaxed text-ink/80">
+        <li><strong class="text-ink">Payload overhead:</strong> ML-DSA signatures add roughly 6.2 KB per signed Nostr event, which affects relay storage and bandwidth limits.</li>
+        <li><strong class="text-ink">Ecosystem coordination:</strong> Full post-quantum event verification requires relay-operator participation and support across downstream Nostr/NGit tooling, not just this catalog.</li>
+      </ul>
+
+      <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">What is not post-quantum today</h2>
+      <ul class="list-disc pl-6 space-y-2 text-base leading-relaxed text-ink/80">
+        <li>Nostr release events and detached catalog signatures (<span class="font-mono text-sm">secp256k1</span>).</li>
+        <li>Package signing controlled by browser vendors (CRX3 and Mozilla AMO signing).</li>
+        <li>TLS transport security negotiated between your browser and package hosts.</li>
+      </ul>
+
+      <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">Verification status on listings</h2>
+      <p class="text-base leading-relaxed text-ink/80">
+        Listings never display a generic "quantum-safe" badge. They report one of three explicit states: <span class="font-mono text-sm">none</span>, <span class="font-mono text-sm">experimental</span>, or <span class="font-mono text-sm">verified</span> (reserved for future hybrid-signed releases).
+      </p>
+    </div>
+  </section>
+</Layout>

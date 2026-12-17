@@ -1,23 +1,30 @@
 ---
-// Beta banner (owner decision 2026-12-17, senior-dev instruction block).
-// Renders ONLY when site.features.betaBanner is true AND the build is a
-// staging build (PUBLIC_STAGING=true) — local dev and production stay
-// banner-free. role="status" so screen readers announce it once; no close
-// button (it is a status, not a dismissible promo); icon + text + colour.
+// Beta banner (owner decision 2026-12-17 + senior-dev ruling).
+// Modes: staging -> pill "BETA · STAGING" + staging copy; production public
+// beta -> pill "BETA" + public-beta copy; local dev -> off (neither mode).
+// role="status" so screen readers announce it once; no close button (it is a
+// status, not a dismissible promo).
 import { site } from "../config/site";
 
-const isStaging =
-  import.meta.env.PUBLIC_STAGING === "true" ||
-  Astro.url.hostname === new URL(site.stagingUrl).hostname;
-const showBanner = site.features.betaBanner && isStaging;
+const stagingHost = new URL(site.stagingUrl).hostname;
+const prodHost = new URL(site.baseUrl).hostname;
+const currentHost = Astro.url?.hostname ?? "";
+const envFlag = import.meta.env.PUBLIC_STAGING === "true";
+
+let mode: "staging" | "prod" | "off" = "off";
+if (site.features.betaBanner) {
+  if (envFlag || currentHost === stagingHost) mode = "staging";
+  else if (currentHost === prodHost) mode = "prod";
+}
 ---
 {
-  showBanner && (
+  mode !== "off" && (
     <div class="beta-banner" role="status">
-      <span class="beta-pill">BETA · STAGING</span>
+      <span class="beta-pill">{mode === "staging" ? "BETA · STAGING" : "BETA"}</span>
       <span class="beta-copy">
-        Expect breakage. No extensions are listed yet — the audit pipeline is in
-        development. Report bugs to {site.supportUrl.replace("mailto:", "")}.
+        {mode === "staging"
+          ? "Expect breakage. No extensions are listed yet — the audit pipeline is in development. Report bugs to nbrowserext@mptfire.de."
+          : "Public beta. Expect breakage. Report bugs to nbrowserext@mptfire.de."}
       </span>
       <a href={site.supportUrl} class="beta-link">
         Contact

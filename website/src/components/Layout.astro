@@ -1,0 +1,45 @@
+---
+// Base layout shared by all pages. Canonical/og:url respect PUBLIC_BASE_URL
+// (staging builds emit staging URLs — senior-dev requirement).
+import "../styles/tokens.css";
+import "../styles/global.css";
+import SkipLink from "./SkipLink.astro";
+import Nav from "./Nav.astro";
+import BetaBanner from "./BetaBanner.astro";
+import Footer from "./Footer.astro";
+import Toast from "./Toast.astro";
+import { site } from "../config/site";
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+}
+const { title, description, path } = Astro.props;
+const canonical = new URL(path, site.baseUrl).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL("/og/og-beta-staging-1280x720.png", site.baseUrl).href} />
+  </head>
+  <body class="bg-paper text-ink antialiased selection:bg-cyan selection:text-ink">
+    <SkipLink />
+    <Nav />
+    <BetaBanner />
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <Toast />
+    <script>import "../scripts/copy";</script>
+  </body>
+</html>

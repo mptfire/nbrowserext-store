@@ -1,0 +1,81 @@
+---
+// /security — threat model. Copy verbatim from Senior Dev packet §1A (2026-12-17).
+import Layout from "../components/Layout.astro";
+---
+<Layout
+  title="Security model — nBrowserExt Store"
+  description="What the store verifies, what it does not, the residual TOCTOU risk on Chromium, and how catalog precedence and revocation work."
+  path="/security"
+>
+  <section class="w-full border-b border-ink/15 py-12 sm:py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">Security model</h1>
+      <p class="text-base leading-relaxed text-ink/80">
+        nBrowserExt Store is a signed catalog and audit pipeline, not a trusted intermediary. Mirrors, relays, and static hosts can be replaced or compromised without changing what your device accepts. Verification happens on your device before anything is installed.
+      </p>
+
+      <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">What is verified</h2>
+
+      <h3 class="text-lg font-semibold text-ink">Catalog signature and pinned key</h3>
+      <p class="text-base leading-relaxed text-ink/80">
+        Every catalog file carries a detached signature over canonical JSON (RFC 8785). Your client checks that signature against the catalog publisher key you pinned when you added the source. If the signature fails or the key does not match, the catalog is rejected before any listing is read.
+      </p>
+
+      <h3 class="text-lg font-semibold text-ink">Package hash on your device</h3>
+      <p class="text-base leading-relaxed text-ink/80">
+        Every listing records the exact SHA-256 digest of the extension archive. Your client downloads the archive, computes its SHA-256 locally, and halts if the digest does not match the signed listing. You can reproduce the same check with <code class="font-mono text-sm">curl</code> and <code class="font-mono text-sm">shasum -a 256</code>.
+      </p>
+
+      <h3 class="text-lg font-semibold text-ink">Static audit checks</h3>
+      <p class="text-base leading-relaxed text-ink/80">
+        The audit pipeline inspects the unpacked extension manifest and bundle for manifest validity, permission risk score, over-privilege ratio against previous versions, remote-code loading patterns, and discrepancies between declared and observed data-collection APIs. Critical permission combinations block audited status. Every audited listing links to its public JSON audit report.
+      </p>
+
+      <h3 class="text-lg font-semibold text-ink">From-source reproducibility</h3>
+      <p class="text-base leading-relaxed text-ink/80">
+        When a listing is marked <span class="font-mono text-sm">reproducible</span>, an independent rebuild from the tagged source commit produced a byte-identical archive with the same SHA-256. Verification logs are published as JSON. Releases that have not been rebuilt are marked <span class="font-mono text-sm">not_attempted</span>, never <span class="font-mono text-sm">reproducible</span>.
+      </p>
+
+      <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">What is not verified</h2>
+
+      <h3 class="text-lg font-semibold text-ink">Publisher claims (deferred in beta)</h3>
+      <p class="text-base leading-relaxed text-ink/80">
+        Cryptographic linking between a publisher's Nostr key and their browser extension signing key is not shipped yet. Beta listings carry <span class="font-mono text-sm">claimed: false</span>. A pubkey shown on a listing identifies who published the catalog entry, not verified ownership of an upstream Chrome Web Store or AMO signing key.
+      </p>
+
+      <h3 class="text-lg font-semibold text-ink">Dynamic runtime analysis</h3>
+      <p class="text-base leading-relaxed text-ink/80">
+        Beta auditing is static. The pipeline does not run extensions inside a live browser sandbox, perform dynamic taint tracking, or audit external servers an extension communicates with at runtime.
+      </p>
+
+      <h3 class="text-lg font-semibold text-ink">Browser signing enforcement</h3>
+      <p class="text-base leading-relaxed text-ink/80">
+        Release builds of Firefox require AMO signing for permanent installation. Stock Chrome on Windows and macOS restricts external installs to the Chrome Web Store. nBrowserExt Store does not bypass browser security policies.
+      </p>
+
+      <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">Residual TOCTOU risk on Chromium</h2>
+      <p class="text-base leading-relaxed text-ink/80">
+        A documented Chromium UI flaw allows a stale permission prompt from an older version to remain open while an extension updates to a newer version with wider permissions.
+      </p>
+      <p class="text-base leading-relaxed text-ink/80">
+        The nBrowserExt companion binds your consent to the exact version, SHA-256 digest, and audit report ID, and re-hashes the package when you confirm an install or update. If the package changes while the sheet is open, the companion discards the sheet and forces a fresh review.
+      </p>
+      <p class="text-base leading-relaxed text-ink/80">
+        <strong class="text-ink">Residual risk:</strong> Chromium's native browser installation and permission dialog runs outside the companion's control. Binding consent inside the companion reduces exposure, but it cannot eliminate a race condition inside Chromium's own native prompt.
+      </p>
+
+      <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">Catalog precedence and revocation</h2>
+      <p class="text-base leading-relaxed text-ink/80">
+        You can add, remove, or reorder catalog sources by URL or pubkey. When two catalogs list the same extension ID, the catalog you added first wins. Precedence is explicit in the Catalogs view.
+      </p>
+      <p class="text-base leading-relaxed text-ink/80">
+        A catalog operator can remove a listing or mark a version revoked in a newer signed catalog release. Because nBrowserExt Store has no background kill-switch daemon, your device learns about revocations only when it fetches an updated catalog, and already-installed extensions are not silently removed without your action.
+      </p>
+
+      <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">Reporting vulnerabilities</h2>
+      <p class="text-base leading-relaxed text-ink/80">
+        Report security issues to <a href="mailto:nbrowserext@mptfire.de" class="font-mono text-sm underline underline-offset-4 decoration-ink/40 hover:decoration-ink">nbrowserext@mptfire.de</a>. Machine-readable contact details are published at <a href="/.well-known/security.txt" class="font-mono text-sm underline underline-offset-4 decoration-ink/40 hover:decoration-ink">/.well-known/security.txt</a>.
+      </p>
+    </div>
+  </section>
+</Layout>

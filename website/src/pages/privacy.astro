@@ -1,0 +1,57 @@
+---
+// /privacy — privacy policy. Copy verbatim from Senior Dev packet §1B (2026-12-17).
+import Layout from "../components/Layout.astro";
+---
+<Layout
+  title="Privacy — nBrowserExt Store"
+  description="No accounts, no analytics, no cookies, no telemetry. Local search. What the companion stores and what HTTPS transport means."
+  path="/privacy"
+>
+  <section class="w-full border-b border-ink/15 py-12 sm:py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">Privacy</h1>
+      <p class="text-base leading-relaxed text-ink/80">
+        nBrowserExt Store is built so you can browse, search, and verify extensions without creating a profile or sending usage data to a server.
+      </p>
+
+      <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">What the website does not collect</h2>
+      <ul class="list-disc pl-6 space-y-2 text-base leading-relaxed text-ink/80">
+        <li><strong class="text-ink">No accounts.</strong> You do not sign up or log in to browse, verify, or download.</li>
+        <li><strong class="text-ink">No analytics or telemetry.</strong> The site loads zero analytics scripts, tracking pixels, error reporters, or third-party fonts.</li>
+        <li><strong class="text-ink">No cookies or cross-site storage.</strong> First load sets zero cookies and makes zero third-party network requests.</li>
+        <li><strong class="text-ink">Strict Content Security Policy.</strong> All scripts, styles, fonts, and catalog fetches are locked to the site's own origin (<span class="font-mono text-sm">default-src 'self'</span>).</li>
+      </ul>
+
+      <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">Local search</h2>
+      <p class="text-base leading-relaxed text-ink/80">
+        Catalog search runs inside your browser against a locally loaded index. Search terms never leave your device and never appear in network requests. You can verify this in your browser's Network tab while typing a query.
+      </p>
+
+      <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">What the companion extension stores</h2>
+      <p class="text-base leading-relaxed text-ink/80">
+        The optional Chromium companion extension requests only <span class="font-mono text-sm">storage</span>, <span class="font-mono text-sm">alarms</span>, and optional HTTPS host permissions for the catalog and mirror URLs you configure.
+      </p>
+      <p class="text-base leading-relaxed text-ink/80">
+        Data stored locally on your device is limited to:
+      </p>
+      <ul class="list-disc pl-6 space-y-2 text-base leading-relaxed text-ink/80">
+        <li>Your configured catalog URLs, pinned public keys, and catalog precedence order.</li>
+        <li>Cached catalog entries and audit metadata needed to check for updates and compute permission diffs.</li>
+        <li>Your local update-check schedule preference.</li>
+      </ul>
+      <p class="text-base leading-relaxed text-ink/80">
+        There is no telemetry toggle in settings because there is no telemetry code to toggle. The companion does not sync settings to any nBrowserExt server.
+      </p>
+
+      <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">Network transport reality</h2>
+      <p class="text-base leading-relaxed text-ink/80">
+        Fetching a static web page, a signed catalog, or an extension package requires an HTTPS connection to the host serving those files (the static storefront, a Git host, or a package mirror). Standard network transport exposes your IP address and requested file path to that host unless you route traffic over a VPN or Tor. nBrowserExt Store does not attach session IDs, user identifiers, or behavioral tracking to those requests.
+      </p>
+
+      <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">Contact</h2>
+      <p class="text-base leading-relaxed text-ink/80">
+        Privacy questions and deletion or correction requests: <a href="mailto:nbrowserext@mptfire.de" class="font-mono text-sm underline underline-offset-4 decoration-ink/40 hover:decoration-ink">nbrowserext@mptfire.de</a>.
+      </p>
+    </div>
+  </section>
+</Layout>
