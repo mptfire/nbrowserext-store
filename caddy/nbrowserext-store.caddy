@@ -1,24 +1,27 @@
 # ---- nBrowserExt Store — Caddy blocks (staging + prod), 2026-12-17 ----
-# Append to /opt/matrix/caddy/config/Caddyfile on ecoblu (178.254.39.208).
-# The staging block supersedes the first version appended earlier today.
+# Replace the previous nBrowserExt section (from the marker comment to EOF).
 #
-# Privacy: /updates/* serves the Chromium/Brave Omaha poll whose request
-# carries the extension ID, installed version and browser metadata (see
-# /privacy "Browser auto-update checks"). log_skip (Caddy v2.8+) skips access
+# Cache-Control logic (senior review + stale-view fix):
+#  - immutable assets (hashed _astro, og, packages, reports, ext, icons, fonts,
+#    favicon) get public max-age=3600
+#  - everything else (HTML, catalog.json, updates/*.xml) gets no-cache so
+#    redeployed pages are picked up immediately
+# NOTE: the general header block is deferred (contains -Server) and must NOT
+# set Cache-Control — the scoped @htmlnot block after it handles no-cache.
+#
+# Privacy: /updates/* serves the Chromium/Brave Omaha poll (extension ID,
+# installed version, browser metadata — see /privacy). log_skip skips access
 # logging for those requests.
-#
-# CSP (senior review 96d47d8): the storefront does not fetch() Blossom at
-# page load (downloads are plain links; the companion uses its own host
-# permissions). img-src/connect-src stay 'self' — handover §3.1 baseline.
 
 staging.nbrowserextstore.mptfire.de {
 	root * /srv/staging.nbrowserextstore.mptfire.de
-	header {
-		Cache-Control "no-cache"
-	}
 	@immutable path /_astro/* /og/* /packages/* /reports/* /ext/* /icons/* /fonts/* /favicon*
 	header @immutable {
 		Cache-Control "public, max-age=3600"
+	}
+	@crx path /packages/*.crx
+	header @crx {
+		Content-Type "application/x-chrome-extension"
 	}
 	header {
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"
@@ -29,9 +32,11 @@ staging.nbrowserextstore.mptfire.de {
 		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
 		-Server
 	}
-	@crx path /packages/*.crx
-	header @crx {
-		Content-Type "application/x-chrome-extension"
+	@htmlnot {
+		not path /_astro/* /og/* /packages/* /reports/* /ext/* /icons/* /fonts/* /favicon*
+	}
+	header @htmlnot {
+		Cache-Control "no-cache"
 	}
 	@updates path /updates/*
 	handle @updates {
@@ -45,12 +50,13 @@ staging.nbrowserextstore.mptfire.de {
 
 nbrowserextstore.mptfire.de {
 	root * /srv/nbrowserextstore.mptfire.de
-	header {
-		Cache-Control "no-cache"
-	}
 	@immutable path /_astro/* /og/* /packages/* /reports/* /ext/* /icons/* /fonts/* /favicon*
 	header @immutable {
 		Cache-Control "public, max-age=3600"
+	}
+	@crx path /packages/*.crx
+	header @crx {
+		Content-Type "application/x-chrome-extension"
 	}
 	header {
 		Strict-Transport-Security "max-age=31536000; includeSubDomains"
@@ -60,9 +66,11 @@ nbrowserextstore.mptfire.de {
 		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
 		-Server
 	}
-	@crx path /packages/*.crx
-	header @crx {
-		Content-Type "application/x-chrome-extension"
+	@htmlnot {
+		not path /_astro/* /og/* /packages/* /reports/* /ext/* /icons/* /fonts/* /favicon*
+	}
+	header @htmlnot {
+		Cache-Control "no-cache"
 	}
 	@updates path /updates/*
 	handle @updates {
