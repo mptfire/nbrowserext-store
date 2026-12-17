@@ -39,6 +39,24 @@ function readReport(reportUrl?: string): any | null {
       </p>
 
       {
+        extensions.length > 0 ? (
+          <div class="space-y-2">
+            <label for="store-search" class="font-mono text-[11px] uppercase tracking-wider text-ink/60">
+              Search catalog · local only, nothing leaves this page
+            </label>
+            <input
+              id="store-search"
+              type="search"
+              autocomplete="off"
+              placeholder="name, id, sha256…"
+              class="w-full max-w-md bg-paper border border-ink/30 px-3 py-2 text-sm text-ink font-mono"
+            />
+            <p id="store-search-status" role="status" aria-live="polite" class="font-mono text-xs text-ink/70"></p>
+          </div>
+        ) : null
+      }
+
+      {
         extensions.length === 0 ? (
           <p class="font-mono text-sm text-ink/70">No extensions are listed yet.</p>
         ) : (
@@ -46,7 +64,7 @@ function readReport(reportUrl?: string): any | null {
             {extensions.map((ext) => {
               const report = readReport(ext.audit?.report_url);
               return (
-                <li class="bg-surface border border-ink/20 p-5 sm:p-6 space-y-4">
+                <li class="bg-surface border border-ink/20 p-5 sm:p-6 space-y-4" data-store-item>
                   <div class="flex flex-wrap items-baseline justify-between gap-2">
                     <h2 class="flex items-center gap-3 text-xl font-semibold tracking-tight text-ink">
                       {ext.icon_url ? (
@@ -172,6 +190,10 @@ function readReport(reportUrl?: string): any | null {
           </ul>
         )
       }
+      <p id="store-empty" class="font-mono text-sm text-ink/70" hidden>
+        No extensions match that search.
+      </p>
     </div>
   </section>
+  <script is:inline defer src="/scripts/store-search.js"></script>
 </Layout>
