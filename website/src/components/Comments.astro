@@ -1,0 +1,59 @@
+---
+// Comments — Nostr kind 1111 (NIP-22) anchored to the extension's 32267
+// coordinate. Read via relay WebSocket; post via NIP-07 (window.nostr).
+import { bech32 } from "@scure/base";
+
+interface Props {
+  ext: any;
+  catalogPubkeyNpub: string;
+  relayUrl: string;
+}
+const { ext, catalogPubkeyNpub, relayUrl } = Astro.props;
+
+// decode npub → hex for the comment anchor coordinate
+const decoded = bech32.decode(catalogPubkeyNpub as `${string}1${string}`);
+const hexPubkey = Array.from(bech32.fromWords(decoded.words))
+  .map((b) => b.toString(16).padStart(2, "0"))
+  .join("");
+const coordinate = `32267:${hexPubkey}:${ext.id}`;
+---
+<section class="w-full border-b border-ink/15 py-10 sm:py-12">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5" id="comments"
+    data-coordinate={coordinate}
+    data-relay={relayUrl}
+    data-ext-name={ext.name}
+  >
+    <h2 class="text-2xl font-semibold tracking-tight text-ink">Comments</h2>
+    <p class="text-xs font-mono text-ink/60">
+      Public Nostr comments (kind 1111, NIP-22) — signed by your Nostr identity,
+      readable from any relay.
+    </p>
+
+    <ul id="comments-list" class="space-y-3"></ul>
+    <p id="comments-status" role="status" aria-live="polite" class="font-mono text-xs text-ink/60"></p>
+
+    <div id="comments-signin" class="bg-surface border border-ink/15 p-4 text-sm text-ink/80">
+      Sign in with a Nostr browser extension (NIP-07 — e.g. Alby, nos2x) to comment.
+      The comment is signed by your key and published to the relay; this site never
+      sees your private key.
+    </div>
+
+    <div id="comment-form" class="space-y-2" hidden>
+      <textarea
+        id="comment-text"
+        rows="3"
+        placeholder="Write a comment… (plain text, max 512 chars)"
+        maxlength="512"
+        class="w-full bg-paper border border-ink/30 px-3 py-2 text-sm text-ink"
+      ></textarea>
+      <div class="flex items-center justify-between">
+        <span class="font-mono text-[11px] text-ink/50">max 512 chars</span>
+        <button
+          id="comment-post"
+          class="px-4 py-1.5 bg-ink text-paper font-mono text-xs border border-ink"
+        >Post comment</button>
+      </div>
+    </div>
+  </div>
+</section>
+<script is:inline defer src="/scripts/comments.js"></script>

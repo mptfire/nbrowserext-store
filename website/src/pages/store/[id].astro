@@ -3,7 +3,9 @@
 // Static: catalog imported at build; audit report read from public/reports.
 import Layout from "../../components/Layout.astro";
 import { loadCatalog } from "../../lib/catalog";
+import { site } from "../../config/site";
 import InstallSheet from "../../components/InstallSheet.astro";
+import Comments from "../../components/Comments.astro";
 import { readFileSync, existsSync } from "node:fs";
 import path from "node:path";
 
@@ -136,6 +138,7 @@ const report = readReport(ext.audit?.report_url);
       ) : null}
 
       <InstallSheet ext={ext} />
+      <Comments ext={ext} catalogPubkeyNpub={site.catalogPubkey} relayUrl={site.relayUrl} />
     </div>
   </section>
 </Layout>

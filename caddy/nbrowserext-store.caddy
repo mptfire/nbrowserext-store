@@ -29,7 +29,7 @@ staging.nbrowserextstore.mptfire.de {
 		Referrer-Policy "no-referrer"
 		X-Robots-Tag "noindex, nofollow"
 		Permissions-Policy "camera=(), microphone=(), geolocation=()"
-		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' wss://relay.mptfire.de; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
 		-Server
 	}
 	@htmlnot {
@@ -63,7 +63,7 @@ nbrowserextstore.mptfire.de {
 		X-Content-Type-Options "nosniff"
 		Referrer-Policy "no-referrer"
 		Permissions-Policy "camera=(), microphone=(), geolocation=()"
-		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' wss://relay.mptfire.de; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
 		-Server
 	}
 	@htmlnot {
