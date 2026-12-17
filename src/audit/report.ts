@@ -13,6 +13,7 @@ import { verifyPackage } from "../verify";
 import { strFromU8, unzipSync } from "fflate";
 import { validateManifest } from "./manifest";
 import { scorePermissions } from "./permissions";
+import { parseCrx3, crxIdToExtId } from "../crx3";
 
 export interface AuditReport {
   id: string;
@@ -24,6 +25,9 @@ export interface AuditReport {
   reproducibility: "reproducible" | "not_reproducible" | "not_attempted";
   declaredData: string[];
   observedData: string[];
+  observedEndpoints: string[];
+  observedApis: string[];
+  unusedPermissions: string[];
   discrepancies: string[];
   criticalFindings: string[];
   permissionReasons: string[];
@@ -40,6 +44,8 @@ export async function auditExtension(input: {
   previousReport?: AuditReport;
   fetchImpl?: typeof fetch; // injectable for tests; defaults to global fetch
   notes?: string[]; // analyst notes recorded in the report (e.g. discrepancy classification)
+  updateChannels?: any; // catalog update_channels — enables Stage 3 CRX3 identity verification
+  reproducibilityLogUrl?: string; // published rebuild log — enables Stage 6
 }): Promise<AuditReport> {
   const criticalFindings: string[] = [];
   const discrepancies: string[] = [];
@@ -113,9 +119,50 @@ export async function auditExtension(input: {
         : 0;
   }
 
-  // Stage 3: signing identity check — TODO (report stays "unknown").
+  // Stage 3: signing identity — verify CRX3 update artifacts against the
+  // declared channel id (signature + id derivation). No artifacts => unknown.
+  let signingIdentity: AuditReport["signingIdentity"] = "unknown";
+  const ch = input.updateChannels?.chromium;
+  if (ch?.artifacts?.length) {
+    let allOk = true;
+    let checked = 0;
+    for (const art of ch.artifacts) {
+      try {
+        const res = await (input.fetchImpl ?? fetch)(art.crx_url);
+        if (!res.ok) {
+          criticalFindings.push(`CRX3 ${art.version}: fetch failed ${res.status}`);
+          allOk = false;
+          continue;
+        }
+        const parsed = parseCrx3(new Uint8Array(await res.arrayBuffer()));
+        if (!parsed.signatureValid) {
+          criticalFindings.push(`CRX3 ${art.version}: RSA signature invalid`);
+          allOk = false;
+        }
+        const extId = crxIdToExtId(parsed.crxId);
+        if (extId !== ch.id) {
+          criticalFindings.push(
+            `CRX3 ${art.version}: extension id ${extId} does not match declared ${ch.id}`
+          );
+          allOk = false;
+        }
+        if (parsed.manifest.version !== art.version) {
+          discrepancies.push(
+            `CRX3 ${art.version}: inner manifest version is ${parsed.manifest.version}`
+          );
+        }
+        checked++;
+      } catch (err) {
+        criticalFindings.push(`CRX3 ${art.version}: parse error ${(err as Error).message}`);
+        allOk = false;
+      }
+    }
+    if (checked > 0) signingIdentity = allOk ? "verified" : "mismatch";
+  }
 
   // Stage 4: remote-code / obfuscation check (basic heuristics over bundled JS).
+  const observedApis = new Set<string>();
+  const observedEndpoints = new Set<string>();
   for (const [name, data] of Object.entries(files)) {
     if (!name.endsWith(".js")) continue;
     const code = strFromU8(data);
@@ -133,14 +180,78 @@ export async function auditExtension(input: {
         `dynamic code evaluation in bundled script ${name} — obfuscation/remote-exec hint`
       );
     }
+    for (const m of code.matchAll(/chrome\.([a-zA-Z]+)/g)) observedApis.add(m[1]);
+    for (const m of code.matchAll(/(?:fetch|open|WebSocket)\s*\(\s*[`'"]?(https?:\/\/[^"'`\s)]+)/g)) {
+      observedEndpoints.add(m[1]);
+    }
   }
 
-  // Stage 5: declared-vs-observed data collection — TODO (observedData stays empty).
+  // Stage 5: declared vs observed (static). Observed = what the bundled JS
+  // references; dynamic runtime analysis is out of beta scope. Checks:
+  //  a) sensitive permission declared but its API never referenced (over-declaration)
+  //  b) fetch/WebSocket endpoints not covered by declared host_permissions
+  const PERMISSION_APIS: Record<string, string[]> = {
+    storage: ["storage"],
+    alarms: ["alarms"],
+    notifications: ["notifications"],
+    windows: ["windows"],
+    offscreen: ["offscreen"],
+    sidePanel: ["sidePanel"],
+    history: ["history"],
+    bookmarks: ["bookmarks"],
+    downloads: ["downloads"],
+    cookies: ["cookies"],
+    identity: ["identity"],
+    tabs: ["tabs"],
+    scripting: ["scripting"],
+    webRequest: ["webRequest"],
+    webNavigation: ["webNavigation"],
+    nativeMessaging: ["nativeMessaging"],
+    debugger: ["debugger"],
+  };
+  const unusedPermissions = permissions.filter((p) => {
+    const apis = PERMISSION_APIS[p];
+    if (!apis) return false;
+    return !apis.some((api) => observedApis.has(api));
+  });
+  for (const p of unusedPermissions) {
+    discrepancies.push(
+      `permission '${p}' declared but ${PERMISSION_APIS[p].map((a) => `chrome.${a}`).join(" / ")} never referenced in bundled JS (possible over-declaration)`
+    );
+  }
+  for (const url of observedEndpoints) {
+    const covered = hostPermissions.some((h) => urlCoveredByHostPattern(url, h));
+    if (!covered) {
+      discrepancies.push(
+        `bundle fetches ${url} — not covered by declared host_permissions`
+      );
+    }
+  }
+
+  // Stage 6: reproducibility — consume a published rebuild log when present.
+  let reproducibility: AuditReport["reproducibility"] = "not_attempted";
+  if (input.reproducibilityLogUrl) {
+    try {
+      const r = await (input.fetchImpl ?? fetch)(input.reproducibilityLogUrl, { cache: "no-store" });
+      if (r.ok) {
+        const logData = await r.json();
+        if (logData.match === true) {
+          reproducibility = "reproducible";
+        } else {
+          reproducibility = "not_reproducible";
+          discrepancies.push("reproducibility log reports match: false");
+        }
+      } else {
+        discrepancies.push(`reproducibility log fetch failed: ${r.status}`);
+      }
+    } catch (err) {
+      discrepancies.push(`reproducibility log fetch error: ${(err as Error).message}`);
+    }
+  }
+
   const declaredData: string[] = Array.isArray(manifest?.data_collection_permissions)
     ? manifest.data_collection_permissions.map(String)
     : [];
-
-  // Stage 6: reproducibility rebuild hook — TODO (stays "not_attempted").
 
   // Warnings without critical findings => conditional (never rubber-stamped passed).
   const status: AuditReport["status"] =
@@ -152,14 +263,27 @@ export async function auditExtension(input: {
     status,
     permissionRiskScore: score.score,
     overprivilegeRatio,
-    signingIdentity: "unknown",
-    reproducibility: "not_attempted",
+    signingIdentity,
+    reproducibility,
     declaredData,
     observedData: [],
+    observedEndpoints: [...observedEndpoints].sort(),
+    observedApis: [...observedApis].sort(),
+    unusedPermissions,
     discrepancies,
     criticalFindings,
     permissionReasons: score.reasons,
     notes: input.notes ?? [],
     generatedAt: new Date().toISOString(),
   };
+}
+
+/** Does the URL fall under a host_permissions pattern (scheme + host prefix, e.g. an api host with a trailing wildcard path)? */
+export function urlCoveredByHostPattern(url: string, pattern: string): boolean {
+  const m = pattern.match(/^(\*|https?|wss?):\/\/([^/]+)\//);
+  if (!m) return false;
+  const scheme = m[1] === "*" ? "[a-z]+:" : m[1] === "wss" ? "wss" : m[1];
+  const host = m[2] === "*" ? "[^/]+" : m[2].replace(/\*\./g, "(?:[^.]+\.)?");
+  const re = new RegExp(`^${scheme}:\\/\\/${host}\\/`, "i");
+  return re.test(url);
 }

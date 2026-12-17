@@ -30,7 +30,7 @@ fi
 
 # guard: no staging. update_url inside any prod CRX3
 for crx in "$TMP"/packages/*.crx; do
-  URL=$(node scripts/inspect-crx.mjs "$crx" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).update_url||""))')
+  URL=$(npx tsx scripts/inspect-crx.mjs "$crx" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).update_url||""))')
   case "$URL" in
     https://nbrowserextstore.mptfire.de/*) ;;
     *) echo "REFUSING: $crx has update_url '$URL' (not prod)"; exit 1 ;;

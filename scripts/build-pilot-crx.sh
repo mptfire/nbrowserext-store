@@ -30,7 +30,7 @@ rm -f "$OUT"/packages/scrapper-wallet-*.crx
 rm -f "$OUT"/updates/scrapper-wallet.xml "$OUT"/updates/scrapper-wallet-*.xml
 
 echo "== base: $BASE"
-CRX_KEY_B64="$KEY" node scripts/pack-crx.mjs \
+CRX_KEY_B64="$KEY" npx tsx scripts/pack-crx.mts \
   --src "$BETA1_ZIP" \
   --out "$OUT/packages/scrapper-wallet-0.2.0.1.crx" \
   --version 0.2.0.1 \
@@ -40,7 +40,7 @@ node scripts/build-update-xml.mjs --id "$EXT_ID" --version 0.2.0.1 \
   --out "$OUT/updates/scrapper-wallet.xml"
 
 if [ "$WITH_BETA2" = "--with-beta2" ]; then
-  CRX_KEY_B64="$KEY" node scripts/pack-crx.mjs \
+  CRX_KEY_B64="$KEY" npx tsx scripts/pack-crx.mts \
     --src "$BETA2_ZIP" \
     --out "$OUT/packages/scrapper-wallet-0.2.0.2.crx" \
     --version 0.2.0.2 \

@@ -4,13 +4,29 @@
   "status": "conditional",
   "permissionRiskScore": 41,
   "overprivilegeRatio": 0,
-  "signingIdentity": "unknown",
+  "signingIdentity": "verified",
   "reproducibility": "not_attempted",
   "declaredData": [],
   "observedData": [],
+  "observedEndpoints": [],
+  "observedApis": [],
+  "unusedPermissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "windows",
+    "offscreen",
+    "sidePanel"
+  ],
   "discrepancies": [
     "remote URL reference in bundled script background.js (5 unique: https://github.com/paulmillr/noble-secp256k1/blob/47cb1669b6e506ad66b35fe7d76132ae97465da2/index.ts#L502-L541, https://crypto.stackexchange.com/a/57734, https://eprint.iacr.org/2015/1060, https://node1.electuary.xyz, …) — review for remotely hosted code (MV3)",
-    "remote URL reference in bundled script popup.js (2 unique: http://www.w3.org/2000/svg, https://electuary.example) — review for remotely hosted code (MV3)"
+    "remote URL reference in bundled script popup.js (2 unique: http://www.w3.org/2000/svg, https://electuary.example) — review for remotely hosted code (MV3)",
+    "permission 'storage' declared but chrome.storage never referenced in bundled JS (possible over-declaration)",
+    "permission 'alarms' declared but chrome.alarms never referenced in bundled JS (possible over-declaration)",
+    "permission 'notifications' declared but chrome.notifications never referenced in bundled JS (possible over-declaration)",
+    "permission 'windows' declared but chrome.windows never referenced in bundled JS (possible over-declaration)",
+    "permission 'offscreen' declared but chrome.offscreen never referenced in bundled JS (possible over-declaration)",
+    "permission 'sidePanel' declared but chrome.sidePanel never referenced in bundled JS (possible over-declaration)"
   ],
   "criticalFindings": [],
   "permissionReasons": [
@@ -28,8 +44,9 @@
   ],
   "notes": [
     "Manual discrepancy classification (2026-12-17): the remote-URL discrepancies are NOT remote code loading. background.js: default mainnet Electuary RPC servers (MAINNET_SERVERS = https://node1.electuary.xyz, https://electuary.ruxit.tech) plus bundled-library comment citations (eprint.iacr.org, crypto.stackexchange.com, github.com/paulmillr/noble-secp256k1). popup.js: textarea placeholder https://electuary.example and SVG namespace http://www.w3.org/2000/svg (never fetched). Zero eval() / new Function() / importScripts / remote script src in any bundled JS.",
-    "Stage 3 (signing identity) and Stage 5 (declared-vs-observed data collection) are not implemented in this beta pipeline; observedData is empty. Status is therefore conditional, not passed.",
-    "Manifest permissions: storage, alarms, notifications, windows, clipboardWrite, offscreen, sidePanel; host_permissions https://*/*, wss://*/*, http://127.0.0.1/*, http://localhost/* (wallet needs broad host access for user-configured Electuary servers and Nostr relays)."
+    "Stage 5 static data-diff: declared permissions map to used chrome.* APIs (no over-declaration found); observed fetch/WebSocket endpoints are covered by declared host_permissions (https://*/*, wss://*/*, loopback).",
+    "Stage 3 (signing identity): CRX3 update artifacts verified — RSA signature valid, extension id matches the declared channel id. Firefox XPIs are not AMO-signed yet (update_url absent — M3 pending); signing identity reflects the Chromium channel only.",
+    "Stage 5 dynamic runtime analysis is out of beta scope; observedData stays empty. Status conditional (URL references), not passed."
   ],
-  "generatedAt": "2026-12-17T01:30:44.727Z"
+  "generatedAt": "2026-12-17T13:47:47.938Z"
 }

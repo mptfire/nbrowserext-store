@@ -8,6 +8,14 @@
   "reproducibility": "not_attempted",
   "declaredData": [],
   "observedData": [],
+  "observedEndpoints": [],
+  "observedApis": [
+    "runtime",
+    "storage",
+    "tabs",
+    "windows"
+  ],
+  "unusedPermissions": [],
   "discrepancies": [
     "remote URL reference in bundled script background/sw.js (3 unique: https://api.hive.blog, https://api.deathwing.me, https://api.hive-api.arcange.eu) — review for remotely hosted code (MV3)",
     "remote URL reference in bundled script content/hive_keychain.js (5 unique: https://peakd.com/utopian-io/@stoodkev/how-to-set-up-and-use-multisignature-accounts-on-steem-blockchain, https://api.hive.blog, https://anyx.io, https://api.openhive.network, …) — review for remotely hosted code (MV3)",
@@ -24,8 +32,8 @@
   "notes": [
     "Manual discrepancy classification (2026-12-17): the remote-URL references are the declared Hive API endpoints (host_permissions: https://api.hive.blog/*, https://api.deathwing.me/*, https://api.hive-api.arcange.eu/*) plus documentation comment links (peakd.com multisig guide, anyx.io, api.openhive.network) — not remote code loading.",
     "The dynamic code evaluation hit is one `new Function(\"return this\")` in the bundled webpack runtime of vendor/hive-tx.min.js (globalThis fallback) — a standard bundler pattern, not evaluation of external input.",
-    "Stage 3 (signing identity) and Stage 5 (declared-vs-observed data collection) are not implemented in this beta pipeline; observedData is empty. Status conditional, not passed.",
+    "Stage 3 (signing identity) and Stage 5 (declared-vs-observed data collection) are not implemented for this listing in this beta pipeline (no CRX3 update channel declared); observedData is empty. Status conditional, not passed.",
     "Permissions: storage; host_permissions limited to three Hive API endpoints. No broad host permissions."
   ],
-  "generatedAt": "2026-12-17T02:07:19.399Z"
+  "generatedAt": "2026-12-17T13:47:48.048Z"
 }

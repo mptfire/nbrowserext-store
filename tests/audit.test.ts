@@ -40,7 +40,7 @@ describe("auditExtension (M1 slice)", () => {
   it("passes a clean package: manifest valid, permissions scored, no critical findings", async () => {
     const report = await audit({
       "manifest.json": JSON.stringify(cleanManifest),
-      "background.js": "chrome.alarms.create('t', { periodInMinutes: 360 });",
+      "background.js": "chrome.storage.local.set({x:1}); chrome.alarms.create('t', { periodInMinutes: 360 });",
     });
     expect(report.status).toBe("passed");
     expect(report.criticalFindings).toHaveLength(0);
@@ -110,7 +110,9 @@ describe("auditExtension (M1 slice)", () => {
       fetchImpl: fetchReturning(bytes2),
       previousReport: report,
     } as any);
-    expect(higher.status).toBe("passed");
+    // history is declared but its API is never referenced → over-declaration warning
+    expect(higher.status).toBe("conditional");
+    expect(higher.discrepancies.some((d) => d.includes("over-declaration"))).toBe(true);
     expect(higher.overprivilegeRatio).toBeGreaterThan(0);
   });
 });
