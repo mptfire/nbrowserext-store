@@ -33,6 +33,22 @@ export interface PqAttestation {
   attestation_url?: string;
 }
 
+export interface ChromiumUpdateArtifact {
+  version: string;
+  crx_url: string;
+  crx_sha256: string;
+}
+
+export interface ChromiumUpdateChannel {
+  id: string; // Chrome extension ID (sha256(SPKI)[:16] mapped a-p)
+  xml_url: string; // stable Omaha gupdate XML URL
+  artifacts: ChromiumUpdateArtifact[];
+}
+
+export interface UpdateChannels {
+  chromium?: ChromiumUpdateChannel;
+}
+
 export interface Extension {
   id: string;
   name: string;
@@ -51,6 +67,10 @@ export interface Extension {
   firefox_id?: string;               // gecko id; REQUIRED when targets includes firefox
   manifest?: unknown;                // optional inline manifest for the audit CLI
   previous_audit_report?: unknown;   // previous AuditReport for over-privilege diff
+
+  // Senior review 2026-12-17 (CRX3 hash split): every CRX3 served by the
+  // Omaha XML must have its exact sha256 signed here.
+  update_channels?: UpdateChannels;
 }
 
 export interface Catalog {

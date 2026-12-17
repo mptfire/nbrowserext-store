@@ -19,7 +19,7 @@
         "claimed": false
       },
       "audit": {
-        "status": "passed",
+        "status": "conditional",
         "report_url": "https://staging.nbrowserextstore.mptfire.de/reports/scrapper-wallet-0.2.0-beta.1.json",
         "permission_risk_score": 41,
         "overprivilege_ratio": 0,
@@ -32,9 +32,27 @@
       "anti_features": [],
       "pq_attestation": {
         "status": "none"
+      },
+      "update_channels": {
+        "chromium": {
+          "id": "bnfmgeghnkccmpfaecjapkclgkcdgndh",
+          "xml_url": "https://staging.nbrowserextstore.mptfire.de/updates/scrapper-wallet.xml",
+          "artifacts": [
+            {
+              "version": "0.2.0.1",
+              "crx_url": "https://blossom.mptfire.de/74c6fe5bd1c31a173b607664c43ae0e7b4ea30fc3da67d8a8033b6a3ab73bf10.crx",
+              "crx_sha256": "74c6fe5bd1c31a173b607664c43ae0e7b4ea30fc3da67d8a8033b6a3ab73bf10"
+            },
+            {
+              "version": "0.2.0.2",
+              "crx_url": "https://blossom.mptfire.de/cf9469db0c4541fd1b43f3878a58eadb7dee36350c97970b46a204235a0f1e34.crx",
+              "crx_sha256": "cf9469db0c4541fd1b43f3878a58eadb7dee36350c97970b46a204235a0f1e34"
+            }
+          ]
+        }
       }
     }
   ],
   "canonicalization": "RFC8785",
-  "signature": "k/kzZD+7ZWgrNLK2coRpJX0X8nTpqIeLccEZkPKGhCHfDm7eBwe9ct0qsQ3ARjSU7vfiQKyKQERqG3mEdFMzJA=="
+  "signature": "NJJg4YpF/Sea4El/pAZqEX0+5vh8jEz0bWdueBHwUDNxBAuYiDwiYSPyiyJd1JqcyUbPeP9kK3ojLnVFavS6+A=="
 }

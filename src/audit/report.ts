@@ -2,6 +2,12 @@
 // Stages 3 (signing identity), 5 (data-collection diff) and 6 (reproducibility)
 // are deliberately NOT implemented and their report fields stay honest
 // ("unknown" / empty / "not_attempted") until those stages land.
+//
+// Senior review 2026-12-17 (b7289f5): a report with warnings (discrepancies)
+// and no critical findings is now "conditional", never "passed" — passed is
+// reserved for clean reports. Stage 4 discrepancies name the matched URLs so
+// the reader can classify them (endpoints vs remote code loading). The report
+// carries permissionReasons (score breakdown) and optional analyst notes.
 
 import { verifyPackage } from "../verify";
 import { strFromU8, unzipSync } from "fflate";
@@ -20,6 +26,8 @@ export interface AuditReport {
   observedData: string[];
   discrepancies: string[];
   criticalFindings: string[];
+  permissionReasons: string[];
+  notes: string[];
   generatedAt: string;
 }
 
@@ -31,6 +39,7 @@ export async function auditExtension(input: {
   manifest?: any; // optional inline convenience; preferred source is the package
   previousReport?: AuditReport;
   fetchImpl?: typeof fetch; // injectable for tests; defaults to global fetch
+  notes?: string[]; // analyst notes recorded in the report (e.g. discrepancy classification)
 }): Promise<AuditReport> {
   const criticalFindings: string[] = [];
   const discrepancies: string[] = [];
@@ -89,9 +98,13 @@ export async function auditExtension(input: {
   for (const [name, data] of Object.entries(files)) {
     if (!name.endsWith(".js")) continue;
     const code = strFromU8(data);
-    if (/https?:\/\//i.test(code)) {
+    const urls = [...new Set(code.match(/https?:\/\/[^\s"'`<>)\]},;]+/g) ?? [])];
+    if (urls.length > 0) {
+      const shown = urls.slice(0, 4).join(", ");
       discrepancies.push(
-        `remote URL reference in bundled script ${name} — review for remotely hosted code (MV3)`
+        `remote URL reference in bundled script ${name} (${urls.length} unique: ${shown}${
+          urls.length > 4 ? ", …" : ""
+        }) — review for remotely hosted code (MV3)`
       );
     }
     if (/\beval\s*\(/.test(code) || /new\s+Function\s*\(/.test(code)) {
@@ -108,10 +121,14 @@ export async function auditExtension(input: {
 
   // Stage 6: reproducibility rebuild hook — TODO (stays "not_attempted").
 
+  // Warnings without critical findings => conditional (never rubber-stamped passed).
+  const status: AuditReport["status"] =
+    criticalFindings.length > 0 ? "failed" : discrepancies.length > 0 ? "conditional" : "passed";
+
   return {
     id: input.id,
     version: input.version,
-    status: criticalFindings.length > 0 ? "failed" : "passed",
+    status,
     permissionRiskScore: score.score,
     overprivilegeRatio,
     signingIdentity: "unknown",
@@ -120,6 +137,8 @@ export async function auditExtension(input: {
     observedData: [],
     discrepancies,
     criticalFindings,
+    permissionReasons: score.reasons,
+    notes: input.notes ?? [],
     generatedAt: new Date().toISOString(),
   };
 }

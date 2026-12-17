@@ -11,3 +11,8 @@ extensions/chromium-companion/options.js
 .pack-stage/
 
 website/public/catalog.json
+
+# CRX3/CRX private key hygiene — never commit key material
+*.pem
+*.key
+pilot/*.b64

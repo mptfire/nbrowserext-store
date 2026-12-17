@@ -92,6 +92,40 @@
           "type": "object",
           "description": "Previous version's audit report, used for permission-diff in the audit CLI."
         },
+        "update_channels": {
+          "type": "object",
+          "description": "Self-hosted browser update artifacts. Every CRX3 served by an Omaha XML must have its exact sha256 signed here, so updates cannot bypass catalog hash verification.",
+          "properties": {
+            "chromium": {
+              "type": "object",
+              "required": ["id", "xml_url", "artifacts"],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Chrome extension ID derived from the CRX3 signing key (sha256(SPKI)[:16], hex mapped to a-p)."
+                },
+                "xml_url": {
+                  "type": "string",
+                  "format": "uri",
+                  "description": "Stable Omaha gupdate XML URL the browser polls for updates."
+                },
+                "artifacts": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": ["version", "crx_url", "crx_sha256"],
+                    "properties": {
+                      "version": { "type": "string" },
+                      "crx_url": { "type": "string", "format": "uri" },
+                      "crx_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "anti_features": {
           "type": "array",
           "items": { "type": "string" }

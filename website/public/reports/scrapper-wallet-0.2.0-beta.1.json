@@ -1,7 +1,7 @@
 {
   "id": "dev.nbrowserext.scrapper-wallet",
   "version": "0.2.0-beta.1",
-  "status": "passed",
+  "status": "conditional",
   "permissionRiskScore": 41,
   "overprivilegeRatio": 0,
   "signingIdentity": "unknown",
@@ -9,9 +9,27 @@
   "declaredData": [],
   "observedData": [],
   "discrepancies": [
-    "remote URL reference in bundled script background.js — review for remotely hosted code (MV3)",
-    "remote URL reference in bundled script popup.js — review for remotely hosted code (MV3)"
+    "remote URL reference in bundled script background.js (5 unique: https://github.com/paulmillr/noble-secp256k1/blob/47cb1669b6e506ad66b35fe7d76132ae97465da2/index.ts#L502-L541, https://crypto.stackexchange.com/a/57734, https://eprint.iacr.org/2015/1060, https://node1.electuary.xyz, …) — review for remotely hosted code (MV3)",
+    "remote URL reference in bundled script popup.js (2 unique: http://www.w3.org/2000/svg, https://electuary.example) — review for remotely hosted code (MV3)"
   ],
   "criticalFindings": [],
-  "generatedAt": "2026-12-17T01:16:44.401Z"
+  "permissionReasons": [
+    "storage: +1",
+    "alarms: +1",
+    "notifications: +3",
+    "windows: +3",
+    "clipboardWrite: +3",
+    "offscreen: +3",
+    "sidePanel: +3",
+    "host https://*/*: broad host access +15",
+    "host wss://*/*: scoped host access +3",
+    "host http://127.0.0.1/*: scoped host access +3",
+    "host http://localhost/*: scoped host access +3"
+  ],
+  "notes": [
+    "Manual discrepancy classification (2026-12-17): the remote-URL discrepancies are NOT remote code loading. background.js: default mainnet Electuary RPC servers (MAINNET_SERVERS = https://node1.electuary.xyz, https://electuary.ruxit.tech) plus bundled-library comment citations (eprint.iacr.org, crypto.stackexchange.com, github.com/paulmillr/noble-secp256k1). popup.js: textarea placeholder https://electuary.example and SVG namespace http://www.w3.org/2000/svg (never fetched). Zero eval() / new Function() / importScripts / remote script src in any bundled JS.",
+    "Stage 3 (signing identity) and Stage 5 (declared-vs-observed data collection) are not implemented in this beta pipeline; observedData is empty. Status is therefore conditional, not passed.",
+    "Manifest permissions: storage, alarms, notifications, windows, clipboardWrite, offscreen, sidePanel; host_permissions https://*/*, wss://*/*, http://127.0.0.1/*, http://localhost/* (wallet needs broad host access for user-configured Electuary servers and Nostr relays)."
+  ],
+  "generatedAt": "2026-12-17T01:30:44.727Z"
 }

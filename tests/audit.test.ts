@@ -81,14 +81,17 @@ describe("auditExtension (M1 slice)", () => {
     ).toBe(true);
   });
 
-  it("flags remote URLs and eval() in bundled JS as discrepancies, not critical findings", async () => {
+  it("flags remote URLs and eval() in bundled JS as discrepancies: status conditional, never passed", async () => {
     const report = await audit({
       "manifest.json": JSON.stringify(cleanManifest),
       "remote.js": "fetch('https://cdn.example/lib.js'); eval(atob('x'));",
     });
-    expect(report.status).toBe("passed");
+    // Senior review 2026-12-17: warnings without critical findings => conditional.
+    expect(report.status).toBe("conditional");
     expect(report.discrepancies.some((d) => d.includes("remote URL reference"))).toBe(true);
+    expect(report.discrepancies.some((d) => d.includes("https://cdn.example/lib.js"))).toBe(true);
     expect(report.discrepancies.some((d) => d.includes("dynamic code evaluation"))).toBe(true);
+    expect(report.permissionReasons.length).toBeGreaterThan(0);
   });
 
   it("computes overprivilege ratio against a previous report", async () => {

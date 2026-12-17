@@ -1,0 +1,54 @@
+# ---- nBrowserExt Store — Caddy blocks (staging + prod), 2026-12-17 ----
+# Append to /opt/matrix/caddy/config/Caddyfile on ecoblu (178.254.39.208).
+# The staging block supersedes the first version appended earlier today (that
+# one had no /updates log handling).
+#
+# Privacy: /updates/* serves the Chromium/Brave Omaha poll whose request
+# carries the extension ID, installed version and browser metadata (see
+# /privacy "Browser auto-update checks"). Access logging is discarded for
+# /updates/* so those polls are not retained.
+
+staging.nbrowserextstore.mptfire.de {
+	root * /srv/staging.nbrowserextstore.mptfire.de
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		X-Robots-Tag "noindex, nofollow"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://blossom.mptfire.de; font-src 'self'; connect-src 'self' https://blossom.mptfire.de; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+		-Server
+	}
+	@updates path /updates/*
+	handle @updates {
+		log {
+			output discard
+		}
+		file_server
+	}
+	handle {
+		file_server
+	}
+}
+
+nbrowserextstore.mptfire.de {
+	root * /srv/nbrowserextstore.mptfire.de
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://blossom.mptfire.de; font-src 'self'; connect-src 'self' https://blossom.mptfire.de; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+		-Server
+	}
+	@updates path /updates/*
+	handle @updates {
+		log {
+			output discard
+		}
+		file_server
+	}
+	handle {
+		file_server
+	}
+}

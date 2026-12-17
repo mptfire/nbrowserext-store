@@ -69,6 +69,22 @@ for (const ext of catalog.extensions ?? []) {
   const ok = actual === ext.sha256;
   console.log(`  package: ${ok ? "HASH OK" : "HASH MISMATCH"} ${actual} (${bytes.length} bytes)`);
   if (!ok) failures++;
+
+  // Senior review 2026-12-17: every CRX3 served by the Omaha XML must match a
+  // sha256 signed in the catalog (update_channels.chromium.artifacts).
+  for (const art of ext.update_channels?.chromium?.artifacts ?? []) {
+    const crxRes = await fetch(art.crx_url);
+    if (!crxRes.ok) {
+      console.log(`  crx ${art.version}: FETCH FAILED ${crxRes.status}`);
+      failures++;
+      continue;
+    }
+    const crxBytes = Buffer.from(await crxRes.arrayBuffer());
+    const crxActual = createHash("sha256").update(crxBytes).digest("hex");
+    const crxOk = crxActual === art.crx_sha256;
+    console.log(`  crx ${art.version}: ${crxOk ? "HASH OK" : "HASH MISMATCH"} ${crxActual} (${crxBytes.length} bytes)`);
+    if (!crxOk) failures++;
+  }
 }
 
 process.exit(failures === 0 ? 0 : 1);
