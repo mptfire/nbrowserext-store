@@ -7,49 +7,18 @@
   var comments = [];
   var ws;
 
-  function shortNpub(hex) {
-    var charset = "qpzry9x8gf2tvdw0s3jn54khce6mua7l";
-    var words = [];
-    var i, v = 0, bits = 0;
-    for (i = 0; i < hex.length / 2; i++) {
-      v = (v << 8) | parseInt(hex.substr(i * 2, 2), 16);
-      bits += 8;
-      while (bits >= 5) { words.push((v >> (bits - 5)) & 31); bits -= 5; }
-    }
-    function hrpExpand(hrp, p) {
-      var out = [], j;
-      for (j = 0; j < hrp.length; j++) out.push(hrp.charCodeAt(j) >> 5);
-      out.push(0);
-      for (j = 0; j < p.length; j++) out.push(p[j]);
-      return out;
-    }
-    function polymod(vals) {
-      var GEN = [0x3b6a57b2, 0x26508e6d, 0x1ea119fa, 0x3d4233dd, 0x2a1462b3];
-      var chk = 1, j;
-      for (j = 0; j < vals.length; j++) {
-        var b = chk >> 25;
-        chk = ((chk & 0x1ffffff) << 5) ^ vals[j];
-        for (var k = 0; k < 5; k++) if ((b >> k) & 1) chk ^= GEN[k];
-      }
-      return chk;
-    }
-    var hrp = "npub";
-    var values = words.concat(hrpExpand(hrp, words));
-    var mod = polymod(values) ^ 1;
-    var check = [];
-    for (i = 0; i < 6; i++) check.push((mod >> (5 * (5 - i))) & 31);
-    var full = words.concat(check);
-    var out = hrp + "1";
-    for (i = 0; i < full.length; i++) out += charset[full[i]];
-    return out;
+  function shortId(hex) {
+    return hex.slice(0, 8) + "\u2026" + hex.slice(-4);
   }
+}
+}
 
   function displayName(pubkeyHex) {
     var p = profiles[pubkeyHex];
     if (p && p.display_name) return p.display_name;
     if (p && p.name) return p.name;
     if (p && p.nip05) return p.nip05;
-    return shortNpub(pubkeyHex);
+    return shortId(pubkeyHex);
   }
 
   function avatarColor(pubkeyHex) {
@@ -60,7 +29,7 @@
 
   function avatarInitial(pubkeyHex) {
     var p = profiles[pubkeyHex];
-    var name = (p && (p.display_name || p.name)) || shortNpub(pubkeyHex).slice(5, 6);
+    var name = (p && (p.display_name || p.name)) || shortId(pubkeyHex).slice(5, 6);
     return name.charAt(0).toUpperCase();
   }
 
@@ -76,7 +45,7 @@
     var el = document.createElement("span");
     el.style.cssText = "display:inline-flex;align-items:center;justify-content:center;width:" + size + "px;height:" + size + "px;border-radius:50%;flex-shrink:0;background:" + avatarColor(pubkeyHex) + ";color:#f7f5ef;font-weight:600;font-size:" + Math.round(size * 0.45) + "px;border:1px solid rgba(11,16,32,.2)";
     el.textContent = avatarInitial(pubkeyHex);
-    el.title = shortNpub(pubkeyHex);
+    el.title = shortId(pubkeyHex);
     return el;
   }
 
@@ -97,8 +66,7 @@
       var head = document.createElement("div");
       head.className = "flex items-center gap-2.5";
 
-      var npub = shortNpub(ev.pubkey);
-      var profileUrl = "https://njump.me/" + npub;
+      var profileUrl = "https://njump.me/" + ev.pubkey;
 
       var avatarLink = document.createElement("a");
       avatarLink.href = profileUrl;
@@ -138,22 +106,22 @@
       body.textContent = ev.content;
       li.appendChild(body);
 
-      var npubEl = document.createElement("div");
-      npubEl.className = "font-mono text-[10px] text-ink/50 break-all mt-1";
-      var npubCode = document.createElement("code");
-      npubCode.textContent = npub;
-      npubCode.title = "Full npub — click to copy";
-      npubCode.style.cursor = "pointer";
-      npubCode.addEventListener("click", function () {
+      var idEl = document.createElement("div");
+      idEl.className = "font-mono text-[10px] text-ink/50 break-all mt-1";
+      var idCode = document.createElement("code");
+      idCode.textContent = shortId(ev.pubkey);
+      idCode.title = "Pubkey — click to copy full hex";
+      idCode.style.cursor = "pointer";
+      idCode.addEventListener("click", function () {
         try {
-          navigator.clipboard.writeText(npub).then(function () {
-            npubCode.title = "Copied!";
-            setTimeout(function () { npubCode.title = "Full npub — click to copy"; }, 2000);
+          navigator.clipboard.writeText(ev.pubkey).then(function () {
+            idCode.textContent = "copied!";
+            setTimeout(function () { idCode.textContent = shortId(ev.pubkey); }, 2000);
           });
         } catch (e) {}
       });
-      npubEl.appendChild(npubCode);
-      li.appendChild(npubEl);
+      idEl.appendChild(idCode);
+      li.appendChild(idEl);
 
       listEl.appendChild(li);
     });
