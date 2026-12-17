@@ -41,7 +41,7 @@
     var full = words.concat(check);
     var out = hrp + "1";
     for (i = 0; i < full.length; i++) out += charset[full[i]];
-    return out.slice(0, 12) + "\u2026" + out.slice(-4);
+    return out;
   }
 
   function displayName(pubkeyHex) {
@@ -97,13 +97,27 @@
       var head = document.createElement("div");
       head.className = "flex items-center gap-2.5";
 
-      head.appendChild(createAvatar(ev.pubkey, 32));
+      var npub = shortNpub(ev.pubkey);
+      var profileUrl = "https://njump.me/" + npub;
+
+      var avatarLink = document.createElement("a");
+      avatarLink.href = profileUrl;
+      avatarLink.target = "_blank";
+      avatarLink.rel = "noopener noreferrer";
+      avatarLink.setAttribute("aria-label", "View " + displayName(ev.pubkey) + " on Nostr");
+      avatarLink.appendChild(createAvatar(ev.pubkey, 32));
+      head.appendChild(avatarLink);
 
       var nameCol = document.createElement("div");
+      var nameLink = document.createElement("a");
+      nameLink.href = profileUrl;
+      nameLink.target = "_blank";
+      nameLink.rel = "noopener noreferrer";
       var nameEl = document.createElement("span");
       nameEl.textContent = displayName(ev.pubkey);
-      nameEl.className = "font-semibold text-sm text-ink";
-      nameCol.appendChild(nameEl);
+      nameEl.className = "font-semibold text-sm text-ink hover:underline underline-offset-4 decoration-ink/40";
+      nameLink.appendChild(nameEl);
+      nameCol.appendChild(nameLink);
       if (profiles[ev.pubkey] && profiles[ev.pubkey].nip05) {
         var nip = document.createElement("span");
         nip.textContent = " \u2713 " + profiles[ev.pubkey].nip05;
@@ -123,6 +137,23 @@
       body.className = "text-sm leading-relaxed text-ink/80 break-words";
       body.textContent = ev.content;
       li.appendChild(body);
+
+      var npubEl = document.createElement("div");
+      npubEl.className = "font-mono text-[10px] text-ink/50 break-all mt-1";
+      var npubCode = document.createElement("code");
+      npubCode.textContent = npub;
+      npubCode.title = "Full npub — click to copy";
+      npubCode.style.cursor = "pointer";
+      npubCode.addEventListener("click", function () {
+        try {
+          navigator.clipboard.writeText(npub).then(function () {
+            npubCode.title = "Copied!";
+            setTimeout(function () { npubCode.title = "Full npub — click to copy"; }, 2000);
+          });
+        } catch (e) {}
+      });
+      npubEl.appendChild(npubCode);
+      li.appendChild(npubEl);
 
       listEl.appendChild(li);
     });
