@@ -1,7 +1,9 @@
-Contact: mailto:TBD@firewisp.de
+Contact: mailto:nbrowserext@mptfire.de
 Expires: 2027-12-17T00:00:00.000Z
 Preferred-Languages: en
-Canonical: https://nbrowserextstore.firewisp.de/.well-known/security.txt
+Canonical: https://nbrowserextstore.mptfire.de/.well-known/security.txt
 
-# Placeholder contact (TBD@firewisp.de) — replace with a monitored firewisp.de
-# mailbox before launch (owner decision, open item #6 of the senior-dev list).
+# Contact confirmed by owner 2026-12-17 (nbrowserext@mptfire.de).
+# NOTE (staging): this static file declares the production canonical URL.
+# A staging deployment that needs a staging canonical should overwrite this
+# file at deploy time (public/ is copied verbatim by Astro).

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://nbrowserextstore.firewisp.de/schemas/catalog.schema.json",
+  "$id": "https://nbrowserextstore.mptfire.de/schemas/catalog.schema.json",
   "title": "nBrowserExt Catalog",
   "type": "object",
   "required": ["schema", "generated_at", "catalog_pubkey", "extensions"],

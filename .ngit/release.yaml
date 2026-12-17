@@ -7,15 +7,15 @@ description: |
   A minimal content blocker built reproducibly from source.
 tags: [browser-extension, privacy, content-blocker]
 license: GPL-3.0-only
-website: https://nbrowserextstore.firewisp.de/store/ublock-lite
+website: https://nbrowserextstore.mptfire.de/store/ublock-lite
 repository: https://github.com/example/ublock-lite
 channel: beta
 
 publication:
   blossom_servers:
-    - https://blossom.firewisp.de
+    - https://blossom.mptfire.de
   relays:
-    - wss://relay.firewisp.de
+    - wss://relay.mptfire.de
 
 assets:
   - file: dist/ublock-lite-{version}-chromium.zip

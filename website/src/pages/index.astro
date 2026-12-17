@@ -6,6 +6,7 @@ import "../styles/tokens.css";
 import "../styles/global.css";
 import SkipLink from "../components/SkipLink.astro";
 import Nav from "../components/Nav.astro";
+import BetaBanner from "../components/BetaBanner.astro";
 import Hero from "../components/Hero.astro";
 import InsideStore from "../components/InsideStore.astro";
 import FeatureGrid from "../components/FeatureGrid.astro";
@@ -16,6 +17,7 @@ import PostQuantumCallout from "../components/PostQuantumCallout.astro";
 import FinalCta from "../components/FinalCta.astro";
 import Footer from "../components/Footer.astro";
 import Toast from "../components/Toast.astro";
+import { site } from "../config/site";
 ---
 <!doctype html>
 <html lang="en">
@@ -32,11 +34,14 @@ import Toast from "../components/Toast.astro";
       property="og:description"
       content="A signed catalog for Chromium and Firefox, with verification on your device and no accounts."
     />
-    <!-- TODO(§3.8): og:image pending — generate public/og/og-1200x630.png via scripts/og.mjs -->
+    <link rel="canonical" href={new URL("/", site.baseUrl).href} />
+    <meta property="og:url" content={new URL("/", site.baseUrl).href} />
+    <meta property="og:image" content={new URL("/og/og-beta-staging-1280x720.png", site.baseUrl).href} />
   </head>
   <body class="bg-paper text-ink antialiased selection:bg-cyan selection:text-ink">
     <SkipLink />
     <Nav />
+    <BetaBanner />
     <main id="main-content" tabindex="-1">
       <Hero />
       <InsideStore />

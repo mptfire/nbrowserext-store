@@ -1,0 +1,78 @@
+---
+// Beta banner (owner decision 2026-12-17, senior-dev instruction block).
+// Renders ONLY when site.features.betaBanner is true AND the build is a
+// staging build (PUBLIC_STAGING=true) — local dev and production stay
+// banner-free. role="status" so screen readers announce it once; no close
+// button (it is a status, not a dismissible promo); icon + text + colour.
+import { site } from "../config/site";
+
+const isStaging =
+  import.meta.env.PUBLIC_STAGING === "true" ||
+  Astro.url.hostname === new URL(site.stagingUrl).hostname;
+const showBanner = site.features.betaBanner && isStaging;
+---
+{
+  showBanner && (
+    <div class="beta-banner" role="status">
+      <span class="beta-pill">BETA · STAGING</span>
+      <span class="beta-copy">
+        Expect breakage. No extensions are listed yet — the audit pipeline is in
+        development. Report bugs to {site.supportUrl.replace("mailto:", "")}.
+      </span>
+      <a href={site.supportUrl} class="beta-link">
+        Contact
+      </a>
+    </div>
+  )
+}
+
+<style>
+  .beta-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+    padding: 10px 16px;
+    background: #efece4;
+    border-bottom: 1px solid rgba(11, 16, 32, 0.14);
+    color: #0b1020;
+  }
+  .beta-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border: 1px solid #0b1020;
+    background: rgba(124, 255, 178, 0.35);
+    color: #0b1020;
+    font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .beta-copy {
+    flex: 1 1 280px;
+    color: rgba(11, 16, 32, 0.84);
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    font-size: 13.5px;
+    line-height: 1.45;
+  }
+  .beta-link {
+    color: #0b1020;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.45;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    white-space: nowrap;
+  }
+  .beta-link:hover,
+  .beta-link:focus-visible {
+    background: rgba(51, 224, 255, 0.25);
+    outline: 2px solid #0b1020;
+    outline-offset: 2px;
+  }
+</style>

@@ -1,6 +1,8 @@
 {
   "schema": 1,
   "generated_at": "2026-12-17T00:00:00Z",
-  "catalog_pubkey": "npub1catalogplaceholder",
-  "extensions": []
+  "catalog_pubkey": "npub1qdxtn9wzr090vkvtkgrgvjtv60a5h89pegmut3hz8ymny8r54drs29s8da",
+  "extensions": [],
+  "canonicalization": "RFC8785",
+  "signature": "rGH4zeEBx7wcF2KEdDGNJTUslDjvjYd3wGhlos9G3XM1d/l1h8YN6PUEIqLA0CWtneU/WN2I7RjQS+Z05pk22Q=="
 }
