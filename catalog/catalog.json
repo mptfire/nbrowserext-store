@@ -20,7 +20,7 @@
       },
       "audit": {
         "status": "conditional",
-        "report_url": "https://staging.nbrowserextstore.mptfire.de/reports/scrapper-wallet-0.2.0-beta.1.json",
+        "report_url": "https://nbrowserextstore.mptfire.de/reports/scrapper-wallet-0.2.0-beta.1.json",
         "permission_risk_score": 41,
         "overprivilege_ratio": 0,
         "reproducibility": "not_attempted"
@@ -55,8 +55,46 @@
       "screenshots": [
         "/ext/scrapper-wallet/screenshot-create-wallet.png"
       ]
+    },
+    {
+      "id": "dev.nbrowserext.fire-hive-login",
+      "name": "Fire Hive Login",
+      "summary": "Lightweight, device-bound Hive signing extension (posting+active keys, window.hive_keychain protocol, zero telemetry). Chromium build listed; Firefox build available in the release repo.",
+      "version": "0.3.0",
+      "targets": [
+        "chromium"
+      ],
+      "package_url": "https://blossom.mptfire.de/03005a63fb4aa6ab788ae9dbf5ef93bb58ad8efbb0dd8f37d562a6d4174713b9.zip",
+      "sha256": "03005a63fb4aa6ab788ae9dbf5ef93bb58ad8efbb0dd8f37d562a6d4174713b9",
+      "icon_url": "/ext/fire-hive-login/icon128.png",
+      "screenshots": [
+        "/ext/fire-hive-login/popup-ready.png",
+        "/ext/fire-hive-login/confirm-connect.png",
+        "/ext/fire-hive-login/confirm-transfer.png",
+        "/ext/fire-hive-login/import-keys.png"
+      ],
+      "publisher": {
+        "nostr_pubkey": "npub1zsyt45zfh2u28zuhvp66lljp8s6jrwlw7ckvfn34255e7jt37t9qx0xwsm",
+        "display_name": "mptfire",
+        "claimed": false
+      },
+      "audit": {
+        "status": "conditional",
+        "report_url": "https://nbrowserextstore.mptfire.de/reports/fire-hive-login-0.3.0.json",
+        "permission_risk_score": 10,
+        "overprivilege_ratio": 0,
+        "reproducibility": "not_attempted"
+      },
+      "source": {
+        "repo": "https://github.com/mptfire/fire-hive-login",
+        "license": "MIT"
+      },
+      "anti_features": [],
+      "pq_attestation": {
+        "status": "none"
+      }
     }
   ],
   "canonicalization": "RFC8785",
-  "signature": "JvR54yz2piLKjTHIjSCjiuEytN7PxxI4bR5UkhKkRJdocILLbKt02lQIRlBy/iUxNOuIyG9mJ0SjjErnD8mNPA=="
+  "signature": "LsckVzf0ynssRVEEtCumU8rwRzh0CCy/fBAYfxTJZYT6kivj6kUfRfgseOhywPM3KfUo/5P8VUCS1KVj0KF+IQ=="
 }

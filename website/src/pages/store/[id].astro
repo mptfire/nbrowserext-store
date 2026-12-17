@@ -1,0 +1,130 @@
+---
+// /store/[id] — listing detail + install sheet (handover §3.2/§4.1).
+// Static: catalog imported at build; audit report read from public/reports.
+import Layout from "../../components/Layout.astro";
+import InstallSheet from "../../components/InstallSheet.astro";
+import catalogJson from "../../../../catalog/catalog.json";
+import { readFileSync, existsSync } from "node:fs";
+import path from "node:path";
+
+export function getStaticPaths() {
+  return ((catalogJson as any).extensions ?? []).map((ext: any) => ({
+    params: { id: ext.id },
+    props: { ext },
+  }));
+}
+
+const { ext } = Astro.props as { ext: any };
+
+function readReport(reportUrl?: string): any | null {
+  if (!reportUrl) return null;
+  try {
+    const p = new URL(reportUrl).pathname.replace(/^\//, "");
+    const file = path.join(process.cwd(), "public", p);
+    if (!existsSync(file)) return null;
+    return JSON.parse(readFileSync(file, "utf8"));
+  } catch {
+    return null;
+  }
+}
+const report = readReport(ext.audit?.report_url);
+---
+<Layout
+  title={`${ext.name} — nBrowserExt Store`}
+  description={ext.summary ?? ext.name}
+  path={`/store/${ext.id}/`}
+>
+  <section class="w-full border-b border-ink/15 py-10 sm:py-14">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <nav aria-label="Breadcrumb" class="font-mono text-xs">
+        <a href="/store/" class="text-ink/70 underline underline-offset-4 decoration-ink/40 hover:decoration-ink">
+          ← Catalog
+        </a>
+      </nav>
+
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="flex items-center gap-4">
+          {ext.icon_url ? (
+            <img src={ext.icon_url} alt="" width="72" height="72" class="w-16 h-16 border border-ink/15 bg-paper shrink-0" />
+          ) : null}
+          <div>
+            <h1 class="text-3xl font-semibold tracking-tight text-ink">{ext.name}</h1>
+            <div class="font-mono text-xs text-ink/70 mt-1">
+              {ext.id} · v{ext.version}
+            </div>
+          </div>
+        </div>
+        <span class="font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 border border-ink/30 bg-paper text-ink">
+          audit: {ext.audit?.status ?? "unknown"}
+        </span>
+      </div>
+
+      <p class="text-base leading-relaxed text-ink/80">{ext.summary}</p>
+
+      {ext.screenshots?.length ? (
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {ext.screenshots.map((shot: string, i: number) => (
+            <figure class="m-0 bg-paper border border-ink/15 p-2">
+              <img
+                src={shot}
+                alt={`${ext.name} screenshot ${i + 1}`}
+                loading="lazy"
+                class="w-full h-auto block border border-ink/10"
+              />
+            </figure>
+          ))}
+        </div>
+      ) : null}
+
+      <dl class="grid grid-cols-1 sm:grid-cols-[9rem_1fr] gap-x-3 gap-y-1.5 text-xs sm:text-sm font-mono bg-surface border border-ink/15 p-4 sm:p-5">
+        <dt class="text-ink/60">targets</dt>
+        <dd>{(ext.targets ?? []).join(", ")}</dd>
+        <dt class="text-ink/60">publisher</dt>
+        <dd class="break-all">
+          {ext.publisher?.display_name ?? "unknown"} · {ext.publisher?.nostr_pubkey} ·{" "}
+          {ext.publisher?.claimed ? "claimed" : "unclaimed"}
+        </dd>
+        <dt class="text-ink/60">sha256</dt>
+        <dd class="break-all">{ext.sha256}</dd>
+        <dt class="text-ink/60">package</dt>
+        <dd class="break-all">
+          <a href={ext.package_url} class="underline underline-offset-4 decoration-ink/40 hover:decoration-ink">
+            {ext.package_url}
+          </a>
+        </dd>
+        <dt class="text-ink/60">audit report</dt>
+        <dd class="break-all">
+          {ext.audit?.report_url ? (
+            <a href={ext.audit.report_url} class="underline underline-offset-4 decoration-ink/40 hover:decoration-ink">
+              {ext.audit.report_url}
+            </a>
+          ) : (
+            "—"
+          )}
+        </dd>
+        <dt class="text-ink/60">risk score</dt>
+        <dd>
+          {ext.audit?.permission_risk_score ?? "—"} · reproducibility:{" "}
+          {ext.audit?.reproducibility ?? "not_attempted"}
+        </dd>
+        <dt class="text-ink/60">source</dt>
+        <dd class="break-all">
+          {ext.source?.repo} · {ext.source?.license ?? "unknown license"}
+        </dd>
+      </dl>
+
+      {report?.notes?.length ? (
+        <details class="text-xs font-mono text-ink/80" open>
+          <summary class="cursor-pointer underline underline-offset-4 decoration-ink/40 hover:decoration-ink">
+            audit notes ({report.notes.length})
+          </summary>
+          <ul class="mt-2 space-y-1.5 list-disc pl-5">
+            {report.notes.map((n: string) => <li>{n}</li>)}
+          </ul>
+        </details>
+      ) : null}
+
+      <InstallSheet ext={ext} />
+    </div>
+  </section>
+</Layout>

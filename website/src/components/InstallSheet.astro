@@ -1,0 +1,106 @@
+---
+// InstallSheet — honest install instructions for one listing (handover §3.3/§4.1).
+// Never claims one-click install on stock Chrome. Consent is bound to the exact
+// version + sha256 shown. Two paths: self-hosted update channel (Linux
+// Brave/Chromium) or manual Load unpacked.
+import CopyButton from "./CopyButton.astro";
+
+interface Props {
+  ext: any;
+}
+const { ext } = Astro.props;
+const ch = ext.update_channels?.chromium;
+const pkgName = String(ext.package_url ?? "").split("/").pop() ?? "package.zip";
+const jsonSnippet = ch
+  ? JSON.stringify({ external_update_url: ch.xml_url })
+  : "";
+---
+<div class="bg-surface border border-ink/20 p-5 sm:p-6 space-y-5" id="install">
+  <div class="flex flex-wrap items-baseline justify-between gap-2">
+    <h2 class="text-xl font-semibold tracking-tight text-ink">Install in Chromium / Brave</h2>
+    <span class="font-mono text-xs text-ink/70">v{ext.version}</span>
+  </div>
+
+  <p class="text-xs font-mono text-ink/70 break-all">
+    sha256 <span class="text-ink">{ext.sha256}</span>
+  </p>
+
+  <p class="text-sm leading-relaxed text-ink/80">
+    No silent install — your browser always asks or records the install. There is no
+    one-click install on stock Chrome for Windows/macOS; the two supported paths below
+    cover Linux Brave/Chromium (self-hosted update channel) and any Chromium/Brave
+    (manual Load unpacked).
+  </p>
+
+  {
+    ch ? (
+      <div class="space-y-3">
+        <h3 class="text-base font-semibold text-ink">
+          Option A — self-hosted update channel
+        </h3>
+        <p class="text-sm leading-relaxed text-ink/80">
+          Auto-installs and auto-updates via the signed <span class="font-mono text-xs">gupdate</span> XML
+          (Linux Brave/Chromium). Create one file:
+        </p>
+        <div class="bg-paper border border-ink/20 p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-ink/60">
+              External Extensions JSON
+            </span>
+            <CopyButton target="#ext-json" label="Copy external extensions JSON" />
+          </div>
+          <pre class="font-mono text-xs sm:text-sm leading-relaxed text-ink overflow-x-auto m-0" tabindex="0" aria-label="External extensions JSON"><code id="ext-json">{jsonSnippet}</code></pre>
+        </div>
+        <ol class="list-decimal pl-5 space-y-1.5 text-sm leading-relaxed text-ink/80">
+          <li>
+            Save that JSON as <span class="font-mono text-xs break-all">{ch.id}.json</span> in
+            the External Extensions folder:
+            <div class="font-mono text-xs break-all text-ink/70 pt-1">
+              Flatpak: ~/.var/app/com.brave.Browser/config/BraveSoftware/Brave-Browser/External Extensions/
+            </div>
+            <div class="font-mono text-xs break-all text-ink/70">
+              deb/rpm: ~/.config/BraveSoftware/Brave-Browser/External Extensions/
+            </div>
+          </li>
+          <li>Fully restart Brave.</li>
+          <li>
+            Brave fetches <span class="font-mono text-xs break-all">{ch.xml_url}</span>, verifies the
+            CRX3 against the extension ID and installs it; later versions update from the same URL.
+          </li>
+        </ol>
+      </div>
+    ) : null
+  }
+
+  <div class="space-y-3">
+    <h3 class="text-base font-semibold text-ink">
+      {ch ? "Option B" : "Option"} — manual install (any Chromium / Brave)
+    </h3>
+    <ol class="list-decimal pl-5 space-y-1.5 text-sm leading-relaxed text-ink/80">
+      <li>
+        Download the package:{" "}
+        <a
+          href={ext.package_url}
+          class="font-mono text-xs underline underline-offset-4 decoration-ink/40 hover:decoration-ink break-all"
+        >
+          {pkgName}
+        </a>
+      </li>
+      <li>Verify its SHA-256 matches the value shown above.</li>
+      <li>Unzip it into a folder.</li>
+      <li>
+        Open <span class="font-mono text-xs">brave://extensions</span> (or
+        <span class="font-mono text-xs"> chrome://extensions</span>), enable Developer mode,
+        click <em>Load unpacked</em> and pick the folder.
+      </li>
+    </ol>
+    <div class="bg-paper border border-ink/15 p-3">
+      <div class="flex items-center justify-between mb-2">
+        <span class="font-mono text-[11px] uppercase tracking-wider text-ink/60">Hash check command</span>
+        <CopyButton target="#cmd-install-hash" label="Copy hash check command" />
+      </div>
+      <pre class="font-mono text-xs leading-relaxed text-ink overflow-x-auto m-0" tabindex="0" aria-label="Hash check command"><code id="cmd-install-hash">curl -sL {ext.package_url} | shasum -a 256
+# must equal {ext.sha256}</code></pre>
+    </div>
+  </div>
+</div>

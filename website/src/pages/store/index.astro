@@ -75,6 +75,11 @@ function readReport(reportUrl?: string): any | null {
                     </div>
                   ) : null}
 
+                  <p class="m-0">
+                    <a href={`/store/${ext.id}/`} class="font-mono text-xs underline underline-offset-4 decoration-ink/40 hover:decoration-ink">
+                      Detail &amp; install →
+                    </a>
+                  </p>
                   <dl class="grid grid-cols-1 sm:grid-cols-[9rem_1fr] gap-x-3 gap-y-1.5 text-xs sm:text-sm font-mono">
                     <dt class="text-ink/60">id</dt>
                     <dd class="break-all">{ext.id}</dd>
