@@ -30,6 +30,7 @@ const canonical = new URL(path, site.baseUrl).href;
     <link rel="canonical" href={canonical} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL("/og/og-beta-1280x720.png", site.baseUrl).href} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
   <body class="bg-paper text-ink antialiased selection:bg-cyan selection:text-ink">
     <SkipLink />
@@ -40,6 +41,6 @@ const canonical = new URL(path, site.baseUrl).href;
     </main>
     <Footer />
     <Toast />
-    <script>import "../scripts/copy";</script>
+    <script is:inline defer src="/scripts/copy.js"></script>
   </body>
 </html>

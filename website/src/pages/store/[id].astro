@@ -2,13 +2,14 @@
 // /store/[id] — listing detail + install sheet (handover §3.2/§4.1).
 // Static: catalog imported at build; audit report read from public/reports.
 import Layout from "../../components/Layout.astro";
+import { loadCatalog } from "../../lib/catalog";
 import InstallSheet from "../../components/InstallSheet.astro";
-import catalogJson from "../../../../catalog/catalog.json";
 import { readFileSync, existsSync } from "node:fs";
 import path from "node:path";
 
+
 export function getStaticPaths() {
-  return ((catalogJson as any).extensions ?? []).map((ext: any) => ({
+  return (loadCatalog().extensions ?? []).map((ext: any) => ({
     params: { id: ext.id },
     props: { ext },
   }));
@@ -91,6 +92,12 @@ const report = readReport(ext.audit?.report_url);
           <a href={ext.package_url} class="underline underline-offset-4 decoration-ink/40 hover:decoration-ink">
             {ext.package_url}
           </a>
+          <div class="text-ink/60">
+            mirror:{" "}
+            <a href={`/packages/${ext.sha256}.zip`} class="underline underline-offset-4 decoration-ink/40 hover:decoration-ink">
+              /packages/{ext.sha256.slice(0, 12)}….zip
+            </a>
+          </div>
         </dd>
         <dt class="text-ink/60">audit report</dt>
         <dd class="break-all">

@@ -24,6 +24,11 @@ BETA2_ZIP="${BETA2_ZIP:-pilot/scrapper-wallet-0.2.0.2-src.zip}"
 KEY="$(billy-secret l1 'nBrowserExt CRX3 signing key (scrapper-wallet)')"
 mkdir -p "$OUT/packages" "$OUT/updates"
 
+# Clean any scrapper CRX/XML carried over from the source public dir (e.g. staging-only
+# artifacts 0.2.0.2 / 0.2.0.3 must never leak into a prod re-pack).
+rm -f "$OUT"/packages/scrapper-wallet-*.crx
+rm -f "$OUT"/updates/scrapper-wallet.xml "$OUT"/updates/scrapper-wallet-*.xml
+
 echo "== base: $BASE"
 CRX_KEY_B64="$KEY" node scripts/pack-crx.mjs \
   --src "$BETA1_ZIP" \
@@ -43,6 +48,4 @@ if [ "$WITH_BETA2" = "--with-beta2" ]; then
   node scripts/build-update-xml.mjs --id "$EXT_ID" --version 0.2.0.2 \
     --codebase "$BASE/packages/scrapper-wallet-0.2.0.2.crx" \
     --out "$OUT/updates/scrapper-wallet-0.2.0.2.xml"
-else
-  rm -f "$OUT/packages/scrapper-wallet-0.2.0.2.crx" "$OUT/updates/scrapper-wallet-0.2.0.2.xml"
 fi
