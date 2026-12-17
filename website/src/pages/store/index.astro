@@ -70,13 +70,15 @@ function readReport(reportUrl?: string): any | null {
               return (
                 <li class="bg-surface border border-ink/20 p-5 sm:p-6 space-y-4" data-store-item>
                   <div class="flex flex-wrap items-baseline justify-between gap-2">
-                    <h2 class="flex items-center gap-3 text-xl font-semibold tracking-tight text-ink">
-                      {ext.icon_url ? (
-                        <img src={ext.icon_url} alt="" width="48" height="48" class="w-12 h-12 border border-ink/15 bg-paper shrink-0" />
-                      ) : null}
-                      <span>
-                        {ext.name} <span class="font-mono text-sm text-ink/70">v{ext.version}</span>
-                      </span>
+                    <h2 class="text-xl font-semibold tracking-tight text-ink">
+                      <a href={`/store/${ext.id}/`} class="flex items-center gap-3 hover:underline underline-offset-4 decoration-ink/40">
+                        {ext.icon_url ? (
+                          <img src={ext.icon_url} alt="" width="48" height="48" class="w-12 h-12 border border-ink/15 bg-paper shrink-0" />
+                        ) : null}
+                        <span>
+                          {ext.name} <span class="font-mono text-sm text-ink/70">v{ext.version}</span>
+                        </span>
+                      </a>
                     </h2>
                     <span class="font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 border border-ink/30 bg-paper text-ink">
                       audit: {ext.audit?.status ?? "unknown"}
@@ -84,12 +86,14 @@ function readReport(reportUrl?: string): any | null {
                   </div>
                   {ext.screenshots?.length ? (
                     <figure class="m-0 relative">
+                      <a href={`/store/${ext.id}/`} class="block cursor-pointer">
                       <img
                         src={ext.screenshots[0]}
                         alt={`${ext.name} screenshot`}
                         loading="lazy"
                         class="w-full aspect-[16/10] object-cover object-top block border border-ink/10"
                       />
+                      </a>
                       {ext.screenshots.length > 1 ? (
                         <span class="absolute bottom-2 right-2 font-mono text-[11px] px-1.5 py-0.5 bg-ink text-paper border border-ink/40">
                           +{ext.screenshots.length - 1}
