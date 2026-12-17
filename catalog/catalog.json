@@ -52,6 +52,11 @@
               "version": "0.2.0.3",
               "crx_url": "https://blossom.mptfire.de/9c4b9b38b85d845c0f261026c2659aa8bf19a1b594aa37e24c9021b71ee5b863.crx",
               "crx_sha256": "9c4b9b38b85d845c0f261026c2659aa8bf19a1b594aa37e24c9021b71ee5b863"
+            },
+            {
+              "version": "0.2.0.4",
+              "crx_url": "https://blossom.mptfire.de/24de1542605a9db3fc8522fc6ba8ee3dd7064b4b0d8412cf11362142354be94e.crx",
+              "crx_sha256": "24de1542605a9db3fc8522fc6ba8ee3dd7064b4b0d8412cf11362142354be94e"
             }
           ]
         }
@@ -101,5 +106,5 @@
     }
   ],
   "canonicalization": "RFC8785",
-  "signature": "6QPB+zQje3cSdHOW85/4MWX2o0DhMABr+W3WEjY+k40ylgH0Xsurc5hPm/EO/ZH5A8NAa4xvufHURjebjVovpw=="
+  "signature": "SU6oDzaaQcA1200454CvnQniBPHbI5nZaSYsnpljSaBvm5GHkNoi/qdRcNcLKSGctCZOxEiCKdTT+Zw1IhrBAw=="
 }
