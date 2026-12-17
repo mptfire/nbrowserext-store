@@ -82,6 +82,22 @@ function readReport(reportUrl?: string): any | null {
                       audit: {ext.audit?.status ?? "unknown"}
                     </span>
                   </div>
+                  {ext.screenshots?.length ? (
+                    <figure class="m-0 relative">
+                      <img
+                        src={ext.screenshots[0]}
+                        alt={`${ext.name} screenshot`}
+                        loading="lazy"
+                        class="w-full aspect-[16/10] object-cover object-top block border border-ink/10"
+                      />
+                      {ext.screenshots.length > 1 ? (
+                        <span class="absolute bottom-2 right-2 font-mono text-[11px] px-1.5 py-0.5 bg-ink text-paper border border-ink/40">
+                          +{ext.screenshots.length - 1}
+                        </span>
+                      ) : null}
+                    </figure>
+                  ) : null}
+
                   <p class="text-sm leading-relaxed text-ink/80">{ext.summary}</p>
 
                   <p class="m-0">
