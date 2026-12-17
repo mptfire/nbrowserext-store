@@ -102,5 +102,3 @@ ul.store-grid .store-detail { display: none; }
 ul.store-grid li[data-store-item] { display: flex; flex-direction: column; height: 100%; }
 ul.store-grid li[data-store-item] h2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.6em; }
 ul.store-grid li[data-store-item] > p:first-of-type { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-html.store-grid-page ul.store-grid .screenshot-grid img { width: 100%; height: 9rem; object-fit: cover; object-position: top; }
-html.store-grid-page .screenshot-grid { grid-template-columns: 1fr 1fr; }
