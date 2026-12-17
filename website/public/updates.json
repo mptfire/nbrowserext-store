@@ -4,8 +4,8 @@
       "updates": [
         {
           "version": "0.2.0-beta.1",
-          "update_link": "https://blossom.mptfire.de/ef29641623694a6f02354185e909edd40403bbd772c7e248c2c0c27e7acaa81d.xpi",
-          "update_hash": "sha256:ef29641623694a6f02354185e909edd40403bbd772c7e248c2c0c27e7acaa81d"
+          "update_link": "https://staging.nbrowserextstore.mptfire.de/packages/scrapper-wallet-0.2.0.1-fx.xpi",
+          "update_hash": "sha256:2f61c07472c85590e3c01701927f0f31ce1f23a3b2a556b42b64f9be7a12ea6c"
         }
       ]
     },
@@ -13,8 +13,8 @@
       "updates": [
         {
           "version": "0.3.0",
-          "update_link": "https://blossom.mptfire.de/03b4f091bd8acd6b3ed0844d8c4d1b7c9a1ece874f13bc27abc5d58cc1535bfb.xpi",
-          "update_hash": "sha256:03b4f091bd8acd6b3ed0844d8c4d1b7c9a1ece874f13bc27abc5d58cc1535bfb"
+          "update_link": "https://staging.nbrowserextstore.mptfire.de/packages/fire-hive-login-0.3.0-fx.xpi",
+          "update_hash": "sha256:7c18ef7986947cca7552658bec11206615865560c46862022c5c522b07bc845c"
         }
       ]
     }

@@ -6,7 +6,7 @@
     {
       "id": "dev.nbrowserext.scrapper-wallet",
       "name": "Scrapper Wallet (Beta)",
-      "summary": "Scruple (XSL) browser-extension wallet — Local Scrap Zaps and SWC pairing. Public beta; use small amounts only.",
+      "summary": "Scruple (XSL) browser-extension wallet \u2014 Local Scrap Zaps and SWC pairing. Public beta; use small amounts only.",
       "version": "0.2.0-beta.1",
       "targets": [
         "chromium",
@@ -97,8 +97,8 @@
         "/ext/scrapper-wallet/screenshot-create-wallet.png"
       ],
       "firefox_id": "scrapper-wallet@firewisp.de",
-      "firefox_package_url": "https://blossom.mptfire.de/ef29641623694a6f02354185e909edd40403bbd772c7e248c2c0c27e7acaa81d.xpi",
-      "firefox_sha256": "ef29641623694a6f02354185e909edd40403bbd772c7e248c2c0c27e7acaa81d"
+      "firefox_package_url": "https://staging.nbrowserextstore.mptfire.de/packages/scrapper-wallet-0.2.0.1-fx.xpi",
+      "firefox_sha256": "2f61c07472c85590e3c01701927f0f31ce1f23a3b2a556b42b64f9be7a12ea6c"
     },
     {
       "id": "dev.nbrowserext.fire-hive-login",
@@ -139,8 +139,8 @@
         "status": "none"
       },
       "firefox_id": "fire-hive-login@mypathtofire.hive",
-      "firefox_package_url": "https://blossom.mptfire.de/03b4f091bd8acd6b3ed0844d8c4d1b7c9a1ece874f13bc27abc5d58cc1535bfb.xpi",
-      "firefox_sha256": "03b4f091bd8acd6b3ed0844d8c4d1b7c9a1ece874f13bc27abc5d58cc1535bfb"
+      "firefox_package_url": "https://staging.nbrowserextstore.mptfire.de/packages/fire-hive-login-0.3.0-fx.xpi",
+      "firefox_sha256": "7c18ef7986947cca7552658bec11206615865560c46862022c5c522b07bc845c"
     }
   ],
   "canonicalization": "RFC8785",

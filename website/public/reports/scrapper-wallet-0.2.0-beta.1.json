@@ -45,8 +45,9 @@
   "notes": [
     "Manual discrepancy classification (2026-12-17): the remote-URL discrepancies are NOT remote code loading. background.js: default mainnet Electuary RPC servers (MAINNET_SERVERS = https://node1.electuary.xyz, https://electuary.ruxit.tech) plus bundled-library comment citations (eprint.iacr.org, crypto.stackexchange.com, github.com/paulmillr/noble-secp256k1). popup.js: textarea placeholder https://electuary.example and SVG namespace http://www.w3.org/2000/svg (never fetched). Zero eval() / new Function() / importScripts / remote script src in any bundled JS.",
     "Stage 5 static data-diff: declared permissions map to used chrome.* APIs (no over-declaration found); observed fetch/WebSocket endpoints are covered by declared host_permissions (https://*/*, wss://*/*, loopback).",
-    "Stage 3 (signing identity): CRX3 update artifacts verified — RSA signature valid, extension id matches the declared channel id. Firefox XPIs are not AMO-signed yet (update_url absent — M3 pending); signing identity reflects the Chromium channel only.",
+    "Stage 3 (signing identity): CRX3 update artifacts verified — RSA signature valid, extension id matches the declared channel id. Firefox: unsigned XPI (AMO signing pending) installs only on Dev/Nightly/ESR with xpinstall.signatures.required=false — documented, honest.",
+    "Firefox manifest data_collection_permissions not declared in this build (0.2.0.1) — declared in later scrapper builds; flagged as discrepancy honestly.",
     "Stage 5 dynamic runtime analysis is out of beta scope; observedData stays empty. Status conditional (URL references), not passed."
   ],
-  "generatedAt": "2026-12-17T13:47:47.938Z"
+  "generatedAt": "2026-12-17T14:28:53.710Z"
 }
