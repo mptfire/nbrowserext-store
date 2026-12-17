@@ -29,7 +29,8 @@ import Layout from "../components/Layout.astro";
         <li>
           <strong class="text-ink">Add a catalog entry.</strong> Required fields:
           <span class="font-mono text-sm">id, name, version, targets, package_url, sha256, publisher, audit, source</span>.
-          Optional: <span class="font-mono text-sm">summary, icon_url, screenshots, firefox_id, update_channels, anti_features, pq_attestation</span>.
+          Optional: <span class="font-mono text-sm">summary, icon_url, screenshots, firefox_id, firefox_package_url, firefox_sha256, update_channels, anti_features, pq_attestation</span>.
+          In beta the store team packs the CRX3 and the Omaha XML for the Chromium/Brave update channel from your uploaded package and records the CRX3 SHA-256 in <span class="font-mono text-sm">update_channels.chromium.artifacts</span>.
           Schema: <span class="font-mono text-sm">/schemas/catalog.schema.json</span>.
         </li>
         <li>
@@ -38,7 +39,11 @@ import Layout from "../components/Layout.astro";
           permissions, checks over-privilege against previous versions, and flags remote-URL / dynamic-code
           patterns. Discrepancies without critical findings give status
           <span class="font-mono text-sm">conditional</span>; critical findings give
-          <span class="font-mono text-sm">failed</span>.
+          <span class="font-mono text-sm">failed</span>. Status vocabulary:
+          <span class="font-mono text-sm">pending</span> (not audited),
+          <span class="font-mono text-sm">passed</span> (clean report),
+          <span class="font-mono text-sm">conditional</span> (warnings, no critical findings),
+          <span class="font-mono text-sm">failed</span> (critical findings).
         </li>
         <li>
           <strong class="text-ink">Sign the catalog.</strong> A detached Schnorr (BIP-340) signature over the
@@ -46,8 +51,11 @@ import Layout from "../components/Layout.astro";
           base64-encoded. Clients pin <span class="font-mono text-sm">catalog_pubkey</span>.
         </li>
         <li>
-          <strong class="text-ink">Submit.</strong> Open a change against the catalog repo (beta: the catalog
-          repository is private; a public source home is pending).
+          <strong class="text-ink">Submit.</strong> Email the entry, Blossom URL, SHA-256 and audit report to
+          <a href="mailto:nbrowserext@mptfire.de" class="font-mono text-sm underline underline-offset-4 decoration-ink/40 hover:decoration-ink">nbrowserext@mptfire.de</a>
+          — a maintainer reviews it and lands it in the signed catalog. Source code lives at
+          <a href="https://github.com/mptfire/nbrowserext-store" class="font-mono text-sm underline underline-offset-4 decoration-ink/40 hover:decoration-ink">github.com/mptfire/nbrowserext-store</a>;
+          catalog changes are reviewed manually during beta.
         </li>
       </ol>
 
@@ -69,7 +77,11 @@ import Layout from "../components/Layout.astro";
       <pre class="bg-surface border border-ink/15 p-4 font-mono text-xs leading-snug text-ink overflow-x-auto m-0" tabindex="0" aria-label="Publishing commands"><code>npm run audit -- --catalog catalog/catalog.json   # audit gate output
 npm run sign:catalog                               # detached JCS signature
 node scripts/blossom-put.mjs &lt;file&gt; application/zip https://blossom.mptfire.de
-node scripts/verify-catalog.mjs catalog/catalog.json --pinned &lt;npub&gt; --verify-packages</code></pre>
+node scripts/verify-catalog.mjs catalog/catalog.json --pinned &lt;npub&gt; --verify-packages
+npm run pack:crx                # CRX3 from a package zip (key via KeePassXC)
+npm run build:update-xml        # Omaha gupdate XML (Chromium/Brave channel)
+npm run verify:pack             # three packs must be byte-identical
+npm run verify:rebuild          # from-source rebuild → dist/repro-log.json</code></pre>
 
       <p class="text-sm text-ink/70">
         Questions: <a href="mailto:nbrowserext@mptfire.de" class="font-mono underline underline-offset-4 decoration-ink/40 hover:decoration-ink">nbrowserext@mptfire.de</a>.

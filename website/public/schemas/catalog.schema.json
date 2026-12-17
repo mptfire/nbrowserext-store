@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nbrowserextstore.mptfire.de/schemas/catalog.schema.json",
+  "title": "nBrowserExt Catalog",
+  "type": "object",
+  "required": ["schema", "generated_at", "catalog_pubkey", "extensions"],
+  "properties": {
+    "schema": { "const": 1 },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "catalog_pubkey": { "type": "string" },
+    "signature": {
+      "type": "string",
+      "description": "Base64 detached signature over RFC 8785 canonical JSON of the catalog with `signature` removed."
+    },
+    "canonicalization": { "const": "RFC8785" },
+    "stale_after": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Optional freshness deadline: clients should treat the catalog as stale after this time."
+    },
+    "extensions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/extension" }
+    }
+  },
+  "$defs": {
+    "extension": {
+      "type": "object",
+      "required": [
+        "id", "name", "version", "targets", "package_url",
+        "sha256", "publisher", "audit", "source"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "required": ["targets"],
+            "properties": { "targets": { "contains": { "const": "firefox" } } }
+          },
+          "then": { "required": ["firefox_id"] }
+        }
+      ],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "summary": { "type": "string" },
+        "icon_url": {
+          "type": "string",
+          "description": "Listing icon: absolute URI or site-relative path (e.g. /ext/<id>/icon128.png)."
+        },
+        "screenshots": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Listing screenshots: absolute URIs or site-relative paths, in display order."
+        },
+        "version": { "type": "string" },
+        "targets": {
+          "type": "array",
+          "items": { "enum": ["chromium", "firefox"] },
+          "minItems": 1
+        },
+        "package_url": { "type": "string", "format": "uri" },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "firefox_id": {
+          "type": "string",
+          "description": "Gecko add-on ID. Required when targets includes firefox; enforced by build-updates-json.ts and by the conditional below."
+        },
+        "firefox_package_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Firefox XPI URL when targets includes firefox (package_url stays the Chromium package)."
+        },
+        "firefox_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "publisher": {
+          "type": "object",
+          "required": ["nostr_pubkey"],
+          "properties": {
+            "nostr_pubkey": { "type": "string" },
+            "display_name": { "type": "string" },
+            "claimed": { "type": "boolean" }
+          }
+        },
+        "audit": {
+          "type": "object",
+          "required": ["status"],
+          "properties": {
+            "status": {
+              "enum": ["pending", "passed", "failed", "conditional"]
+            },
+            "report_url": { "type": "string", "format": "uri" },
+            "permission_risk_score": { "type": "number" },
+            "overprivilege_ratio": { "type": "number" },
+            "reproducibility": {
+              "enum": ["reproducible", "not_reproducible", "not_attempted"]
+            },
+            "reproducibility_log_url": { "type": "string", "format": "uri" }
+          }
+        },
+        "source": {
+          "type": "object",
+          "required": ["repo"],
+          "properties": {
+            "repo": { "type": "string", "format": "uri" },
+            "commit": { "type": "string" },
+            "license": { "type": "string" }
+          }
+        },
+        "manifest": {
+          "type": "object",
+          "description": "Optional inline manifest for audit. Preferred source is unzipping package_url (review M1); this field is a beta convenience."
+        },
+        "previous_audit_report": {
+          "type": "object",
+          "description": "Previous version's audit report, used for permission-diff in the audit CLI."
+        },
+        "update_channels": {
+          "type": "object",
+          "description": "Self-hosted browser update artifacts. Every CRX3 served by an Omaha XML must have its exact sha256 signed here, so updates cannot bypass catalog hash verification.",
+          "properties": {
+            "chromium": {
+              "type": "object",
+              "required": ["id", "xml_url", "artifacts"],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "Chrome extension ID derived from the CRX3 signing key (sha256(SPKI)[:16], hex mapped to a-p)."
+                },
+                "xml_url": {
+                  "type": "string",
+                  "format": "uri",
+                  "description": "Stable Omaha gupdate XML URL the browser polls for updates."
+                },
+                "artifacts": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": ["version", "crx_url", "crx_sha256"],
+                    "properties": {
+                      "version": { "type": "string" },
+                      "crx_url": { "type": "string", "format": "uri" },
+                      "crx_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "revoked": {
+          "type": "boolean",
+          "description": "Listing revoked by the catalog operator: clients must not install or update it."
+        },
+        "revoked_reason": { "type": "string" },
+        "anti_features": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "pq_attestation": {
+          "type": "object",
+          "properties": {
+            "status": { "enum": ["none", "experimental", "verified"] },
+            "algorithm": { "type": "string" },
+            "attestation_url": { "type": "string", "format": "uri" }
+          }
+        }
+      }
+    }
+  }
+}
