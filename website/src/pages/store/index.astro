@@ -1,0 +1,146 @@
+---
+// /store — catalog browse page (minimal Week-4 page pulled forward so the
+// pilot listing is visible). Static: the catalog JSON is imported at build
+// time; no runtime fetch, CSP stays 'self'. Copy is honest: claimed:false,
+// audit status verbatim, hashes shown, report linked.
+import Layout from "../../components/Layout.astro";
+import catalogJson from "../../../../catalog/catalog.json";
+import { readFileSync, existsSync } from "node:fs";
+import path from "node:path";
+
+const catalog = catalogJson as any;
+const extensions: any[] = catalog.extensions ?? [];
+
+function readReport(reportUrl?: string): any | null {
+  if (!reportUrl) return null;
+  try {
+    const p = new URL(reportUrl).pathname.replace(/^\//, "");
+    const file = path.join(process.cwd(), "public", p);
+    if (!existsSync(file)) return null;
+    return JSON.parse(readFileSync(file, "utf8"));
+  } catch {
+    return null;
+  }
+}
+---
+<Layout
+  title="Catalog — nBrowserExt Store"
+  description="Signed catalog of browser extensions with audit status, hashes, and self-hosted update channels."
+  path="/store"
+>
+  <section class="w-full border-b border-ink/15 py-12 sm:py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">Catalog</h1>
+      <p class="text-base leading-relaxed text-ink/80">
+        This listing is read from the signed catalog (<span class="font-mono text-sm">/catalog.json</span>).
+        Signature: <span class="font-mono text-sm">{catalog.canonicalization}</span>,
+        pinned key <span class="font-mono text-sm break-all">{catalog.catalog_pubkey}</span>.
+      </p>
+
+      {
+        extensions.length === 0 ? (
+          <p class="font-mono text-sm text-ink/70">No extensions are listed yet.</p>
+        ) : (
+          <ul class="space-y-6 list-none p-0 m-0">
+            {extensions.map((ext) => {
+              const report = readReport(ext.audit?.report_url);
+              return (
+                <li class="bg-surface border border-ink/20 p-5 sm:p-6 space-y-4">
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <h2 class="text-xl font-semibold tracking-tight text-ink">
+                      {ext.name} <span class="font-mono text-sm text-ink/70">v{ext.version}</span>
+                    </h2>
+                    <span class="font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 border border-ink/30 bg-paper text-ink">
+                      audit: {ext.audit?.status ?? "unknown"}
+                    </span>
+                  </div>
+                  <p class="text-sm leading-relaxed text-ink/80">{ext.summary}</p>
+
+                  <dl class="grid grid-cols-1 sm:grid-cols-[9rem_1fr] gap-x-3 gap-y-1.5 text-xs sm:text-sm font-mono">
+                    <dt class="text-ink/60">id</dt>
+                    <dd class="break-all">{ext.id}</dd>
+                    <dt class="text-ink/60">targets</dt>
+                    <dd>{(ext.targets ?? []).join(", ")}</dd>
+                    <dt class="text-ink/60">publisher</dt>
+                    <dd class="break-all">
+                      {ext.publisher?.display_name ?? "unknown"} · {ext.publisher?.nostr_pubkey} ·{" "}
+                      {ext.publisher?.claimed ? "claimed" : "unclaimed"}
+                    </dd>
+                    <dt class="text-ink/60">sha256</dt>
+                    <dd class="break-all">{ext.sha256}</dd>
+                    <dt class="text-ink/60">package</dt>
+                    <dd class="break-all">
+                      <a href={ext.package_url} class="underline underline-offset-4 decoration-ink/40 hover:decoration-ink">
+                        {ext.package_url}
+                      </a>
+                    </dd>
+                    <dt class="text-ink/60">audit report</dt>
+                    <dd class="break-all">
+                      {ext.audit?.report_url ? (
+                        <a href={ext.audit.report_url} class="underline underline-offset-4 decoration-ink/40 hover:decoration-ink">
+                          {ext.audit.report_url}
+                        </a>
+                      ) : (
+                        "—"
+                      )}
+                    </dd>
+                    <dt class="text-ink/60">risk score</dt>
+                    <dd>
+                      {ext.audit?.permission_risk_score ?? "—"} · reproducibility:{" "}
+                      {ext.audit?.reproducibility ?? "not_attempted"}
+                    </dd>
+                    <dt class="text-ink/60">source</dt>
+                    <dd class="break-all">
+                      {ext.source?.repo} · {ext.source?.license ?? "unknown license"}
+                    </dd>
+                  </dl>
+
+                  {report?.notes?.length ? (
+                    <details class="text-xs font-mono text-ink/80">
+                      <summary class="cursor-pointer underline underline-offset-4 decoration-ink/40 hover:decoration-ink">
+                        audit notes ({report.notes.length})
+                      </summary>
+                      <ul class="mt-2 space-y-1.5 list-disc pl-5">
+                        {report.notes.map((n: string) => <li>{n}</li>)}
+                      </ul>
+                    </details>
+                  ) : null}
+
+                  {ext.update_channels?.chromium ? (
+                    <div class="pt-3 border-t border-ink/15 space-y-2">
+                      <div class="font-mono text-[11px] uppercase tracking-wider text-ink/60">
+                        Chromium / Brave self-hosted update channel
+                      </div>
+                      <dl class="grid grid-cols-1 sm:grid-cols-[9rem_1fr] gap-x-3 gap-y-1.5 text-xs font-mono">
+                        <dt class="text-ink/60">extension id</dt>
+                        <dd class="break-all">{ext.update_channels.chromium.id}</dd>
+                        <dt class="text-ink/60">update XML</dt>
+                        <dd class="break-all">
+                          <a href={ext.update_channels.chromium.xml_url} class="underline underline-offset-4 decoration-ink/40 hover:decoration-ink">
+                            {ext.update_channels.chromium.xml_url}
+                          </a>
+                        </dd>
+                        <dt class="text-ink/60">CRX3 artifacts</dt>
+                        <dd class="space-y-1">
+                          {(ext.update_channels.chromium.artifacts ?? []).map((a: any) => (
+                            <div class="break-all">
+                              {a.version} ·{" "}
+                              <a href={a.crx_url} class="underline underline-offset-4 decoration-ink/40 hover:decoration-ink">
+                                {a.crx_url}
+                              </a>
+                              <div class="text-ink/60">sha256 {a.crx_sha256}</div>
+                            </div>
+                          ))}
+                        </dd>
+                      </dl>
+                    </div>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ul>
+        )
+      }
+    </div>
+  </section>
+</Layout>
