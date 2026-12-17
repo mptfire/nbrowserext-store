@@ -140,9 +140,22 @@
       },
       "firefox_id": "fire-hive-login@mypathtofire.hive",
       "firefox_package_url": "https://staging.nbrowserextstore.mptfire.de/packages/fire-hive-login-0.3.0-fx.xpi",
-      "firefox_sha256": "7c18ef7986947cca7552658bec11206615865560c46862022c5c522b07bc845c"
+      "firefox_sha256": "7c18ef7986947cca7552658bec11206615865560c46862022c5c522b07bc845c",
+      "update_channels": {
+        "chromium": {
+          "id": "hdamcdhiokfjgdojlckdmeoadljomofg",
+          "xml_url": "https://nbrowserextstore.mptfire.de/updates/fire-hive-login.xml",
+          "artifacts": [
+            {
+              "version": "0.3.0",
+              "crx_url": "https://blossom.mptfire.de/fd9cac8b6d24cb9f2e1179106d3b3e7212013176d3ac06ee65973fe83e8ac5e2.crx",
+              "crx_sha256": "fd9cac8b6d24cb9f2e1179106d3b3e7212013176d3ac06ee65973fe83e8ac5e2"
+            }
+          ]
+        }
+      }
     }
   ],
   "canonicalization": "RFC8785",
-  "signature": "84TUb253LrVZ4SwwiPw8uk2zaeNC2KKHmrB4qCsSukK+i1lnsXjIMuidux7qHIx25eRHcMNRvngVEO0gNC0GhQ=="
+  "signature": "CO+qHb2qOfRVWvD4Ee8t1KtcdgrEgpzO5NhcqnGilSO4J5Z1hB7B/CRLHiG8r1CDmS+iUZ6PzWKuf0G74hOruw=="
 }
