@@ -94,6 +94,8 @@ body {
 /* /store view switcher (List default / Grid compact) — external CSS (CSP style-src 'self') */
 ul.store-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
 ul.store-grid li[data-store-item] { margin: 0; }
+/* space-y-6 adds margin-top to all but the first item — wrong inside a grid row */
+ul.store-grid > :not([hidden]) ~ :not([hidden]) { margin-top: 0; }
 ul.store-grid .store-detail { display: none; }
 .store-view-btn { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; padding: 2px 8px; border: 1px solid rgba(11, 16, 32, 0.3); background: #f7f5ef; cursor: pointer; }
 .store-view-btn[aria-pressed="true"] { background: #0b1020; color: #f7f5ef; border-color: #0b1020; }
