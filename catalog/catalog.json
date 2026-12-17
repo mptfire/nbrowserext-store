@@ -50,9 +50,13 @@
             }
           ]
         }
-      }
+      },
+      "icon_url": "/ext/scrapper-wallet/icon128.png",
+      "screenshots": [
+        "/ext/scrapper-wallet/screenshot-create-wallet.png"
+      ]
     }
   ],
   "canonicalization": "RFC8785",
-  "signature": "NJJg4YpF/Sea4El/pAZqEX0+5vh8jEz0bWdueBHwUDNxBAuYiDwiYSPyiyJd1JqcyUbPeP9kK3ojLnVFavS6+A=="
+  "signature": "JvR54yz2piLKjTHIjSCjiuEytN7PxxI4bR5UkhKkRJdocILLbKt02lQIRlBy/iUxNOuIyG9mJ0SjjErnD8mNPA=="
 }

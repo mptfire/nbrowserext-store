@@ -38,6 +38,15 @@
         "id": { "type": "string" },
         "name": { "type": "string" },
         "summary": { "type": "string" },
+        "icon_url": {
+          "type": "string",
+          "description": "Listing icon: absolute URI or site-relative path (e.g. /ext/<id>/icon128.png)."
+        },
+        "screenshots": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Listing screenshots: absolute URIs or site-relative paths, in display order."
+        },
         "version": { "type": "string" },
         "targets": {
           "type": "array",

@@ -53,6 +53,8 @@ export interface Extension {
   id: string;
   name: string;
   summary?: string;
+  icon_url?: string;
+  screenshots?: string[];
   version: string;
   targets: Target[];
   package_url: string;

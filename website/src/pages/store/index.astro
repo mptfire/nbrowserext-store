@@ -47,14 +47,33 @@ function readReport(reportUrl?: string): any | null {
               return (
                 <li class="bg-surface border border-ink/20 p-5 sm:p-6 space-y-4">
                   <div class="flex flex-wrap items-baseline justify-between gap-2">
-                    <h2 class="text-xl font-semibold tracking-tight text-ink">
-                      {ext.name} <span class="font-mono text-sm text-ink/70">v{ext.version}</span>
+                    <h2 class="flex items-center gap-3 text-xl font-semibold tracking-tight text-ink">
+                      {ext.icon_url ? (
+                        <img src={ext.icon_url} alt="" width="48" height="48" class="w-12 h-12 border border-ink/15 bg-paper shrink-0" />
+                      ) : null}
+                      <span>
+                        {ext.name} <span class="font-mono text-sm text-ink/70">v{ext.version}</span>
+                      </span>
                     </h2>
                     <span class="font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 border border-ink/30 bg-paper text-ink">
                       audit: {ext.audit?.status ?? "unknown"}
                     </span>
                   </div>
                   <p class="text-sm leading-relaxed text-ink/80">{ext.summary}</p>
+                  {ext.screenshots?.length ? (
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {ext.screenshots.map((shot: string, i: number) => (
+                        <figure class="m-0 bg-paper border border-ink/15 p-2">
+                          <img
+                            src={shot}
+                            alt={`${ext.name} screenshot ${i + 1}`}
+                            loading="lazy"
+                            class="w-full h-auto block border border-ink/10"
+                          />
+                        </figure>
+                      ))}
+                    </div>
+                  ) : null}
 
                   <dl class="grid grid-cols-1 sm:grid-cols-[9rem_1fr] gap-x-3 gap-y-1.5 text-xs sm:text-sm font-mono">
                     <dt class="text-ink/60">id</dt>
