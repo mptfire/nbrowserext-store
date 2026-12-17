@@ -49,6 +49,7 @@ describe("verifyPackage", () => {
 describe("verifyCatalogSignature (H2 API: pinned pubkey)", () => {
   const signed = {
     catalog_pubkey: "npub1catalog",
+    canonicalization: "RFC8785",
     schema: 1,
     generated_at: "2026-12-17T00:00:00Z",
     signature: Buffer.from([1, 2, 3]).toString("base64"),

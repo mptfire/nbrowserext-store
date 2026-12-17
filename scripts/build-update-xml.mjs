@@ -10,6 +10,15 @@
 
 import { writeFileSync } from "node:fs";
 
+// senior review 96d47d8: XML-escape attribute values
+const esc = (s) =>
+  String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+
 const args = Object.fromEntries(
   process.argv.slice(2).reduce((acc, a, i, arr) => {
     if (a.startsWith("--")) acc.push([a.slice(2), arr[i + 1] ?? true]);
@@ -26,8 +35,8 @@ for (const req of ["id", "version", "codebase", "out"]) {
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <gupdate xmlns="http://www.google.com/update2/response" protocol="2.0">
-  <app appid="${args.id}">
-    <updatecheck codebase="${args.codebase}" version="${args.version}" />
+  <app appid="${esc(args.id)}">
+    <updatecheck codebase="${esc(args.codebase)}" version="${esc(args.version)}" />
   </app>
 </gupdate>
 `;

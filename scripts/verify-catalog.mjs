@@ -39,6 +39,10 @@ const npubToXOnly = (npub) => {
 };
 
 const catalog = JSON.parse(readFileSync(path, "utf8"));
+if (catalog.canonicalization !== "RFC8785") {
+  console.error(`canonicalization ${catalog.canonicalization} is not RFC8785`);
+  process.exit(1);
+}
 if (catalog.catalog_pubkey !== pinned) {
   console.error(`catalog_pubkey ${catalog.catalog_pubkey} does not match pinned ${pinned}`);
   process.exit(1);

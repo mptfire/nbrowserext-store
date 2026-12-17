@@ -41,6 +41,8 @@ export function verifyCatalogSignature(
 ): boolean {
   const obj = catalog as Record<string, unknown>;
   if (typeof obj.signature !== "string") return false;
+  // senior review 96d47d8: only RFC 8785 canonicalization is accepted
+  if (obj.canonicalization !== "RFC8785") return false;
   if (obj.catalog_pubkey !== expectedPubkey) return false;
 
   let sig: Buffer;

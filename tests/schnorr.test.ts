@@ -24,6 +24,7 @@ const message = catalogSigningPayload({
   schema: 1,
   generated_at: "2026-12-17T00:00:00Z",
   catalog_pubkey: npub,
+  canonicalization: "RFC8785",
   extensions: [],
 });
 
@@ -46,6 +47,7 @@ describe("catalog signing scheme (schnorr over sha256(JCS))", () => {
       schema: 1,
       generated_at: "2026-12-17T00:00:00Z",
       catalog_pubkey: npub,
+      canonicalization: "RFC8785",
       extensions: [],
     };
     // sign fn returns raw 64-byte schnorr over sha256(message) — the client
@@ -70,6 +72,7 @@ describe("catalog signing scheme (schnorr over sha256(JCS))", () => {
       schema: 1,
       generated_at: "2026-12-17T00:00:00Z",
       catalog_pubkey: npub,
+      canonicalization: "RFC8785",
       extensions: [],
     };
     const withChangedPubkey = { ...catalog, catalog_pubkey: "npub1other" };

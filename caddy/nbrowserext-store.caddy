@@ -1,12 +1,15 @@
 # ---- nBrowserExt Store — Caddy blocks (staging + prod), 2026-12-17 ----
 # Append to /opt/matrix/caddy/config/Caddyfile on ecoblu (178.254.39.208).
-# The staging block supersedes the first version appended earlier today (that
-# one had no /updates log handling).
+# The staging block supersedes the first version appended earlier today.
 #
 # Privacy: /updates/* serves the Chromium/Brave Omaha poll whose request
 # carries the extension ID, installed version and browser metadata (see
-# /privacy "Browser auto-update checks"). Access logging is discarded for
-# /updates/* so those polls are not retained.
+# /privacy "Browser auto-update checks"). log_skip (Caddy v2.8+) skips access
+# logging for those requests.
+#
+# CSP (senior review 96d47d8): the storefront does not fetch() Blossom at
+# page load (downloads are plain links; the companion uses its own host
+# permissions). img-src/connect-src stay 'self' — handover §3.1 baseline.
 
 staging.nbrowserextstore.mptfire.de {
 	root * /srv/staging.nbrowserextstore.mptfire.de
@@ -16,14 +19,12 @@ staging.nbrowserextstore.mptfire.de {
 		Referrer-Policy "no-referrer"
 		X-Robots-Tag "noindex, nofollow"
 		Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
-		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://blossom.mptfire.de; font-src 'self'; connect-src 'self' https://blossom.mptfire.de; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
 		-Server
 	}
 	@updates path /updates/*
 	handle @updates {
-		log {
-			output discard
-		}
+		log_skip
 		file_server
 	}
 	handle {
@@ -38,14 +39,12 @@ nbrowserextstore.mptfire.de {
 		X-Content-Type-Options "nosniff"
 		Referrer-Policy "no-referrer"
 		Permissions-Policy "camera=(), microphone=(), geolocation=(), interest-cohort=()"
-		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://blossom.mptfire.de; font-src 'self'; connect-src 'self' https://blossom.mptfire.de; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+		Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
 		-Server
 	}
 	@updates path /updates/*
 	handle @updates {
-		log {
-			output discard
-		}
+		log_skip
 		file_server
 	}
 	handle {

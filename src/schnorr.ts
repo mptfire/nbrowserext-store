@@ -17,8 +17,15 @@ export function schnorrVerifyBase64(
   message: Uint8Array,
   pubXOnly: Uint8Array
 ): boolean {
+  // senior review 96d47d8: malformed base64 returns false, never throws
+  const sig = Buffer.from(sigB64, "base64");
+  if (sig.length !== 64) return false;
   const hash = createHash("sha256").update(message).digest();
-  return schnorr.verify(Buffer.from(sigB64, "base64"), hash, pubXOnly);
+  try {
+    return schnorr.verify(sig, hash, pubXOnly);
+  } catch {
+    return false;
+  }
 }
 
 export function schnorrPublicKey(privKey: Uint8Array): Uint8Array {

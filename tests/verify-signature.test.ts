@@ -10,6 +10,7 @@ describe("catalog signature (JCS)", () => {
       schema: 1,
       generated_at: "2026-12-17T00:00:00Z",
       catalog_pubkey: "npub1test",
+      canonicalization: "RFC8785",
       extensions: [],
     };
     const signed = { ...catalog, signature: signCatalog(catalog, () => new Uint8Array([1, 2, 3])) };
@@ -24,6 +25,7 @@ describe("catalog signature (JCS)", () => {
       schema: 1,
       generated_at: "2026-12-17T00:00:00Z",
       catalog_pubkey: "npub1test",
+      canonicalization: "RFC8785",
       extensions: [],
     };
     expect(verifyCatalogSignature(catalog, "npub1test", () => true)).toBe(false);
