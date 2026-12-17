@@ -1,0 +1,71 @@
+---
+// /reproducibility — how rebuild verification works (M2), honest status.
+import Layout from "../components/Layout.astro";
+
+const logJson = `{
+  "started_at": "2026-12-17T00:32:48.486Z",
+  "steps": [
+    { "name": "clean workspace", "ok": true, "ms": 0 },
+    { "name": "clone from Gitea at HEAD", "ok": true, "ms": 411 },
+    { "name": "npm ci (lockfile-pinned)", "ok": true, "ms": 594 },
+    { "name": "deterministic pack in clean checkout", "ok": true, "ms": 59 }
+  ],
+  "commit": "348a40d61b060316ad02a770d156dcad27e0a03d",
+  "expected_sha256": "e7c29f59…26e8",
+  "actual_sha256": "e7c29f59…26e8",
+  "match": true,
+  "errors": []
+}`;
+---
+<Layout
+  title="Reproducibility — nBrowserExt Store"
+  description="Rebuild from source, compare the SHA-256, publish the log. Honest status: no listing is marked reproducible yet."
+  path="/reproducibility"
+>
+  <section class="w-full border-b border-ink/15 py-12 sm:py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">Reproducibility</h1>
+
+      <p class="text-base leading-relaxed text-ink/80">
+        When a listing is marked <span class="font-mono text-sm">reproducible</span>, an independent rebuild
+        from the tagged source commit produced a byte-identical archive with the same SHA-256 — and the
+        verification log is published. Until that has happened, the status is
+        <span class="font-mono text-sm">not_attempted</span>, never <span class="font-mono text-sm">reproducible</span>.
+      </p>
+
+      <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">How a from-source rebuild works</h2>
+      <ol class="list-decimal pl-6 space-y-2 text-base leading-relaxed text-ink/80">
+        <li>Clean clone of the source repository at the tagged commit.</li>
+        <li>Dependency install pinned by the lockfile (<span class="font-mono text-sm">npm ci</span>).</li>
+        <li>Build and pack with the deterministic recipe below.</li>
+        <li>Compare the archive SHA-256 with the published package.</li>
+        <li>Write a JSON log (date, commit, expected/actual hash, match, errors) and publish it.</li>
+      </ol>
+
+      <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">Deterministic packaging recipe</h2>
+      <ul class="list-disc pl-6 space-y-2 text-base leading-relaxed text-ink/80">
+        <li>esbuild bundle of the extension sources (built JS are build outputs, not source).</li>
+        <li>Staged copy that excludes <span class="font-mono text-sm">src/*.ts</span> and sourcemaps.</li>
+        <li>All file mtimes fixed to <span class="font-mono text-sm">SOURCE_DATE_EPOCH</span> (default 2026-01-01T00:00:00Z).</li>
+        <li>Fixed file order (<span class="font-mono text-sm">LC_ALL=C</span> sort).</li>
+        <li><span class="font-mono text-sm">zip -X</span> (no extra fields); the output file is removed before zipping
+          (<span class="font-mono text-sm">zip -@</span> otherwise updates a stale archive in place).</li>
+      </ul>
+
+      <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">Verification log format</h2>
+      <pre class="bg-surface border border-ink/15 p-4 font-mono text-xs leading-snug text-ink overflow-x-auto m-0" tabindex="0" aria-label="Example reproducibility log JSON"><code>{logJson}</code></pre>
+
+      <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">Commands</h2>
+      <pre class="bg-surface border border-ink/15 p-4 font-mono text-xs leading-snug text-ink overflow-x-auto m-0" tabindex="0" aria-label="Reproducibility commands"><code>npm run verify:pack      # three packs must be byte-identical
+npm run verify:rebuild   # clean clone → npm ci → pack → compare → dist/repro-log.json</code></pre>
+
+      <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">Current status</h2>
+      <p class="text-base leading-relaxed text-ink/80">
+        <strong class="text-ink">No listing is marked reproducible yet.</strong> Every current listing shows
+        <span class="font-mono text-sm">reproducibility: not_attempted</span> — the machinery exists and runs
+        (deterministic pack + from-source rebuild of the store's own artifacts are verified), but it has not
+        yet been applied to a published third-party package.
+      </p>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,68 @@
+---
+// /docs — developer docs: CLI, schema, browser adapter notes.
+import Layout from "../components/Layout.astro";
+---
+<Layout
+  title="Docs — nBrowserExt Store"
+  description="CLI commands, catalog schema, signature scheme, and browser adapter notes (Chromium/Brave self-hosted update channel, Firefox)."
+  path="/docs"
+>
+  <section class="w-full border-b border-ink/15 py-12 sm:py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">Docs</h1>
+
+      <h2 class="text-2xl font-semibold tracking-tight text-ink">CLI commands</h2>
+      <dl class="grid grid-cols-1 sm:grid-cols-[14rem_1fr] gap-x-3 gap-y-1.5 text-xs sm:text-sm font-mono bg-surface border border-ink/15 p-4 sm:p-5">
+        <dt>npm run audit</dt><dd class="text-ink/80">run the audit pipeline over the catalog</dd>
+        <dt>npm run sign:catalog</dt><dd class="text-ink/80">detached RFC 8785 JCS signature (BIP-340 schnorr, base64)</dd>
+        <dt>npm run verify:catalog</dt><dd class="text-ink/80">check signature against a pinned npub + package/CRX hashes</dd>
+        <dt>npm run pack:crx</dt><dd class="text-ink/80">build a CRX3 (manifest key + update_url injected)</dd>
+        <dt>npm run build:update-xml</dt><dd class="text-ink/80">Omaha gupdate XML for Chromium/Brave</dd>
+        <dt>npm run build:updates</dt><dd class="text-ink/80">Firefox updates.json (gecko id keyed)</dd>
+        <dt>npm run verify:pack</dt><dd class="text-ink/80">pack three times — byte-identical check</dd>
+        <dt>npm run verify:rebuild</dt><dd class="text-ink/80">clean-clone rebuild + hash compare + JSON log</dd>
+      </dl>
+
+      <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">Catalog schema &amp; signature</h2>
+      <p class="text-base leading-relaxed text-ink/80">
+        The catalog schema lives at <span class="font-mono text-sm">/schemas/catalog.schema.json</span>.
+        The signature is a detached BIP-340 Schnorr signature over
+        <span class="font-mono text-sm">sha256(RFC 8785 canonical JSON of the catalog with <span class="font-mono text-sm">signature</span> removed)</span>,
+        base64-encoded. Clients must pin <span class="font-mono text-sm">catalog_pubkey</span> per source.
+      </p>
+      <p class="text-base leading-relaxed text-ink/80">
+        Every CRX3 served by an Omaha XML must have its exact <span class="font-mono text-sm">crx_sha256</span>
+        recorded in <span class="font-mono text-sm">update_channels.chromium.artifacts</span>, so updates cannot
+        bypass catalog hash verification.
+      </p>
+
+      <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">Browser adapters</h2>
+
+      <h3 class="text-lg font-semibold text-ink">Chromium / Brave (self-hosted update channel)</h3>
+      <ul class="list-disc pl-6 space-y-2 text-base leading-relaxed text-ink/80">
+        <li>Stable Omaha <span class="font-mono text-sm">gupdate</span> XML URL → immutable versioned CRX3 URLs.</li>
+        <li>CRX3 is signed with a stable RSA key; the extension ID derives from that key
+          (<span class="font-mono text-sm">sha256(SPKI)[:16]</span> mapped a–p).</li>
+        <li>Install: an External Extensions JSON with <span class="font-mono text-sm">external_update_url</span>
+          (Linux Brave/Chromium), or manual <em>Load unpacked</em> from the ZIP.</li>
+        <li>No silent install. Chrome on Windows/macOS restricts external installs to the Web Store.</li>
+      </ul>
+
+      <h3 class="text-lg font-semibold text-ink pt-4">Firefox</h3>
+      <ul class="list-disc pl-6 space-y-2 text-base leading-relaxed text-ink/80">
+        <li>Release Firefox requires AMO signing for permanent installs; a signed XPI can use an HTTPS
+          <span class="font-mono text-sm">update_url</span> + <span class="font-mono text-sm">updates.json</span> (gecko id keyed).</li>
+        <li><span class="font-mono text-sm">data_collection_permissions</span> must be declared on AMO submissions.</li>
+        <li>Honest status: the Firefox channel is <em>not built yet</em> (roadmap M3).</li>
+      </ul>
+
+      <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">More</h2>
+      <ul class="list-disc pl-6 space-y-1.5 text-base leading-relaxed text-ink/80">
+        <li><a href="/security" class="underline underline-offset-4 decoration-ink/40 hover:decoration-ink">Security model</a></li>
+        <li><a href="/reproducibility" class="underline underline-offset-4 decoration-ink/40 hover:decoration-ink">Reproducibility</a></li>
+        <li><a href="/catalogs" class="underline underline-offset-4 decoration-ink/40 hover:decoration-ink">Catalogs &amp; precedence</a></li>
+        <li><a href="/publish" class="underline underline-offset-4 decoration-ink/40 hover:decoration-ink">Publish an extension</a></li>
+      </ul>
+    </div>
+  </section>
+</Layout>

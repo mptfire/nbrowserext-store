@@ -1,0 +1,70 @@
+---
+// /about — project, governance, licenses, honest claims.
+import Layout from "../components/Layout.astro";
+import { site } from "../config/site";
+---
+<Layout
+  title="About — nBrowserExt Store"
+  description="What nBrowserExt Store is, what is in beta and what is not, governance, licenses, contact."
+  path="/about"
+>
+  <section class="w-full border-b border-ink/15 py-12 sm:py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">About</h1>
+      <p class="text-base leading-relaxed text-ink/80">
+        nBrowserExt Store is a Git/NGit-native extension catalog and distribution network: a static storefront,
+        an audit pipeline, a signed JSON catalog, and a self-hosted Chromium/Brave update channel. It is a
+        public beta — not a replacement for AMO or the Chrome Web Store.
+      </p>
+
+      <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">In beta / not in beta</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm leading-relaxed">
+        <div class="bg-surface border border-ink/15 p-4 space-y-1.5">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-ink/60">In beta</div>
+          <ul class="list-disc pl-5 space-y-1 text-ink/80">
+            <li>Signed JSON catalog (RFC 8785, pinned key)</li>
+            <li>Static site, no accounts, no telemetry, no cookies</li>
+            <li>Static audit (manifest, permissions score, remote-code heuristics)</li>
+            <li>Deterministic packaging + from-source rebuild tooling</li>
+            <li>Chromium/Brave self-hosted update channel (CRX3 + Omaha XML)</li>
+          </ul>
+        </div>
+        <div class="bg-surface border border-ink/15 p-4 space-y-1.5">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-ink/60">Not in beta</div>
+          <ul class="list-disc pl-5 space-y-1 text-ink/80">
+            <li>Firefox channel (signed XPI + updates.json)</li>
+            <li>Multi-catalog federation / precedence (M5)</li>
+            <li>Publisher key-claim linking (claimed: true)</li>
+            <li>Dynamic analysis / data-collection diff (Stages 3/5)</li>
+            <li>Accounts, reviews, payments, hosted uploads</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">Honest claims</h2>
+      <ul class="list-disc pl-6 space-y-2 text-base leading-relaxed text-ink/80">
+        <li>No one-click install on stock Chrome (Windows/macOS).</li>
+        <li>No unsigned installs on release Firefox.</li>
+        <li>Nothing is "fully post-quantum secure" — signatures are secp256k1; ML-DSA attestation is experimental.</li>
+        <li>"Audited" always links a machine-readable report; today's listings are <span class="font-mono text-sm">conditional</span>.</li>
+        <li>Not "decentralized" while a single catalog source is in use — federation is roadmap.</li>
+      </ul>
+
+      <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">Governance &amp; licenses</h2>
+      <p class="text-base leading-relaxed text-ink/80">
+        Beta is operated by a single maintainer (<span class="font-mono text-sm">mptfire</span>). The store code is
+        MIT licensed. Each listed extension keeps its own license: Scrapper Wallet (Beta) ships as
+        <em>All Rights Reserved (beta binaries)</em>; Fire Hive Login is MIT.
+      </p>
+      <p class="text-base leading-relaxed text-ink/80">
+        Catalog signing key: <span class="font-mono text-sm break-all">{site.catalogPubkey}</span>
+      </p>
+
+      <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">Contact</h2>
+      <p class="text-base leading-relaxed text-ink/80">
+        <a href={site.supportUrl} class="font-mono text-sm underline underline-offset-4 decoration-ink/40 hover:decoration-ink">nbrowserext@mptfire.de</a> ·
+        <a href="/.well-known/security.txt" class="font-mono text-sm underline underline-offset-4 decoration-ink/40 hover:decoration-ink">/.well-known/security.txt</a>
+      </p>
+    </div>
+  </section>
+</Layout>

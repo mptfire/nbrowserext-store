@@ -1,0 +1,75 @@
+---
+// /publish — developer onboarding: how to get an extension listed in beta.
+import Layout from "../components/Layout.astro";
+---
+<Layout
+  title="Publish an extension — nBrowserExt Store"
+  description="Beta publishing workflow: package, hash, Blossom, catalog entry, audit gate, catalog signature."
+  path="/publish"
+>
+  <section class="w-full border-b border-ink/15 py-12 sm:py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">Publish an extension</h1>
+      <p class="text-base leading-relaxed text-ink/80">
+        Beta publishing is a manual, reviewed catalog change. NGit/NIP-82 release events on relays are on the
+        roadmap; today the signed <span class="font-mono text-sm">catalog.json</span> is the source of truth.
+      </p>
+
+      <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">Steps</h2>
+      <ol class="list-decimal pl-6 space-y-3 text-base leading-relaxed text-ink/80">
+        <li>
+          <strong class="text-ink">Package from source.</strong> Build the extension (Manifest V3, all executable
+          code bundled locally — no remote code), produce a ZIP, record its SHA-256.
+        </li>
+        <li>
+          <strong class="text-ink">Upload to Blossom.</strong> Content-addressed at
+          <span class="font-mono text-sm">https://blossom.mptfire.de/&lt;sha256&gt;.zip</span> via BUD-01 auth
+          (kind 24242 event). The catalog lists the immutable URL + hash.
+        </li>
+        <li>
+          <strong class="text-ink">Add a catalog entry.</strong> Required fields:
+          <span class="font-mono text-sm">id, name, version, targets, package_url, sha256, publisher, audit, source</span>.
+          Optional: <span class="font-mono text-sm">summary, icon_url, screenshots, firefox_id, update_channels, anti_features, pq_attestation</span>.
+          Schema: <span class="font-mono text-sm">/schemas/catalog.schema.json</span>.
+        </li>
+        <li>
+          <strong class="text-ink">Pass the audit gate.</strong> Run the pipeline and attach the JSON report
+          (<span class="font-mono text-sm">audit.report_url</span>). The pipeline validates the manifest, scores
+          permissions, checks over-privilege against previous versions, and flags remote-URL / dynamic-code
+          patterns. Discrepancies without critical findings give status
+          <span class="font-mono text-sm">conditional</span>; critical findings give
+          <span class="font-mono text-sm">failed</span>.
+        </li>
+        <li>
+          <strong class="text-ink">Sign the catalog.</strong> A detached Schnorr (BIP-340) signature over the
+          RFC 8785 canonical JSON of the catalog with <span class="font-mono text-sm">signature</span> removed,
+          base64-encoded. Clients pin <span class="font-mono text-sm">catalog_pubkey</span>.
+        </li>
+        <li>
+          <strong class="text-ink">Submit.</strong> Open a change against the catalog repo (beta: the catalog
+          repository is private; a public source home is pending).
+        </li>
+      </ol>
+
+      <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">Requirements &amp; honest limits</h2>
+      <ul class="list-disc pl-6 space-y-2 text-base leading-relaxed text-ink/80">
+        <li>The audit report is public — never claim "audited" without a linked report.</li>
+        <li>Publisher identity: <span class="font-mono text-sm">claimed: false</span> during beta (key-linking deferred).</li>
+        <li>Do not ship "one-click install on stock Chrome" or "unsigned installs on release Firefox" claims.</li>
+        <li>Listings are marked <span class="font-mono text-sm">reproducibility: not_attempted</span> unless a from-source rebuild produced a byte-identical archive.</li>
+        <li>Declare your license accurately — the store is MIT, but each listed extension keeps its own license.</li>
+      </ul>
+
+      <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">Commands</h2>
+      <pre class="bg-surface border border-ink/15 p-4 font-mono text-xs leading-snug text-ink overflow-x-auto m-0" tabindex="0" aria-label="Publishing commands"><code>npm run audit -- --catalog catalog/catalog.json   # audit gate output
+npm run sign:catalog                               # detached JCS signature
+node scripts/blossom-put.mjs &lt;file&gt; application/zip https://blossom.mptfire.de
+node scripts/verify-catalog.mjs catalog/catalog.json --pinned &lt;npub&gt; --verify-packages</code></pre>
+
+      <p class="text-sm text-ink/70">
+        Questions: <a href="mailto:nbrowserext@mptfire.de" class="font-mono underline underline-offset-4 decoration-ink/40 hover:decoration-ink">nbrowserext@mptfire.de</a>.
+        Browser details in <a href="/docs" class="underline underline-offset-4 decoration-ink/40 hover:decoration-ink">/docs</a>.
+      </p>
+    </div>
+  </section>
+</Layout>

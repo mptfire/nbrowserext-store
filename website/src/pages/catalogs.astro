@@ -1,0 +1,58 @@
+---
+// /catalogs — catalog sources, pinning, precedence (honest beta state).
+import Layout from "../components/Layout.astro";
+import { site } from "../config/site";
+---
+<Layout
+  title="Catalogs — nBrowserExt Store"
+  description="Catalog sources are replaceable: pin the catalog key per source. Precedence rule and multi-catalog support are in development."
+  path="/catalogs"
+>
+  <section class="w-full border-b border-ink/15 py-12 sm:py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <h1 class="text-3xl sm:text-4xl font-semibold tracking-tight text-ink">Catalogs</h1>
+      <p class="text-base leading-relaxed text-ink/80">
+        A catalog is a signed <span class="font-mono text-sm">catalog.json</span> served from an HTTPS URL
+        and verified against a pinned <span class="font-mono text-sm">catalog_pubkey</span>. Catalog sources
+        are replaceable — add, remove, or run your own.
+      </p>
+
+      <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">Current source</h2>
+      <dl class="grid grid-cols-1 sm:grid-cols-[10rem_1fr] gap-x-3 gap-y-1.5 text-sm font-mono bg-surface border border-ink/15 p-4 sm:p-5">
+        <dt class="text-ink/60">catalog URL</dt>
+        <dd class="break-all">{site.baseUrl}/catalog.json</dd>
+        <dt class="text-ink/60">pinned key</dt>
+        <dd class="break-all">{site.catalogPubkey}</dd>
+        <dt class="text-ink/60">canonicalization</dt>
+        <dd>RFC 8785</dd>
+      </dl>
+
+      <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">What a client verifies</h2>
+      <ul class="list-disc pl-6 space-y-2 text-base leading-relaxed text-ink/80">
+        <li>The detached signature over the RFC 8785 canonical JSON validates under the pinned key.</li>
+        <li><span class="font-mono text-sm">catalog_pubkey</span> in the payload equals the pinned key (so a signature by a different key is rejected before any listing is read).</li>
+        <li>Every package hash is checked against the signed <span class="font-mono text-sm">sha256</span> before install.</li>
+      </ul>
+      <pre class="bg-surface border border-ink/15 p-4 font-mono text-xs leading-snug text-ink overflow-x-auto m-0" tabindex="0" aria-label="Verify catalog command"><code>node scripts/verify-catalog.mjs catalog/catalog.json --pinned {site.catalogPubkey} --verify-packages</code></pre>
+
+      <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">Precedence (beta state)</h2>
+      <p class="text-base leading-relaxed text-ink/80">
+        The rule: when two catalogs list the same extension, <strong class="text-ink">the catalog you added
+        first wins</strong>; precedence is explicit and visible.
+      </p>
+      <p class="text-base leading-relaxed text-ink/80">
+        Honest status: multi-source precedence is <em>not implemented yet</em> (roadmap M5). Today the same-origin
+        default catalog is the only source; the companion's Catalogs tab (add / remove / reorder sources by URL +
+        pinned key) is a stub.
+      </p>
+
+      <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">Run your own</h2>
+      <ol class="list-decimal pl-6 space-y-2 text-base leading-relaxed text-ink/80">
+        <li>Take the catalog schema (<span class="font-mono text-sm">/schemas/catalog.schema.json</span>).</li>
+        <li>Write your <span class="font-mono text-sm">catalog.json</span> with your own <span class="font-mono text-sm">catalog_pubkey</span> and sign it (detached Schnorr over the RFC 8785 payload, base64).</li>
+        <li>Serve it over HTTPS.</li>
+        <li>Users add it by URL with your pinned pubkey.</li>
+      </ol>
+    </div>
+  </section>
+</Layout>
