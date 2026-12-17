@@ -1,21 +1,20 @@
 ---
 // Comments — Nostr kind 1111 (NIP-22) anchored to the extension's 32267
 // coordinate. Read via relay WebSocket; post via NIP-07 (window.nostr).
-import { bech32 } from "@scure/base";
-
+// Avatars: deterministic colour from pubkey hash + display name initial.
+// No third-party image URLs — CSP stays img-src 'self'.
 interface Props {
   ext: any;
   catalogPubkeyNpub: string;
   relayUrl: string;
 }
 const { ext, catalogPubkeyNpub, relayUrl } = Astro.props;
-
-// decode npub → hex for the comment anchor coordinate
 const decoded = bech32.decode(catalogPubkeyNpub as `${string}1${string}`);
 const hexPubkey = Array.from(bech32.fromWords(decoded.words))
   .map((b) => b.toString(16).padStart(2, "0"))
   .join("");
 const coordinate = `32267:${hexPubkey}:${ext.id}`;
+import { bech32 } from "@scure/base";
 ---
 <section class="w-full border-b border-ink/15 py-10 sm:py-12">
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-5" id="comments"
@@ -26,7 +25,7 @@ const coordinate = `32267:${hexPubkey}:${ext.id}`;
     <h2 class="text-2xl font-semibold tracking-tight text-ink">Comments</h2>
     <p class="text-xs font-mono text-ink/60">
       Public Nostr comments (kind 1111, NIP-22) — signed by your Nostr identity,
-      readable from any relay.
+      readable from any relay. Avatars are generated locally from the pubkey hash.
     </p>
 
     <ul id="comments-list" class="space-y-3"></ul>

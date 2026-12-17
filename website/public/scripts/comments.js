@@ -1,19 +1,18 @@
-// /store/[id] comments — Nostr kind 1111 comments (NIP-22) anchored to the
-// extension's 32267 coordinate. Read via WebSocket from the relay; post via
-// NIP-07 (window.nostr). Plain JS, no deps, CSP-safe (wss connect-src).
-//
-// Data attributes on #comments: data-coordinate, data-relay, data-ext-name.
+// /store/[id] comments — Nostr kind 1111 (NIP-22) + kind 0 (profiles).
+// Avatars: deterministic colour from pubkey hash + display name initial.
+// No third-party image URLs — CSP stays img-src 'self'.
 (function () {
-  var RELAY, COORDINATE, EXT_NAME, subId, ws, listEl, statusEl, form, textarea, signin, postBtn, replyTo;
+  var RELAY, COORDINATE, EXT_NAME, listEl, statusEl, textarea, signin, postBtn;
+  var profiles = {};
+  var comments = [];
+  var ws;
 
   function shortNpub(hex) {
-    // bech32-encode the 32-byte pubkey into npub, then truncate
     var charset = "qpzry9x8gf2tvdw0s3jn54khce6mua7l";
     var words = [];
-    // 32 bytes → 52 words of 5 bits
     var i, v = 0, bits = 0;
-    for (i = 0; i < 32; i++) {
-      v = (v << 8) | hex.charCodeAt(i);
+    for (i = 0; i < hex.length / 2; i++) {
+      v = (v << 8) | parseInt(hex.substr(i * 2, 2), 16);
       bits += 8;
       while (bits >= 5) { words.push((v >> (bits - 5)) & 31); bits -= 5; }
     }
@@ -42,10 +41,28 @@
     var full = words.concat(check);
     var out = hrp + "1";
     for (i = 0; i < full.length; i++) out += charset[full[i]];
-    return out.slice(0, 12) + "…" + out.slice(-4);
+    return out.slice(0, 12) + "\u2026" + out.slice(-4);
   }
 
-  var hex = ""; // set in init from data-coordinate
+  function displayName(pubkeyHex) {
+    var p = profiles[pubkeyHex];
+    if (p && p.display_name) return p.display_name;
+    if (p && p.name) return p.name;
+    if (p && p.nip05) return p.nip05;
+    return shortNpub(pubkeyHex);
+  }
+
+  function avatarColor(pubkeyHex) {
+    var h = 0;
+    for (var i = 0; i < 8; i++) h = (h * 31 + parseInt(pubkeyHex[i], 16)) | 0;
+    return "hsl(" + (Math.abs(h) % 360) + ", 55%, 25%)";
+  }
+
+  function avatarInitial(pubkeyHex) {
+    var p = profiles[pubkeyHex];
+    var name = (p && (p.display_name || p.name)) || shortNpub(pubkeyHex).slice(5, 6);
+    return name.charAt(0).toUpperCase();
+  }
 
   function timeAgo(ts) {
     var d = Math.floor(Date.now() / 1000) - ts;
@@ -55,53 +72,114 @@
     return Math.floor(d / 86400) + "d ago";
   }
 
-  function renderComments(events) {
+  function createAvatar(pubkeyHex, size) {
+    var el = document.createElement("span");
+    el.style.cssText = "display:inline-flex;align-items:center;justify-content:center;width:" + size + "px;height:" + size + "px;border-radius:50%;flex-shrink:0;background:" + avatarColor(pubkeyHex) + ";color:#f7f5ef;font-weight:600;font-size:" + Math.round(size * 0.45) + "px;border:1px solid rgba(11,16,32,.2)";
+    el.textContent = avatarInitial(pubkeyHex);
+    el.title = shortNpub(pubkeyHex);
+    return el;
+  }
+
+  function renderComments() {
     listEl.textContent = "";
-    if (!events.length) {
-      listEl.textContent = "";
+    if (!comments.length) {
       var none = document.createElement("p");
       none.className = "font-mono text-xs text-ink/60";
       none.textContent = "No comments yet.";
       listEl.appendChild(none);
       return;
     }
-    events.sort(function (a, b) { return a.created_at - b.created_at; });
-    events.forEach(function (ev) {
+    comments.sort(function (a, b) { return b.created_at - a.created_at; });
+    comments.forEach(function (ev) {
       var li = document.createElement("li");
       li.className = "bg-surface border border-ink/15 p-4 space-y-1";
+
       var head = document.createElement("div");
-      head.className = "flex items-center justify-between gap-2 font-mono text-xs";
-      var npubEl = document.createElement("span");
-      npubEl.textContent = shortNpub(ev.pubkey);
-      npubEl.className = "text-ink/70";
-      head.appendChild(npubEl);
+      head.className = "flex items-center gap-2.5";
+
+      head.appendChild(createAvatar(ev.pubkey, 32));
+
+      var nameCol = document.createElement("div");
+      var nameEl = document.createElement("span");
+      nameEl.textContent = displayName(ev.pubkey);
+      nameEl.className = "font-semibold text-sm text-ink";
+      nameCol.appendChild(nameEl);
+      if (profiles[ev.pubkey] && profiles[ev.pubkey].nip05) {
+        var nip = document.createElement("span");
+        nip.textContent = " \u2713 " + profiles[ev.pubkey].nip05;
+        nip.className = "font-mono text-[10px] text-ink/50";
+        nameCol.appendChild(nip);
+      }
+      head.appendChild(nameCol);
+
       var time = document.createElement("span");
       time.textContent = timeAgo(ev.created_at);
-      time.className = "text-ink/50";
+      time.className = "ml-auto font-mono text-xs text-ink/50";
       head.appendChild(time);
+
       li.appendChild(head);
+
       var body = document.createElement("p");
       body.className = "text-sm leading-relaxed text-ink/80 break-words";
       body.textContent = ev.content;
       li.appendChild(body);
+
       listEl.appendChild(li);
+    });
+  }
+
+  function fetchProfiles(pubkeys) {
+    return new Promise(function (resolve) {
+      try { if (ws) ws.close(); } catch (e) {}
+      ws = new WebSocket(RELAY);
+      var found = {};
+      var subId = "profiles-" + Math.random().toString(36).slice(2);
+      var t = setTimeout(function () { resolve(found); try { ws.close(); } catch (e) {} }, 5000);
+      ws.onopen = function () {
+        ws.send(JSON.stringify(["REQ", subId, { kinds: [0], authors: pubkeys, limit: pubkeys.length }]));
+      };
+      ws.onmessage = function (m) {
+        var d;
+        try { d = JSON.parse(m.data); } catch (e) { return; }
+        if (d[0] === "EVENT" && d[2] && d[2].kind === 0) {
+          try {
+            var meta = JSON.parse(d[2].content);
+            found[d[2].pubkey] = {
+              display_name: meta.display_name || meta.name || "",
+              picture: meta.picture || "",
+              nip05: meta.nip05 || ""
+            };
+          } catch (e) {}
+        }
+        if (d[0] === "EOSE") { clearTimeout(t); resolve(found); try { ws.close(); } catch (e) {} }
+      };
+      ws.onerror = function () { clearTimeout(t); resolve(found); };
     });
   }
 
   function fetchComments() {
     listEl.textContent = "";
-    statusEl.textContent = "loading comments from relay…";
+    statusEl.textContent = "loading comments from relay\u2026";
     try { if (ws) ws.close(); } catch (e) {}
     ws = new WebSocket(RELAY);
-    var events = [];
-    subId = "comments-" + Math.random().toString(36).slice(2);
-    var gotEOSE = false;
-    var t = setTimeout(function () { if (!gotEOSE) finish(); }, 8000);
-    function finish() {
+    comments = [];
+    var subId = "comments-" + Math.random().toString(36).slice(2);
+    var t = setTimeout(function () { finishFetch(); }, 8000);
+    function finishFetch() {
       clearTimeout(t);
-      renderComments(events);
-      try { ws.send(JSON.stringify(["CLOSE", subId])); } catch (e) {}
-      try { ws.close(); } catch (e) {}
+      statusEl.textContent = "";
+      var pubkeys = [];
+      for (var i = 0; i < comments.length; i++) {
+        if (pubkeys.indexOf(comments[i].pubkey) === -1) pubkeys.push(comments[i].pubkey);
+      }
+      if (pubkeys.length > 0) {
+        fetchProfiles(pubkeys).then(function (found) {
+          for (var k in found) profiles[k] = found[k];
+          renderComments();
+        });
+      } else {
+        renderComments();
+      }
     }
     ws.onopen = function () {
       ws.send(JSON.stringify(["REQ", subId, { kinds: [1111], "#A": [COORDINATE], limit: 100 }]));
@@ -109,11 +187,43 @@
     ws.onmessage = function (m) {
       var d;
       try { d = JSON.parse(m.data); } catch (e) { return; }
-      if (d[0] === "EVENT" && d[2] && d[2].kind === 1111) events.push(d[2]);
-      if (d[0] === "EOSE") { gotEOSE = true; finish(); }
+      if (d[0] === "EVENT" && d[2] && d[2].kind === 1111) comments.push(d[2]);
+      if (d[0] === "EOSE") { clearTimeout(t); finishFetch(); }
       if (d[0] === "NOTICE") statusEl.textContent = d[1] || "";
     };
     ws.onerror = function () { clearTimeout(t); statusEl.textContent = "relay unreachable"; };
+  }
+
+  function postComment() {
+    var text = textarea.value.trim();
+    if (!text) return;
+    statusEl.textContent = "signing with your Nostr extension\u2026";
+    var event = { kind: 1111, tags: [["A", COORDINATE], ["K", "32267"]], content: text };
+    window.nostr.signEvent(event).then(function (signed) {
+      try { if (ws) ws.close(); } catch (e) {}
+      ws = new WebSocket(RELAY);
+      ws.onopen = function () { ws.send(JSON.stringify(["EVENT", signed])); };
+      ws.onmessage = function (m) {
+        var d;
+        try { d = JSON.parse(m.data); } catch (e) { return; }
+        if (d[0] === "OK") {
+          if (d[2] === true) {
+            statusEl.textContent = "";
+            textarea.value = "";
+            comments.push(signed);
+            fetchProfiles([signed.pubkey]).then(function (found) {
+              for (var k in found) profiles[k] = found[k];
+              renderComments();
+            });
+          } else {
+            statusEl.textContent = "relay rejected: " + (d[3] || "unknown");
+          }
+          try { ws.close(); } catch (e) {}
+        }
+      };
+    }).catch(function (e) {
+      statusEl.textContent = "signing failed: " + (e.message || "rejected");
+    });
   }
 
   function checkNostr() {
@@ -128,44 +238,6 @@
     }
   }
 
-  function postComment() {
-    var text = textarea.value.trim();
-    if (!text) return;
-    statusEl.textContent = "signing with your Nostr extension…";
-    var event = {
-      kind: 1111,
-      tags: [
-        ["A", COORDINATE],
-        ["K", "32267"],
-        ["v", EXT_NAME || ""],
-      ],
-      content: text,
-    };
-    window.nostr.signEvent(event).then(function (signed) {
-      try { if (ws) ws.close(); } catch (e) {}
-      ws = new WebSocket(RELAY);
-      ws.onopen = function () {
-        ws.send(JSON.stringify(["EVENT", signed]));
-      };
-      ws.onmessage = function (m) {
-        var d;
-        try { d = JSON.parse(m.data); } catch (e) { return; }
-        if (d[0] === "OK") {
-          if (d[2] === true) {
-            statusEl.textContent = "";
-            textarea.value = "";
-            fetchComments();
-          } else {
-            statusEl.textContent = "relay rejected: " + (d[3] || "unknown");
-          }
-          try { ws.close(); } catch (e) {}
-        }
-      };
-    }).catch(function (e) {
-      statusEl.textContent = "signing failed: " + (e.message || "rejected");
-    });
-  }
-
   function init() {
     var root = document.getElementById("comments");
     if (!root) return;
@@ -174,13 +246,10 @@
     EXT_NAME = root.getAttribute("data-ext-name") || "";
     listEl = document.getElementById("comments-list");
     statusEl = document.getElementById("comments-status");
-    form = document.getElementById("comment-form");
     textarea = document.getElementById("comment-text");
     signin = document.getElementById("comments-signin");
     postBtn = document.getElementById("comment-post");
-
     if (postBtn) postBtn.addEventListener("click", function () { postComment(); });
-
     checkNostr();
     fetchComments();
   }
