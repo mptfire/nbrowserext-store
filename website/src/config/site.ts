@@ -21,9 +21,11 @@ export const site = {
   blossomUrl: "https://blossom.mptfire.de",
   relayUrl: "wss://relay.mptfire.de",
 
-  // Dedicated catalog signing key (beta). Owner stores the nsec in KeePassXC;
-  // only the npub lives here and in catalog.json. See scripts/sign-catalog.mjs.
-  catalogPubkey: "npub1qdxtn9wzr090vkvtkgrgvjtv60a5h89pegmut3hz8ymny8r54drs29s8da",
+  // Dedicated catalog signing key (owner directive 2026-12-17: VANITY-mined
+  // "npub1next" key; the earlier random key npub1qdxtn9... is REVOKED).
+  // Owner stores the nsec in KeePassXC; only the npub lives here and in
+  // catalog.json. See scripts/sign-catalog.mjs.
+  catalogPubkey: "npub1nextjenlx9wvzef8jlvdfjlxhqxj8dt3fcwfs4v484mvhuzz2qas2xpfky",
 
   securityTxtContact: "mailto:nbrowserext@mptfire.de",
   supportUrl: "mailto:nbrowserext@mptfire.de",

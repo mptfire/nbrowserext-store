@@ -14,9 +14,12 @@
     "audit": "tsx src/audit/cli.ts",
     "build:catalog": "tsx scripts/build-catalog.ts",
     "build:updates": "tsx scripts/build-updates-json.ts",
+    "build:companion": "node scripts/build-companion.mjs",
     "pack:chromium": "node scripts/pack.mjs chromium",
     "pack:firefox": "node scripts/pack.mjs firefox",
+    "verify:pack": "node scripts/repro-check.mjs",
     "generate:key": "node scripts/generate-catalog-key.mjs",
+    "vanity:key": "node scripts/vanity-catalog-key.mjs",
     "sign:catalog": "tsx scripts/sign-catalog.mjs"
   },
   "devDependencies": {
@@ -25,6 +28,7 @@
     "@types/chrome": "^0.1.0",
     "@types/node": "^22.10.0",
     "ajv": "^8.17.1",
+    "esbuild": "^0.28.0",
     "fflate": "^0.8.4",
     "json-canonicalize": "^1.0.6",
     "tsx": "^4.20.0",

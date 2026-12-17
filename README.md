@@ -83,6 +83,28 @@ Do not add signing keys to GitHub Actions secrets.
   `application/x-xpinstall` (.xpi); add `software_target` only if MIME + filename cannot
   distinguish assets for clients.
 
+## Package determinism (M2, part 1)
+
+The packer is deterministic: esbuild bundle -> staged copy excluding `src/*.ts` and
+sourcemaps -> file mtimes fixed to `SOURCE_DATE_EPOCH` (default `1767225600` =
+2026-01-01T00:00:00Z) -> `LC_ALL=C` sorted order -> `zip -X`. Output is never
+updated in place (`zip -@` otherwise merges into stale archives — gotcha fixed
+2026-12-17). Verify:
+
+    npm run build:companion && npm run verify:pack   # three packs, byte-identical
+
+This proves PACKAGE determinism. The full "reproducible" audit claim additionally
+requires a from-source rebuild of the extension code itself (M2 part 2) and stays
+`not_attempted` in audit reports + `false` in `site.features` until that lands.
+
+## Catalog key rotation
+
+2026-12-17: the catalog signing key was vanity-mined per owner directive —
+canonical `catalog_pubkey` starts `npub1next` (bech32 excludes b/i/o, so
+"nbrowserext" is impossible). The earlier random key (`npub1qdxtn9...`) is
+REVOKED. Rotation procedure: `npm run vanity:key` (VANITY_PREFIX env) -> update
+`catalog.json` + `website/src/config/site.ts` -> re-sign -> clients re-pin.
+
 ## Honest claims (do not violate)
 
 No one-click install on stock Chrome. No unsigned installs on release Firefox. Nothing is

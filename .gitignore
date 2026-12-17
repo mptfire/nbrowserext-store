@@ -5,3 +5,7 @@ dist/
 website/node_modules/
 website/dist/
 .DS_Store
+extensions/chromium-companion/background.js
+extensions/chromium-companion/popup.js
+extensions/chromium-companion/options.js
+.pack-stage/
