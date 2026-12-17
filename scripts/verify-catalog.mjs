@@ -59,7 +59,15 @@ console.log(`signature: ${sigOk ? "VALID" : "INVALID"} (pinned ${pinned})`);
 if (!sigOk) process.exit(1);
 
 let failures = 0;
+if (catalog.stale_after && new Date(catalog.stale_after).getTime() < Date.now()) {
+  console.log(`stale: catalog expired at ${catalog.stale_after}`);
+  failures++;
+}
 for (const ext of catalog.extensions ?? []) {
+  if (ext.revoked) {
+    console.log(`listing: ${ext.id} ${ext.version} — REVOKED${ext.revoked_reason ? " (" + ext.revoked_reason + ")" : ""} — skip verify`);
+    continue;
+  }
   console.log(`listing: ${ext.id} ${ext.version} (${ext.targets.join(",")})`);
   if (!verifyPackages) continue;
   const res = await fetch(ext.package_url);

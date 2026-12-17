@@ -17,7 +17,7 @@ export const site = {
 
   catalogUrl: "/catalog.json", // same-origin
   docsUrl: "/docs",
-  repoUrl: "#top", // TODO(launch): public source repo TBD — footer/nav links use this
+  repoUrl: "https://github.com/mptfire/nbrowserext-store", // public source repo (created 2026-12-17)
   blossomUrl: "https://blossom.mptfire.de",
   relayUrl: "wss://relay.mptfire.de",
 

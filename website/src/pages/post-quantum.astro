@@ -18,6 +18,26 @@ import Layout from "../components/Layout.astro";
         Post-quantum cryptography is treated as a staged migration here, not a marketing label. NIST finalized FIPS 203 (ML-KEM), FIPS 204 (ML-DSA), and FIPS 205 (SLH-DSA) in August 2024. Moving an open Nostr/NGit ecosystem to those primitives requires protocol, relay, and browser changes that cannot be faked in a single client.
       </p>
 
+      <div class="bg-surface border border-ink/15 p-4 sm:p-5 space-y-2">
+        <svg viewBox="0 0 640 190" role="img" aria-label="Three layers: secp256k1 signatures shipped (solid); ML-DSA-87 attestation experimental; hybrid ML-DSA plus classical and ML-KEM planned (dashed)" class="w-full h-auto block">
+          <g fill="none" stroke="#0B1020" stroke-width="2">
+            <rect x="1" y="1" width="520" height="40" />
+            <rect x="1" y="71" width="520" height="40" />
+            <rect x="1" y="141" width="520" height="40" stroke-dasharray="6 5" />
+          </g>
+          <g font-family="JetBrains Mono, monospace" font-size="14" fill="#0B1020">
+            <text x="14" y="27">1 · secp256k1 — shipped (solid)</text>
+            <text x="14" y="97">2 · ML-DSA-87 attestation — experimental</text>
+            <text x="14" y="167">3 · hybrid ML-DSA + classical · ML-KEM — planned</text>
+          </g>
+          <g stroke="#33E0FF" stroke-width="2" fill="none">
+            <path d="M560 21v160" />
+            <path d="M555 26l5-5 5 5M555 176l5 5 5-5" />
+          </g>
+        </svg>
+        <p class="text-xs font-mono text-ink/60">Solid = shipped · dashed = planned · cyan = migration path</p>
+      </div>
+
       <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">Three layers, honestly</h2>
 
       <h3 class="text-lg font-semibold text-ink">1. Classical signatures (shipped now)</h3>

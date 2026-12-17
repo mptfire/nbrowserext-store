@@ -9,7 +9,8 @@
       "summary": "Scruple (XSL) browser-extension wallet — Local Scrap Zaps and SWC pairing. Public beta; use small amounts only.",
       "version": "0.2.0-beta.1",
       "targets": [
-        "chromium"
+        "chromium",
+        "firefox"
       ],
       "package_url": "https://blossom.mptfire.de/d654b83970a38f8ef599a128f75f49f2a01dae983899008dd86e4a83a2f9d8ca.zip",
       "sha256": "d654b83970a38f8ef599a128f75f49f2a01dae983899008dd86e4a83a2f9d8ca",
@@ -79,7 +80,10 @@
       "icon_url": "/ext/scrapper-wallet/icon128.png",
       "screenshots": [
         "/ext/scrapper-wallet/screenshot-create-wallet.png"
-      ]
+      ],
+      "firefox_id": "scrapper-wallet@firewisp.de",
+      "firefox_package_url": "https://blossom.mptfire.de/ef29641623694a6f02354185e909edd40403bbd772c7e248c2c0c27e7acaa81d.xpi",
+      "firefox_sha256": "ef29641623694a6f02354185e909edd40403bbd772c7e248c2c0c27e7acaa81d"
     },
     {
       "id": "dev.nbrowserext.fire-hive-login",
@@ -87,7 +91,8 @@
       "summary": "Lightweight, device-bound Hive signing extension (posting+active keys, window.hive_keychain protocol, zero telemetry). Chromium build listed; Firefox build available in the release repo.",
       "version": "0.3.0",
       "targets": [
-        "chromium"
+        "chromium",
+        "firefox"
       ],
       "package_url": "https://blossom.mptfire.de/03005a63fb4aa6ab788ae9dbf5ef93bb58ad8efbb0dd8f37d562a6d4174713b9.zip",
       "sha256": "03005a63fb4aa6ab788ae9dbf5ef93bb58ad8efbb0dd8f37d562a6d4174713b9",
@@ -117,9 +122,12 @@
       "anti_features": [],
       "pq_attestation": {
         "status": "none"
-      }
+      },
+      "firefox_id": "fire-hive-login@mypathtofire.hive",
+      "firefox_package_url": "https://blossom.mptfire.de/03b4f091bd8acd6b3ed0844d8c4d1b7c9a1ece874f13bc27abc5d58cc1535bfb.xpi",
+      "firefox_sha256": "03b4f091bd8acd6b3ed0844d8c4d1b7c9a1ece874f13bc27abc5d58cc1535bfb"
     }
   ],
   "canonicalization": "RFC8785",
-  "signature": "0oAEmbxXTXocjXOh5r045ffJ8un/Hpr+FeQqWnGNjq/f5BSznPbPzRC+AyXsP+E9YWpEznJyDwtGGu4XUDl/gw=="
+  "signature": "JythYZ0tDYWVQAmv47fokk1Yf2vDLgDeNw6XBUVWCXlslojqx/9PQCsow06S7EqgGC7JUWD1pqfsbtu5iqGlJQ=="
 }

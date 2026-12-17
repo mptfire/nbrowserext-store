@@ -62,11 +62,15 @@ export interface Extension {
   publisher: Publisher;
   audit: AuditInfo;
   source: SourceInfo;
+  revoked?: boolean;
+  revoked_reason?: string;
   anti_features?: string[];
   pq_attestation?: PqAttestation;
 
   // Beta tooling fields (declared in the JSON Schema since H1, 2026-12-17):
   firefox_id?: string;               // gecko id; REQUIRED when targets includes firefox
+  firefox_package_url?: string;      // XPI URL when targets includes firefox
+  firefox_sha256?: string;
   manifest?: unknown;                // optional inline manifest for the audit CLI
   previous_audit_report?: unknown;   // previous AuditReport for over-privilege diff
 
@@ -85,4 +89,5 @@ export interface Catalog {
   // catalog_pubkey per catalog source (see src/verify.ts).
   signature?: string;
   canonicalization?: "RFC8785";
+  stale_after?: string;
 }

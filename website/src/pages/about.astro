@@ -41,6 +41,17 @@ import { site } from "../config/site";
         </div>
       </div>
 
+      <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">Roadmap</h2>
+      <ul class="list-disc pl-6 space-y-1.5 text-base leading-relaxed text-ink/80">
+        <li><strong class="text-ink">Federated search:</strong> extend the catalog search to query other compatible catalogs/stores (local-first, opt-in sources) and install directly through nBrowserExt Store.</li>
+        <li><strong class="text-ink">Firefox channel:</strong> signed XPI, <span class="font-mono text-sm">update_url</span> + <span class="font-mono text-sm">updates.json</span>, AMO signing checklist.</li>
+        <li><strong class="text-ink">Federation (M5):</strong> multiple catalog sources, documented precedence, revocation and staleness handling.</li>
+        <li><strong class="text-ink">Consent flow:</strong> companion update-diff, permission-widening approval bound to version + sha256 + report id.</li>
+        <li><strong class="text-ink">Publisher claims:</strong> Zapstore-style key linking (<span class="font-mono text-sm">claimed: true</span>).</li>
+        <li><strong class="text-ink">Post-quantum:</strong> hybrid signatures; ML-DSA attestation remains experimental.</li>
+        <li><strong class="text-ink">Graphics:</strong> icon kit, favicon set, PQ visual system, design tokens.</li>
+      </ul>
+
       <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">Honest claims</h2>
       <ul class="list-disc pl-6 space-y-2 text-base leading-relaxed text-ink/80">
         <li>No one-click install on stock Chrome (Windows/macOS).</li>

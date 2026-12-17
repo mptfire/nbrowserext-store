@@ -69,6 +69,27 @@ export async function auditExtension(input: {
   for (const e of check.errors) criticalFindings.push(`manifest: ${e}`);
   for (const w of check.warnings) discrepancies.push(`manifest: ${w}`);
 
+  // Firefox checklist (M3): gecko id, HTTPS update_url, data_collection_permissions.
+  const bs = manifest?.browser_specific_settings;
+  if (bs) {
+    const gecko = bs.gecko;
+    if (!gecko?.id) {
+      criticalFindings.push("firefox: missing browser_specific_settings.gecko.id");
+    }
+    const uu = gecko?.update_url ? String(gecko.update_url) : null;
+    if (uu && !/^https:\/\//i.test(uu)) {
+      criticalFindings.push("firefox: update_url must be HTTPS");
+    }
+    if (!uu) {
+      discrepancies.push(
+        "firefox: no update_url in manifest — self-hosted Firefox updates need an HTTPS update_url inside the signed manifest"
+      );
+    }
+    if (!gecko?.data_collection_permissions) {
+      discrepancies.push("firefox: data_collection_permissions not declared (required for new AMO submissions)");
+    }
+  }
+
   // Stage 2: permission scoring + over-privilege comparison.
   const permissions: string[] = Array.isArray(manifest?.permissions)
     ? manifest.permissions.map(String)

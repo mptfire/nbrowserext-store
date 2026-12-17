@@ -1,0 +1,22 @@
+{
+  "addons": {
+    "scrapper-wallet@firewisp.de": {
+      "updates": [
+        {
+          "version": "0.2.0-beta.1",
+          "update_link": "https://blossom.mptfire.de/ef29641623694a6f02354185e909edd40403bbd772c7e248c2c0c27e7acaa81d.xpi",
+          "update_hash": "sha256:ef29641623694a6f02354185e909edd40403bbd772c7e248c2c0c27e7acaa81d"
+        }
+      ]
+    },
+    "fire-hive-login@mypathtofire.hive": {
+      "updates": [
+        {
+          "version": "0.3.0",
+          "update_link": "https://blossom.mptfire.de/03b4f091bd8acd6b3ed0844d8c4d1b7c9a1ece874f13bc27abc5d58cc1535bfb.xpi",
+          "update_hash": "sha256:03b4f091bd8acd6b3ed0844d8c4d1b7c9a1ece874f13bc27abc5d58cc1535bfb"
+        }
+      ]
+    }
+  }
+}

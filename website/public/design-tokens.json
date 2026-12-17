@@ -1,0 +1,17 @@
+{
+  "name": "nBrowserExt Store",
+  "color": {
+    "ink": "#0B1020",
+    "paper": "#F7F5EF",
+    "surface": "#EFECE4",
+    "cyan": "#33E0FF",
+    "audit": "#7CFFB2",
+    "warn": "#FFB86B",
+    "crit": "#FF5C7A"
+  },
+  "font": { "sans": "Inter", "mono": "JetBrains Mono" },
+  "stroke": { "icon": 1.75, "border": 1 },
+  "spacing": "4px base unit",
+  "radius": "0 (sharp corners)",
+  "statusRule": "icon + text + colour, never colour alone"
+}

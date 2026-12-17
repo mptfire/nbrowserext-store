@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- nBrowserExt Store icon kit — 24px grid, 1.75 stroke, round caps -->
+  <symbol id="icon-catalog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></symbol>
+  <symbol id="icon-extension" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="4" y="4" width="16" height="16"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="icon-signed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 3L4 7V12C4 16.8 7.4 20.4 12 21.5C16.6 20.4 20 16.8 20 12V7L12 3Z"/><path d="M9 12L11 14L15 10"/></symbol>
+  <symbol id="icon-audited" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="4" y="4" width="16" height="16"/><path d="M8 12H16"/></symbol>
+  <symbol id="icon-reproducible" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M19 12A7 7 0 0 1 6.2 15.8"/><path d="M5 12A7 7 0 0 1 17.8 8.2"/><path d="M16 8H19V5"/><path d="M8 16H5V19"/></symbol>
+  <symbol id="icon-source" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M8 6L3 12l5 6"/><path d="M16 6l5 6-5 6"/></symbol>
+  <symbol id="icon-pq-attestation" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="7" cy="8" r="3"/><path d="M7 11v9M7 17h3"/><rect x="14" y="5" width="6" height="6"/><path d="M14 8h6M17 5v6"/><path d="M10 8h4"/></symbol>
+  <symbol id="icon-decentralized-catalog" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="4" y="5" width="16" height="5"/><rect x="4" y="14" width="16" height="5"/></symbol>
+  <symbol id="icon-permission" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 19H20"/><path d="M7 15V11"/><path d="M12 15V7"/><path d="M17 15V9"/></symbol>
+  <symbol id="icon-update" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></symbol>
+  <symbol id="icon-rollback" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 5v5h5"/></symbol>
+  <symbol id="icon-revoked" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M6 6l12 12"/></symbol>
+  <symbol id="icon-local-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L21 21"/></symbol>
+  <symbol id="icon-no-telemetry" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M3 12C5.2 7.8 8.3 6 12 6C15.7 6 18.8 7.8 21 12C18.8 16.2 15.7 18 12 18C8.3 18 5.2 16.2 3 12Z"/><path d="M4 20L20 4"/></symbol>
+  <symbol id="icon-browser-chromium" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 4l3.5 6M20 12l-7 1.5M4 12l7 1.5"/></symbol>
+  <symbol id="icon-browser-firefox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M5 10c3-5 9-6 13-2"/><path d="M19 14c-2 5-9 7-13 3"/></symbol>
+  <symbol id="icon-publisher-claimed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s5 1.5 6 3"/><path d="M16 13l2 2 4-4"/></symbol>
+  <symbol id="icon-publisher-unclaimed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s5 1.5 6 3"/><path d="M16 14h5"/></symbol>
+</svg>

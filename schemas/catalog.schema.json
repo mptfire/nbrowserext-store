@@ -13,6 +13,11 @@
       "description": "Base64 detached signature over RFC 8785 canonical JSON of the catalog with `signature` removed."
     },
     "canonicalization": { "const": "RFC8785" },
+    "stale_after": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Optional freshness deadline: clients should treat the catalog as stale after this time."
+    },
     "extensions": {
       "type": "array",
       "items": { "$ref": "#/$defs/extension" }
@@ -59,6 +64,12 @@
           "type": "string",
           "description": "Gecko add-on ID. Required when targets includes firefox; enforced by build-updates-json.ts and by the conditional below."
         },
+        "firefox_package_url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Firefox XPI URL when targets includes firefox (package_url stays the Chromium package)."
+        },
+        "firefox_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
         "publisher": {
           "type": "object",
           "required": ["nostr_pubkey"],
@@ -135,6 +146,11 @@
             }
           }
         },
+        "revoked": {
+          "type": "boolean",
+          "description": "Listing revoked by the catalog operator: clients must not install or update it."
+        },
+        "revoked_reason": { "type": "string" },
         "anti_features": {
           "type": "array",
           "items": { "type": "string" }

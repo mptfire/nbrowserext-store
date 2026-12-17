@@ -6,4 +6,7 @@ const catalog = JSON.parse(await readFile("catalog/catalog.json", "utf8"));
 const addons = buildUpdates(catalog);
 
 mkdirSync("dist", { recursive: true });
-await writeFile("dist/updates.json", JSON.stringify({ addons }, null, 2) + "\n");
+mkdirSync("website/public", { recursive: true });
+const json = JSON.stringify({ addons }, null, 2) + "\n";
+await writeFile("dist/updates.json", json);
+await writeFile("website/public/updates.json", json);
