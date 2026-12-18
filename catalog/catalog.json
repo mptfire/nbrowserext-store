@@ -37,7 +37,7 @@
       "update_channels": {
         "chromium": {
           "id": "bnfmgeghnkccmpfaecjapkclgkcdgndh",
-          "xml_url": "https://staging.nbrowserextstore.mptfire.de/updates/scrapper-wallet.xml",
+          "xml_url": "https://nbrowserextstore.mptfire.de/updates/scrapper-wallet.xml",
           "artifacts": [
             {
               "version": "0.2.0.1",
@@ -97,13 +97,13 @@
         "/ext/scrapper-wallet/screenshot-create-wallet.png"
       ],
       "firefox_id": "scrapper-wallet@firewisp.de",
-      "firefox_package_url": "https://staging.nbrowserextstore.mptfire.de/packages/scrapper-wallet-0.2.0.1-fx.xpi",
+      "firefox_package_url": "https://nbrowserextstore.mptfire.de/packages/scrapper-wallet-0.2.0.1-fx.xpi",
       "firefox_sha256": "2f61c07472c85590e3c01701927f0f31ce1f23a3b2a556b42b64f9be7a12ea6c"
     },
     {
       "id": "dev.nbrowserext.fire-hive-login",
       "name": "Fire Hive Login",
-      "summary": "Lightweight, device-bound Hive signing extension (posting+active keys, window.hive_keychain protocol, zero telemetry). Chromium build listed; Firefox build available in the release repo.",
+      "summary": "Lightweight, device-bound Hive signing extension (posting+active keys, window.hive_keychain protocol, zero telemetry). Chromium and Firefox builds available.",
       "version": "0.3.0",
       "targets": [
         "chromium",
@@ -139,7 +139,7 @@
         "status": "none"
       },
       "firefox_id": "fire-hive-login@mypathtofire.hive",
-      "firefox_package_url": "https://staging.nbrowserextstore.mptfire.de/packages/fire-hive-login-0.3.0-fx.xpi",
+      "firefox_package_url": "https://nbrowserextstore.mptfire.de/packages/fire-hive-login-0.3.0-fx.xpi",
       "firefox_sha256": "7c18ef7986947cca7552658bec11206615865560c46862022c5c522b07bc845c",
       "update_channels": {
         "chromium": {
@@ -157,5 +157,5 @@
     }
   ],
   "canonicalization": "RFC8785",
-  "signature": "XNmYZrKiImzyoLyu0V07+5i/2f1oHcBSRtIGxIYkCOfifH01iFHy+fKmPiZFebwqCR2w3gPPo2xzGPBlpiNo5g=="
+  "signature": "pmqVzsZ6Idkflq23sLrkvip3GiR3ptjxOMetb4QcqgKQq3ZTXfBk1FEf78wPxihkFhC4gI8nlkWQZfCH92vuHg=="
 }

@@ -187,8 +187,8 @@ export async function auditExtension(input: {
         `dynamic code evaluation in bundled script ${name} — obfuscation/remote-exec hint`
       );
     }
-    for (const m of code.matchAll(/\b(?:chrome|browser)\s*(?:\?\.)?\.\s*([a-zA-Z]+)/g)) observedApis.add(m[1]);
-    for (const m of code.matchAll(/(?:fetch|open|WebSocket)\s*\(\s*[`'"]?(https?:\/\/[^"'`\s)]+)/g)) {
+    for (const m of code.matchAll(/\b(?:chrome|browser)\s*(?:\?\.|\.)\s*([a-zA-Z]+)/g)) observedApis.add(m[1]);
+    for (const m of code.matchAll(/(?:fetch|open|WebSocket)\s*\(\s*[`'"]?((?:https?|wss?):\/\/[^"'`\s)]+)/g)) {
       observedEndpoints.add(m[1]);
     }
   }

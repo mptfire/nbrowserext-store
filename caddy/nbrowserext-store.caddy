@@ -43,6 +43,14 @@ staging.nbrowserextstore.mptfire.de {
 		log_skip
 		file_server
 	}
+	@xpi path /packages/*.xpi
+	header @xpi {
+		Content-Type "application/x-xpinstall"
+	}
+	@profile path /profile*
+	handle @profile {
+		log_skip
+	}
 	handle {
 		file_server
 	}
@@ -76,6 +84,14 @@ nbrowserextstore.mptfire.de {
 	handle @updates {
 		log_skip
 		file_server
+	}
+	@xpi path /packages/*.xpi
+	header @xpi {
+		Content-Type "application/x-xpinstall"
+	}
+	@profile path /profile*
+	handle @profile {
+		log_skip
 	}
 	handle {
 		file_server
