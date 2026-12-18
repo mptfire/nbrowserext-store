@@ -11,6 +11,7 @@ const publicDir = process.env.PUBLIC_DIR ? path.resolve(process.env.PUBLIC_DIR) 
 
 export default defineConfig({
   site: process.env.PUBLIC_BASE_URL ?? "https://nbrowserextstore.mptfire.de",
+  trailingSlash: "always",
   ...(publicDir ? { publicDir } : {}),
   integrations: [tailwind()],
 });

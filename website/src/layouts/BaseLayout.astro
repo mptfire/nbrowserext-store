@@ -1,0 +1,53 @@
+---
+import "../styles/tokens.css";
+import "../styles/global.css";
+import SkipLink from "../components/SkipLink.astro";
+import Nav from "../components/Nav.astro";
+import BetaBanner from "../components/BetaBanner.astro";
+import Footer from "../components/Footer.astro";
+import Toast from "../components/Toast.astro";
+import { site } from "../config/site";
+
+export interface BreadcrumbItem { label: string; href?: string; }
+export interface Props {
+  title: string;
+  description: string;
+  path: string;
+  ogImage?: string;
+  noindex?: boolean;
+}
+const { title, description, path, ogImage = "/og/og-beta-1280x720.png", noindex = false } = Astro.props;
+const canonical = new URL(path, site.baseUrl).href;
+const ogImageAbs = new URL(ogImage, site.baseUrl).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImageAbs} />
+    <link rel="icon" href="/brand/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/svg+xml" href="/brand/logo-mark.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/brand/favicon-16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/brand/apple-touch-icon-180.png" />
+    <link rel="stylesheet" href="/styles/landing.css" />
+  </head>
+  <body class="bg-paper text-ink antialiased selection:bg-cyan selection:text-ink">
+    <SkipLink />
+    <Nav />
+    <BetaBanner />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer />
+    <Toast />
+    <script>import "../scripts/copy";</script>
+  </body>
+</html>
