@@ -66,7 +66,7 @@
       var head = document.createElement("div");
       head.className = "flex items-center gap-2.5";
 
-      var profileUrl = "https://njump.me/" + ev.pubkey;
+      var profileUrl = "/profile/?pk=" + ev.pubkey;
 
       var avatarLink = document.createElement("a");
       avatarLink.href = profileUrl;

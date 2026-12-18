@@ -9,6 +9,7 @@
 // the reader can classify them (endpoints vs remote code loading). The report
 // carries permissionReasons (score breakdown) and optional analyst notes.
 
+import { createHash } from "node:crypto";
 import { verifyPackage } from "../verify";
 import { strFromU8, unzipSync } from "fflate";
 import { validateManifest } from "./manifest";
@@ -134,7 +135,13 @@ export async function auditExtension(input: {
           allOk = false;
           continue;
         }
-        const parsed = parseCrx3(new Uint8Array(await res.arrayBuffer()));
+        const crxBytes = new Uint8Array(await res.arrayBuffer());
+        const actualCrxSha = createHash("sha256").update(crxBytes).digest("hex");
+        if (actualCrxSha !== art.crx_sha256) {
+          criticalFindings.push(`CRX3 ${art.version}: sha256 mismatch (expected ${art.crx_sha256}, got ${actualCrxSha})`);
+          allOk = false;
+        }
+        const parsed = parseCrx3(crxBytes);
         if (!parsed.signatureValid) {
           criticalFindings.push(`CRX3 ${art.version}: RSA signature invalid`);
           allOk = false;
@@ -180,7 +187,7 @@ export async function auditExtension(input: {
         `dynamic code evaluation in bundled script ${name} — obfuscation/remote-exec hint`
       );
     }
-    for (const m of code.matchAll(/chrome\.([a-zA-Z]+)/g)) observedApis.add(m[1]);
+    for (const m of code.matchAll(/\b(?:chrome|browser)\s*(?:\?\.)?\.\s*([a-zA-Z]+)/g)) observedApis.add(m[1]);
     for (const m of code.matchAll(/(?:fetch|open|WebSocket)\s*\(\s*[`'"]?(https?:\/\/[^"'`\s)]+)/g)) {
       observedEndpoints.add(m[1]);
     }
@@ -280,10 +287,13 @@ export async function auditExtension(input: {
 
 /** Does the URL fall under a host_permissions pattern (scheme + host prefix, e.g. an api host with a trailing wildcard path)? */
 export function urlCoveredByHostPattern(url: string, pattern: string): boolean {
-  const m = pattern.match(/^(\*|https?|wss?):\/\/([^/]+)\//);
+  const m = pattern.match(/^(\*|https?|wss?):\/\/([^/]+)\//i);
   if (!m) return false;
-  const scheme = m[1] === "*" ? "[a-z]+:" : m[1] === "wss" ? "wss" : m[1];
-  const host = m[2] === "*" ? "[^/]+" : m[2].replace(/\*\./g, "(?:[^.]+\.)?");
-  const re = new RegExp(`^${scheme}:\\/\\/${host}\\/`, "i");
+  const scheme = m[1] === "*" ? "(?:https?|wss?)" : m[1].toLowerCase();
+  const escapedHost = m[2]
+    .replace(/[.+?^${}()|[\]\\]/g, "\\$&")
+    .replace(/^\*\\./, "(?:[^.]+\\.)?")
+    .replace(/^\*$/, "[^/]+");
+  const re = new RegExp(`^${scheme}:\\/\\/${escapedHost}(?::\\d+)?\\/`, "i");
   return re.test(url);
 }

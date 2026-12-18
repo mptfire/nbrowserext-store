@@ -53,6 +53,11 @@ import Layout from "../components/Layout.astro";
         If you install an extension through a self-hosted update channel, your browser periodically polls the configured update URL (for example <span class="font-mono text-sm">/updates/*.xml</span>) and sends the extension ID, installed version, platform and browser version with that request. Those requests go to the update host; the store is configured to discard access logs for <span class="font-mono text-sm">/updates/*</span> and does not use the data for anything else.
       </p>
 
+      <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">Relay connections</h2>
+      <p class="text-base leading-relaxed text-ink/80">
+        Comment and profile features connect to <span class="font-mono text-sm">wss://relay.mptfire.de</span> (a Nostr relay) to fetch and publish public events. These connections expose your IP address to the relay operator unless you route traffic over a VPN or Tor.
+      </p>
+
       <h2 class="text-2xl font-semibold tracking-tight text-ink pt-4">Contact</h2>
       <p class="text-base leading-relaxed text-ink/80">
         Privacy questions and deletion or correction requests: <a href="mailto:nbrowserext@mptfire.de" class="font-mono text-sm underline underline-offset-4 decoration-ink/40 hover:decoration-ink">nbrowserext@mptfire.de</a>.

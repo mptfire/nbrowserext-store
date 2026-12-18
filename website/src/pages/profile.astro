@@ -1,0 +1,47 @@
+---
+// /profile — renders a Nostr profile (kind 0) fetched client-side from the relay.
+// Reads ?pk=<hex> from the URL. Works for any pubkey without build-time enumeration.
+// Zapstore-style: the profile lives on our domain, not an external handler.
+import Layout from "../components/Layout.astro";
+import { site } from "../config/site";
+---
+<Layout
+  title="Profile — nBrowserExt Store"
+  description="Nostr profile"
+  path="/profile"
+>
+  <section class="w-full border-b border-ink/15 py-12 sm:py-16">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <nav aria-label="Breadcrumb" class="font-mono text-xs">
+        <a href="/store/" class="text-ink/70 underline underline-offset-4 decoration-ink/40 hover:decoration-ink">← Catalog</a>
+      </nav>
+
+      <div id="profile-card" class="bg-surface border border-ink/20 p-6 sm:p-8 space-y-4">
+        <div id="profile-loading" class="font-mono text-xs text-ink/60">loading profile from relay…</div>
+
+        <div id="profile-content" hidden>
+          <div class="flex items-start gap-5">
+            <span id="profile-avatar" class="inline-flex items-center justify-center w-16 h-16 rounded-full shrink-0 border border-ink/20 font-semibold text-2xl text-paper"></span>
+            <div class="space-y-1">
+              <h1 id="profile-name" class="text-2xl font-semibold tracking-tight text-ink"></h1>
+              <p id="profile-nip05" class="font-mono text-xs text-ink/60"></p>
+              <p id="profile-npub" class="font-mono text-xs text-ink/50 break-all" title="Click to copy"></p>
+            </div>
+          </div>
+          <p id="profile-about" class="text-sm leading-relaxed text-ink/80 pt-4"></p>
+          <div id="profile-links" class="flex flex-wrap gap-3 pt-2">
+            <a id="profile-njump" href="#" target="_blank" rel="noopener noreferrer" class="font-mono text-xs underline underline-offset-4 decoration-ink/40 hover:decoration-ink text-ink/70">View on Nostr ↗</a>
+          </div>
+        </div>
+
+        <div id="profile-error" class="font-mono text-sm text-ink/60" hidden></div>
+      </div>
+
+      <div id="profile-comments" class="space-y-3">
+        <h2 class="text-lg font-semibold tracking-tight text-ink">Comments by this user</h2>
+        <ul id="profile-comments-list" class="space-y-2"></ul>
+      </div>
+    </div>
+  </section>
+  <script is:inline defer src="/scripts/profile.js"></script>
+</Layout>
