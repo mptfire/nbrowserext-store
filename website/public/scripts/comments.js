@@ -1,24 +1,55 @@
 // /store/[id] comments — Nostr kind 1111 (NIP-22) + kind 0 (profiles).
-// Avatars: deterministic colour from pubkey hash + display name initial.
-// No third-party image URLs — CSP stays img-src 'self'.
+// Two-phase render: comments appear immediately, then profiles enrich them.
+// Avatars: deterministic colour from pubkey hash + initial (CSP img-src self).
 (function () {
   var RELAY, COORDINATE, EXT_NAME, listEl, statusEl, textarea, signin, postBtn;
   var profiles = {};
   var comments = [];
   var ws;
 
-  function shortId(hex) {
-    return hex.slice(0, 8) + "\u2026" + hex.slice(-4);
+  function esc(s) { var d = document.createElement("span"); d.textContent = s; return d.innerHTML; }
+  function shortNpub(hex) {
+    var charset = "qpzry9x8gf2tvdw0s3jn54khce6mua7l";
+    var bytes = [];
+    for (var i = 0; i < hex.length; i += 2) bytes.push(parseInt(hex.slice(i, i + 2), 16));
+    var words = [];
+    var v = 0, bits = 0, i2;
+    for (i2 = 0; i2 < bytes.length; i2++) {
+      v = (v << 8) | bytes[i2]; bits += 8;
+      while (bits >= 5) { words.push((v >> (bits - 5)) & 31); bits -= 5; }
+    }
+    if (bits > 0) words.push((v << (5 - bits)) & 31);
+    function hrpExp(hrp) {
+      var o = [];
+      for (var j = 0; j < hrp.length; j++) o.push(hrp.charCodeAt(j) >> 5);
+      o.push(0);
+      for (var j = 0; j < hrp.length; j++) o.push(hrp.charCodeAt(j) & 31);
+      return o;
+    }
+    function poly(vals) {
+      var GEN = [0x3b6a57b2, 0x26508e6d, 0x1ea119fa, 0x3d4233dd, 0x2a1462b3];
+      var chk = 1;
+      for (var j = 0; j < vals.length; j++) {
+        var b = chk >> 25; chk = ((chk & 0x1ffffff) << 5) ^ vals[j];
+        for (var k = 0; k < 5; k++) if ((b >> k) & 1) chk ^= GEN[k];
+      }
+      return chk;
+    }
+    var hrp = "npub";
+    var mod = poly(hrpExp(hrp).concat(words)) ^ 1;
+    var check = [];
+    for (i2 = 0; i2 < 6; i2++) check.push((mod >> (5 * (5 - i2))) & 31);
+    var full = words.concat(check);
+    var out = hrp + "1";
+    for (i2 = 0; i2 < full.length; i2++) out += charset[full[i2]];
+    return out;
   }
-}
-}
 
   function displayName(pubkeyHex) {
     var p = profiles[pubkeyHex];
-    if (p && p.display_name) return p.display_name;
-    if (p && p.name) return p.name;
+    if (p && (p.display_name || p.name)) return p.display_name || p.name;
     if (p && p.nip05) return p.nip05;
-    return shortId(pubkeyHex);
+    return shortNpub(pubkeyHex).slice(0, 16) + "\u2026";
   }
 
   function avatarColor(pubkeyHex) {
@@ -29,7 +60,7 @@
 
   function avatarInitial(pubkeyHex) {
     var p = profiles[pubkeyHex];
-    var name = (p && (p.display_name || p.name)) || shortId(pubkeyHex).slice(5, 6);
+    var name = (p && (p.display_name || p.name)) || shortNpub(pubkeyHex).slice(5, 6);
     return name.charAt(0).toUpperCase();
   }
 
@@ -45,7 +76,7 @@
     var el = document.createElement("span");
     el.style.cssText = "display:inline-flex;align-items:center;justify-content:center;width:" + size + "px;height:" + size + "px;border-radius:50%;flex-shrink:0;background:" + avatarColor(pubkeyHex) + ";color:#f7f5ef;font-weight:600;font-size:" + Math.round(size * 0.45) + "px;border:1px solid rgba(11,16,32,.2)";
     el.textContent = avatarInitial(pubkeyHex);
-    el.title = shortId(pubkeyHex);
+    el.title = shortNpub(pubkeyHex);
     return el;
   }
 
@@ -66,21 +97,18 @@
       var head = document.createElement("div");
       head.className = "flex items-center gap-2.5";
 
+      var npub = shortNpub(ev.pubkey);
       var profileUrl = "/profile/?pk=" + ev.pubkey;
 
       var avatarLink = document.createElement("a");
       avatarLink.href = profileUrl;
-      avatarLink.target = "_blank";
-      avatarLink.rel = "noopener noreferrer";
-      avatarLink.setAttribute("aria-label", "View " + displayName(ev.pubkey) + " on Nostr");
+      avatarLink.setAttribute("aria-label", "View profile");
       avatarLink.appendChild(createAvatar(ev.pubkey, 32));
       head.appendChild(avatarLink);
 
       var nameCol = document.createElement("div");
       var nameLink = document.createElement("a");
       nameLink.href = profileUrl;
-      nameLink.target = "_blank";
-      nameLink.rel = "noopener noreferrer";
       var nameEl = document.createElement("span");
       nameEl.textContent = displayName(ev.pubkey);
       nameEl.className = "font-semibold text-sm text-ink hover:underline underline-offset-4 decoration-ink/40";
@@ -109,14 +137,14 @@
       var idEl = document.createElement("div");
       idEl.className = "font-mono text-[10px] text-ink/50 break-all mt-1";
       var idCode = document.createElement("code");
-      idCode.textContent = shortId(ev.pubkey);
-      idCode.title = "Pubkey — click to copy full hex";
+      idCode.textContent = shortNpub(ev.pubkey);
+      idCode.title = "Click to copy npub";
       idCode.style.cursor = "pointer";
       idCode.addEventListener("click", function () {
         try {
-          navigator.clipboard.writeText(ev.pubkey).then(function () {
+          navigator.clipboard.writeText(npub).then(function () {
             idCode.textContent = "copied!";
-            setTimeout(function () { idCode.textContent = shortId(ev.pubkey); }, 2000);
+            setTimeout(function () { idCode.textContent = shortNpub(ev.pubkey); }, 2000);
           });
         } catch (e) {}
       });
@@ -167,6 +195,9 @@
     function finishFetch() {
       clearTimeout(t);
       statusEl.textContent = "";
+      // Render comments IMMEDIATELY (don't wait for profiles)
+      renderComments();
+      // Then enrich with profiles asynchronously
       var pubkeys = [];
       for (var i = 0; i < comments.length; i++) {
         if (pubkeys.indexOf(comments[i].pubkey) === -1) pubkeys.push(comments[i].pubkey);
@@ -176,8 +207,6 @@
           for (var k in found) profiles[k] = found[k];
           renderComments();
         });
-      } else {
-        renderComments();
       }
     }
     ws.onopen = function () {
@@ -210,6 +239,7 @@
             statusEl.textContent = "";
             textarea.value = "";
             comments.push(signed);
+            renderComments();
             fetchProfiles([signed.pubkey]).then(function (found) {
               for (var k in found) profiles[k] = found[k];
               renderComments();
@@ -253,6 +283,7 @@
     fetchComments();
   }
 
+  var COORDINATE, EXT_NAME;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
 })();

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+  <title>nBrowserExt Store — Extensions on your browser. No gatekeeper.</title>
+  <rect width="1920" height="1080" fill="#0B1020"/>
+  <g transform="translate(96, 96)" fill="none" stroke="#F7F5EF" stroke-width="4" stroke-linecap="square">
+    <polyline points="46,10 10,10 10,54 54,54 54,20"/>
+    <path d="M22.5,44 L22.5,24 M22.5,32 A9.5,9.5 0 0 1 41.5,32 L41.5,44"/>
+  </g>
+  <text x="168" y="135" fill="#F7F5EF" font-family="Inter, system-ui, sans-serif" font-size="32" font-weight="700">nBrowserExt Store</text>
+  <rect x="1684" y="96" width="140" height="56" rx="28" fill="none" stroke="#F7F5EF" stroke-width="1"/>
+  <rect x="1686" y="98" width="136" height="52" rx="26" fill="#7CFFB2" fill-opacity="0.35"/>
+  <text x="1754" y="132" text-anchor="middle" fill="#F7F5EF" font-family="JetBrains Mono, monospace" font-size="24" font-weight="700">BETA</text>
+  <rect x="96" y="218" width="96" height="4" fill="#33E0FF"/>
+  <text x="96" y="370" fill="#F7F5EF" font-family="Inter, system-ui, sans-serif" font-size="98" font-weight="700">Extensions on</text>
+  <text x="96" y="490" fill="#F7F5EF" font-family="Inter, system-ui, sans-serif" font-size="98" font-weight="700">your browser.</text>
+  <text x="96" y="584" fill="#F7F5EF" fill-opacity="0.72" font-family="Inter, system-ui, sans-serif" font-size="36">Signed catalog for Chromium and Firefox. In public beta.</text>
+</svg>
